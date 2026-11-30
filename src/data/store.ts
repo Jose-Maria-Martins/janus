@@ -16,6 +16,10 @@ export type State = {
   notifications: Record<NotificationKind, boolean>;
   /** Set once the welcome flow is finished; until then Home sends first-time visitors to /welcome. */
   onboarded: boolean;
+  /** Who signed up in the welcome flow; we send them updates. */
+  contact?: { name: string; email: string; phone: string };
+  /** When the broker agreement was signed in the welcome flow, and by whom. */
+  brokerAgreement?: { signedBy: string; signedOn: string };
 };
 
 export type NotificationKind = 'renewals' | 'payments' | 'claims';
