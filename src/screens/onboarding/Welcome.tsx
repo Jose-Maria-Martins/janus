@@ -34,7 +34,7 @@ export function Welcome({ onStart, onLogin }: { onStart: () => void; onLogin: ()
   const saving = cheapest ? next.annualPremium - cheapest.annualPremium : 0;
 
   return (
-    <div className="relative flex min-h-dvh flex-col overflow-hidden">
+    <div className="relative flex min-h-dvh flex-col overflow-x-clip">
       {/* Soft glows behind everything */}
       <div aria-hidden className="pointer-events-none absolute -top-32 -left-24 size-96 rounded-full bg-primary/40 blur-3xl" />
       <div aria-hidden className="pointer-events-none absolute top-64 -right-32 size-80 rounded-full bg-link/25 blur-3xl" />
@@ -70,7 +70,7 @@ export function Welcome({ onStart, onLogin }: { onStart: () => void; onLogin: ()
         </p>
 
         {/* The answer, as the app shows it */}
-        <div className="relative mx-auto mt-8 h-64 max-w-[400px]">
+        <div className="relative mx-auto mt-8 h-[19.5rem] max-w-[400px]">
           <Floating delay={0} className="absolute top-0 left-0 w-[78%]">
             <div className="flex items-center gap-3">
               <IconCircle className="bg-warning/15 text-warning">
@@ -106,7 +106,7 @@ export function Welcome({ onStart, onLogin }: { onStart: () => void; onLogin: ()
             </Floating>
           )}
 
-          <Floating delay={0.3} className="absolute bottom-0 left-[6%] w-[64%]">
+          <Floating delay={0.3} className="absolute bottom-0 left-[4%] w-[62%]">
             <div className="flex items-center gap-3">
               <span className="grid size-9 shrink-0 place-items-center rounded-full bg-success">
                 <Check className="size-4" strokeWidth={3.5} />
