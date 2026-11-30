@@ -163,9 +163,9 @@ export function OnboardingFlow() {
     );
   } else if (step === 'how') {
     const options: [Path, typeof Send, string, string][] = [
-      ['request', Send, 'We ask your insurers', 'Type your NIF and pick your insurers. You sign once, they send us your policies.'],
-      ['upload', FileUp, 'Upload your PDFs', 'Have the documents? We read them and fill in everything.'],
-      ['form', ListChecks, 'Fill in a short form', 'Tell us what you have with whom. We ask for the rest.'],
+      ['request', Send, 'We ask your insurers', 'Type your NIF, pick your insurers and sign once.'],
+      ['upload', FileUp, 'Upload your PDFs', 'We read them and fill in the details.'],
+      ['form', ListChecks, 'Fill in a short form', 'Tell us what you have, we ask for the rest.'],
     ];
     screen = flow(
       <>
