@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Open claim (desktop)</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/segurinho/tokens.css">
+<link rel="stylesheet" href="ds/segurinho/components/bundle.css">
+<script src="ds/segurinho/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;700;800&amp;display=swap">
+<style>
+body{margin:0;background:var(--surface)}
+a{color:var(--link)}a:not(.sg-btn):hover{color:var(--cobalt-hover)}
+svg{display:block;flex:none}
+button{font-family:inherit;cursor:pointer}
+@keyframes an-up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes an-glow{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-16px,12px) scale(1.08)}}
+.an-up{animation:an-up .45s cubic-bezier(.2,.8,.2,1) both}
+.an-glow{animation:an-glow 12s ease-in-out infinite}
+.lift{transition:transform .2s ease, box-shadow .2s ease}
+.lift:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(11,19,43,0.12)}
+summary{list-style:none}summary::-webkit-details-marker{display:none}
+details[open] .chev{transform:rotate(180deg)}
+.chev{transition:transform .2s ease}
+@keyframes an-grow{from{transform:scaleY(0)}to{transform:none}}
+@keyframes an-pulse{0%{box-shadow:0 0 0 0 rgba(56,189,248,0.6)}70%{box-shadow:0 0 0 10px rgba(56,189,248,0)}100%{box-shadow:0 0 0 0 rgba(56,189,248,0)}}
+@keyframes an-fill{from{width:0}}
+.an-grow{transform-origin:top;animation:an-grow .4s ease-out both}
+.an-pulse{animation:an-pulse 1.8s ease-out infinite}
+.an-fill{animation:an-fill 1.1s cubic-bezier(.2,.8,.2,1) .3s both}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none !important;transition:none !important}}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--surface); color: var(--ink); font-family: var(--font-text);">
+
+  <aside style="flex: 1 1 240px; background: var(--surface-cloud); border-right: 1px solid var(--line);">
+    <dc-import name="Sidebar" current="claims" hint-size="100%,520px"></dc-import>
+  </aside>
+
+  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px 40px 56px;">
+    <div style="max-width: 1080px; margin: 0 auto;">
+<nav aria-label="Breadcrumb" style="font-size: 14px; color: var(--ink-muted);"><a href="ClaimsDesktop.dc.html" style="text-decoration: none;">Claims</a> / <span aria-current="page">Water leak from upstairs</span></nav>
+
+      <section style="position: relative; overflow: hidden; margin-top: 16px; padding: 28px; border-radius: 28px; background: var(--cobalt); color: var(--on-cobalt);">
+        <div aria-hidden="true" class="an-glow" style="position: absolute; top: -160px; right: -60px; width: 420px; height: 420px; border-radius: 9999px; background: var(--sky); opacity: 0.45; filter: blur(80px);"></div>
+        <div style="position: relative; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px;">
+          <div style="flex: 1 1 320px; min-width: 0;">
+            <p style="margin: 0; font-size: 15px; line-height: 22px; color: var(--on-cobalt-muted);">Tranquilidade home contents, SIN-2026-08841</p>
+            <h1 style="margin: 6px 0 0; font: 700 34px/1.2 var(--font-display); letter-spacing: -0.01em;">Water leak from upstairs</h1>
+          </div>
+          <div class="an-up" style="flex: 0 1 420px; padding: 16px; border-radius: 20px; background: var(--surface); color: var(--ink); display: flex; align-items: center; gap: 14px; animation-delay: .1s;">
+            <span style="text-align: center; width: 52px; padding: 8px 0; border-radius: 14px; background: var(--cobalt-soft); color: var(--link);">
+              <span style="display: block; font: 800 24px/1 var(--font-display);">5</span>
+              <span style="display: block; margin-top: 2px; font-size: 11px; font-weight: 700;">DEC</span>
+            </span>
+            <span style="flex-grow: 1; min-width: 0;"><span style="display: block; font-size: 13px; line-height: 18px; color: var(--ink-muted)">Next</span>
+              <span style="display: block; font-size: 16px; line-height: 22px; font-weight: 700">Assessor visit, 9:00-13:00</span>
+            </span>
+            <button type="button" aria-label="Add to calendar" aria-pressed="{{calPressed}}" onClick="{{toggleCal}}" class="{{calClass}}">{{calLabel}}</button>
+          </div>
+        </div>
+      </section>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 24px; margin-top: 28px; align-items: start;">
+        <div>
+          <h2 style="margin: 0 0 16px; font: 700 20px/1.3 var(--font-display);">Steps</h2>
+          <ol style="list-style: none; margin: 0; padding: 0;">
+            <sc-for list="{{steps}}" as="s" hint-placeholder-count="4">
+              <li class="an-up" style="display: flex; gap: 16px; animation-delay: {{s.delay}};">
+                <div style="display: flex; flex-direction: column; align-items: center;">
+                  <span class="{{s.pulse}}" style="width: 28px; height: 28px; border-radius: 9999px; background: {{s.dot}}; box-shadow: {{s.ring}}; color: var(--on-cobalt); display: grid; place-items: center;">
+                    <sc-if value="{{s.done}}" hint-placeholder-val="{{true}}">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>
+                    </sc-if>
+                  </span>
+                  <span class="an-grow" style="width: 2px; flex-grow: 1; min-height: 22px; background: {{s.line}}; animation-delay: {{s.delay}};"></span>
+                </div>
+                <div style="padding-bottom: 20px;">
+                  <p style="margin: 2px 0 0; font-size: 16px; line-height: 24px; font-weight: {{s.weight}}; color: {{s.color}};">{{s.label}}</p>
+                  <p style="margin: 0; font-size: 14px; line-height: 20px; color: var(--ink-muted);">{{s.date}}</p>
+                </div>
+              </li>
+            </sc-for>
+          </ol>
+
+          <details open="" style="margin-top: 4px; border-radius: 18px; background: var(--surface-cloud);">
+            <summary style="display: flex; align-items: center; justify-content: space-between; padding: 16px 18px; font-size: 16px; font-weight: 600; cursor: pointer;">
+              What happened
+              <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
+            </summary>
+            <p style="margin: 0; padding: 0 18px 16px; font-size: 15px; line-height: 23px; color: var(--ink-body);">A pipe burst in the flat upstairs on 17 Nov. Water stained the living-room ceiling and damaged the sofa and a rug. Home in Arroios, Lisbon.</p>
+          </details>
+        </div>
+
+        <div style="display: grid; gap: 16px;">
+          <section aria-label="Money" style="padding: 24px; border-radius: 24px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line);">
+            <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px;">
+              <span style="font-size: 17px; font-weight: 700;">Tranquilidade pays €1,050</span>
+              <span style="font-size: 15px; color: var(--ink-muted);">of €1,200</span>
+            </div>
+            <div aria-hidden="true" style="display: flex; gap: 3px; height: 12px; margin-top: 14px; border-radius: 9999px; overflow: hidden; background: var(--surface-cloud);">
+              <span class="an-fill" style="width: 87.5%; background: var(--cobalt); border-radius: 9999px 0 0 9999px;"></span>
+              <span style="flex-grow: 1; background: var(--line-strong);"></span>
+            </div>
+            <p style="margin: 10px 0 0; font-size: 14px; line-height: 20px; color: var(--ink-muted);">You pay the first €100. Estimate, until the assessor confirms.</p>
+          </section>
+
+          <a href="AskDesktop.dc.html" class="lift" style="display: flex; align-items: center; gap: 14px; padding: 18px 20px; border-radius: 24px; box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); text-decoration: none;">
+            <img src="/_blob/ac7a0322573ff84ab339d416fb82b8ac" alt="" aria-hidden="true" style="width: 52px; height: 52px; flex: none; border-radius: 9999px; object-fit: cover; background: var(--surface-cloud);">
+            <span style="flex-grow: 1; min-width: 0;">
+              <span style="display: block; font-size: 16px; line-height: 22px; font-weight: 700;">Message Rita</span>
+              <span style="display: block; margin-top: 2px; font-size: 14px; line-height: 20px; color: var(--ink-muted);">She's following your claim. Replies within hours.</span>
+            </span>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { cal: false }; }
+  renderVals() {
+    var self = this, st = this.state;
+    var steps = [
+      { label: 'Reported', date: '18 Nov 2026', state: 'done' },
+      { label: 'Tranquilidade confirmed cover', date: '20 Nov 2026', state: 'done' },
+      { label: 'Assessor visit', date: '5 Dec, 9:00-13:00', state: 'now' },
+      { label: 'Payment', date: 'Usually 10 days later', state: 'next' }
+    ];
+    return {
+      calPressed: st.cal ? 'true' : 'false',
+      calLabel: st.cal ? 'Added' : 'Add to calendar',
+      calClass: st.cal ? 'sg-btn sg-btn-sm sg-btn-secondary' : 'sg-btn sg-btn-sm sg-btn-primary',
+      toggleCal: function () { self.setState({ cal: !st.cal }); },
+      steps: steps.map(function (s, i) {
+        return Object.assign({}, s, {
+          done: s.state === 'done',
+          delay: (0.15 + i * 0.08) + 's',
+          pulse: s.state === 'now' ? 'an-pulse' : '',
+          dot: s.state === 'done' ? 'var(--cobalt)' : s.state === 'now' ? 'var(--sky)' : 'var(--surface)',
+          ring: s.state === 'next' ? 'inset 0 0 0 2px var(--line-strong)' : 'none',
+          line: i === steps.length - 1 ? 'transparent' : (s.state === 'done' ? 'var(--cobalt)' : 'var(--line)'),
+          weight: s.state === 'now' ? 700 : 500,
+          color: s.state === 'next' ? 'var(--ink-subtle)' : 'var(--ink)'
+        });
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

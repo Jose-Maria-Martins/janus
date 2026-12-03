@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Your OK (desktop)</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/segurinho/tokens.css">
+<link rel="stylesheet" href="ds/segurinho/components/bundle.css">
+<script src="ds/segurinho/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;700;800&amp;display=swap">
+<style>
+body{margin:0;background:var(--surface)}
+a{color:var(--link)}a:not(.sg-btn):hover{color:var(--cobalt-hover)}
+svg{display:block;flex:none}
+button{font-family:inherit;cursor:pointer}
+@keyframes an-up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes an-glow{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-16px,12px) scale(1.08)}}
+.an-up{animation:an-up .45s cubic-bezier(.2,.8,.2,1) both}
+.an-glow{animation:an-glow 12s ease-in-out infinite}
+.lift{transition:transform .2s ease, box-shadow .2s ease}
+.lift:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(11,19,43,0.12)}
+
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none !important;transition:none !important}}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--surface); color: var(--ink); font-family: var(--font-text);">
+
+  <aside style="position: relative; overflow: hidden; flex: 1 1 340px; box-sizing: border-box; padding: 32px 32px 28px; background: var(--surface-cloud); display: flex; flex-direction: column; gap: 40px;">
+    <div aria-hidden="true" class="an-glow" style="position: absolute; top: -140px; left: -120px; width: 380px; height: 380px; border-radius: 9999px; background: var(--cobalt); opacity: 0.16; filter: blur(70px);"></div>
+    <div aria-hidden="true" class="an-glow" style="position: absolute; bottom: -120px; right: -120px; width: 340px; height: 340px; border-radius: 9999px; background: var(--sky); opacity: 0.25; filter: blur(70px); animation-delay: -6s;"></div>
+    <a href="WelcomeDesktop.dc.html" aria-label="Segurinho" style="position: relative; align-self: flex-start; text-decoration: none;">
+      <x-import component-from-global-scope="Segurinho.Logo" mark="wrap" size="{{logoSize}}"></x-import>
+    </a>
+    <ol aria-label="Setup steps" style="position: relative; list-style: none; margin: auto 0; padding: 0; display: grid; gap: 6px;">
+      <sc-for list="{{steps}}" as="s" hint-placeholder-count="4">
+        <li aria-current="{{s.current}}" style="display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 18px; background: {{s.bg}}; box-shadow: {{s.shadow}};">
+          <span style="width: 32px; height: 32px; flex: none; border-radius: 9999px; background: {{s.dot}}; box-shadow: {{s.ring}}; color: {{s.dotInk}}; display: grid; place-items: center; font: 700 14px/1 var(--font-display);">
+            <sc-if value="{{s.done}}" hint-placeholder-val="{{false}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></sc-if>
+            <sc-if value="{{s.notDone}}" hint-placeholder-val="{{true}}">{{s.n}}</sc-if>
+          </span>
+          <span style="min-width: 0;"><span style="display: block; font-size: 15px; line-height: 21px; font-weight: {{s.weight}}; color: {{s.color}}">{{s.label}}</span>
+          </span>
+        </li>
+      </sc-for>
+    </ol>
+    
+  </aside>
+
+  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px 48px 48px; display: flex; flex-direction: column;">
+    <div style="flex-grow: 1; width: 100%; max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; justify-content: center; padding: 24px 0;">
+<a href="InsurersDesktop.dc.html" class="sg-btn sg-btn-ghost sg-btn-sm" style="align-self: flex-start; gap: 6px; padding-left: 8px; text-decoration: none;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>Back</a>
+      <h1 style="margin: 32px 0 0; font: 700 40px/1.15 var(--font-display); letter-spacing: -0.02em;">Can we have a word with your insurers?</h1>
+      <p style="margin: 12px 0 0; font-size: 18px; line-height: 28px; color: var(--ink-muted);">The broker agreement, in plain words:</p>
+
+      <ul style="list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 20px;">
+        <sc-for list="{{can}}" as="c" hint-placeholder-count="3">
+          <li class="an-up" style="display: flex; gap: 16px; align-items: flex-start; animation-delay: {{c.delay}};">
+            <span style="width: 44px; height: 44px; flex: none; border-radius: 14px; background: var(--cobalt-soft); color: var(--link); display: grid; place-items: center;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{c.d}}"></path></svg>
+            </span>
+            <span>
+              <span style="display: block; font-size: 17px; line-height: 24px; font-weight: 700;">{{c.title}}</span>
+              <span style="display: block; margin-top: 2px; font-size: 15px; line-height: 22px; color: var(--ink-muted);">{{c.text}}</span>
+            </span>
+          </li>
+        </sc-for>
+      </ul>
+
+      <div class="an-up" style="margin-top: 28px; padding: 20px 22px; border-radius: 20px; background: var(--ink); color: var(--white); animation-delay: 0.3s;">
+        <p style="margin: 0; font: 700 18px/1.35 var(--font-display);">We never buy, switch or cancel anything without your yes.</p>
+        <p style="margin: 6px 0 0; font-size: 14px; line-height: 20px; color: var(--on-cobalt-muted);">Cancel the agreement any time, in the app.</p>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 28px;">
+        <a href="TrackingDesktop.dc.html" class="sg-btn sg-btn-primary" style="height: 52px; padding: 0 28px; justify-content: center; font-size: 16px; text-decoration: none;">Sign with Chave Móvel Digital</a>
+        <a href="#" style="font-size: 15px; font-weight: 600; text-decoration: none;">Read the full agreement (4 pages)</a>
+      </div>
+      <p style="margin: 10px 0 0; font-size: 13px; line-height: 18px; color: var(--ink-muted);">Signing also gives us your NIF.</p>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var self = this, st = this.state;
+    var STEPS = [
+      ['Your account', 'Apple, Google or email'],
+      ['How we get your policies', 'NIF, files or a list'],
+      ['Your insurers', 'Who sends you letters'],
+      ['Your OK', 'Sign the broker agreement']
+    ];
+    function steps(cur) {
+      return STEPS.map(function (s, i) {
+        var n = i + 1, done = n < cur, now = n === cur;
+        return {
+          n: n, label: s[0], sub: s[1], done: done, notDone: !done,
+          current: now ? 'step' : 'false',
+          bg: now ? 'var(--surface)' : 'transparent',
+          shadow: now ? '0 8px 24px rgba(11,19,43,0.08)' : 'none',
+          dot: done ? 'var(--cobalt)' : now ? 'var(--cobalt-soft)' : 'transparent',
+          dotInk: done ? 'var(--on-cobalt)' : now ? 'var(--link)' : 'var(--ink-muted)',
+          ring: done || now ? 'none' : 'inset 0 0 0 2px var(--line-strong)',
+          weight: now ? 700 : 600,
+          color: n > cur ? 'var(--ink-muted)' : 'var(--ink)'
+        };
+      });
+    }
+    var rows = [
+      ['M12 15V4M7 9l5-5 5 5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4', 'We fetch your policies', 'From the insurers you ticked, so you never dig through email.'],
+      ['M14 3H6v18h12V7zM14 3v4h4M9 13h6M9 17h6', 'We explain them', 'What is covered and what is not, citing the clause.'],
+      ['M7 4 3 8l4 4M3 8h14M17 12l4 4-4 4M21 16H7', 'We look for better deals', 'Before every renewal, and we handle the switch if you say so.']
+    ];
+    return {
+      logoSize: 30,
+      steps: steps(4),
+      can: rows.map(function (r, i) { return { d: r[0], title: r[1], text: r[2], delay: (0.05 + i * 0.08) + 's' }; })
+    };
+  }
+}
+</script>
+</body>
+</html>

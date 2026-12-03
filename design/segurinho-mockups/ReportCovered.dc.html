@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Report: you're covered</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/segurinho/tokens.css">
+<link rel="stylesheet" href="ds/segurinho/components/bundle.css">
+<script src="ds/segurinho/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;700;800&amp;display=swap">
+<style>
+body{margin:0;background:var(--surface)}
+a{color:var(--link)}a:not(.sg-btn):hover{color:var(--cobalt-hover)}
+svg{display:block;flex:none}
+button{font-family:inherit;cursor:pointer}
+@keyframes an-up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes an-pop{from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+@keyframes an-draw{from{stroke-dashoffset:30}to{stroke-dashoffset:0}}
+@keyframes an-ring{from{transform:scale(.6);opacity:.8}to{transform:scale(1.6);opacity:0}}
+@keyframes an-fill{from{width:25%}}
+.an-up{animation:an-up .45s cubic-bezier(.2,.8,.2,1) both}
+.an-pop{animation:an-pop .6s cubic-bezier(.34,1.56,.64,1) both}
+.an-draw{stroke-dasharray:30;animation:an-draw .45s ease-out .4s both}
+.an-ring{animation:an-ring 1.6s ease-out .5s 2 both}
+.an-fill{animation:an-fill .8s cubic-bezier(.2,.8,.2,1) both}
+.tick{transition:background-color .15s ease, box-shadow .15s ease}
+@media (prefers-reduced-motion: reduce){.an-up,.an-pop,.an-draw,.an-ring,.an-fill{animation:none}.tick{transition:none}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; overflow: hidden; box-sizing: border-box; padding: 16px 20px 28px; background: var(--surface); color: var(--ink); font-family: var(--font-text); display: flex; flex-direction: column;">
+
+  <header style="display: flex; align-items: center; gap: 16px;">
+    <a href="Claims.dc.html" aria-label="Back" style="width: 44px; height: 44px; border-radius: 9999px; background: var(--surface-cloud); color: var(--ink); display: grid; place-items: center;">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
+    </a>
+    <div role="progressbar" aria-label="Step 2 of 4" aria-valuenow="2" aria-valuemin="1" aria-valuemax="4" style="flex-grow: 1; height: 6px; border-radius: 9999px; background: var(--cobalt-tint);">
+      <div class="an-fill" style="width: 50%; height: 6px; border-radius: 9999px; background: var(--cobalt);"></div>
+    </div>
+  </header>
+
+  <div style="position: relative; margin-top: 32px; width: 80px; height: 80px;">
+    <span aria-hidden="true" class="an-ring" style="position: absolute; inset: 0; border-radius: 9999px; background: var(--sky);"></span>
+    <span class="an-pop" style="position: absolute; inset: 0; border-radius: 9999px; background: var(--sky); color: var(--on-sky); display: grid; place-items: center;">
+      <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="an-draw" d="M5 12.5l4.5 4.5L19 7"></path></svg>
+    </span>
+  </div>
+
+  <h1 class="an-up" style="margin: 24px 0 0; font: 700 40px/1.1 var(--font-display); letter-spacing: -0.02em; animation-delay: .25s;">Yes, you're covered.</h1>
+  <p class="an-up" style="margin: 12px 0 0; font-size: 17px; line-height: 26px; color: var(--ink-muted); animation-delay: .32s;">Water coming from another flat is covered by your Tranquilidade contents policy.</p>
+
+  <div class="an-up" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 22px; animation-delay: .4s;">
+    <div style="padding: 14px; border-radius: 18px; background: var(--sky-soft);">
+      <p style="margin: 0; font-size: 13px; line-height: 18px; color: var(--sky-deep); font-weight: 600;">They pay up to</p>
+      <p style="margin: 4px 0 0; font: 800 24px/1 var(--font-display); font-variant-numeric: tabular-nums;">€15,000</p>
+    </div>
+    <div style="padding: 14px; border-radius: 18px; background: var(--surface-cloud);">
+      <p style="margin: 0; font-size: 13px; line-height: 18px; color: var(--ink-muted); font-weight: 600;">You pay the first</p>
+      <p style="margin: 4px 0 0; font: 800 24px/1 var(--font-display); font-variant-numeric: tabular-nums;">€150</p>
+    </div>
+  </div>
+  <a href="#" style="display: flex; gap: 6px; margin-top: 10px; font-size: 13px; line-height: 18px; text-decoration: none;">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-top: 2px;"><path d="M14 3H6v18h12V7zM14 3v4h4M9 13h6M9 17h6"></path></svg>
+    Art. 2.4: Water damage
+  </a>
+
+  <fieldset style="margin: 24px 0 0; padding: 0; border: 0;">
+    <legend style="padding: 0; font-size: 15px; line-height: 22px; font-weight: 700;">Before you continue</legend>
+    <div style="display: grid; gap: 8px; margin-top: 10px;">
+      <sc-for list="{{todo}}" as="t" hint-placeholder-count="2">
+        <button type="button" role="checkbox" aria-checked="{{t.checked}}" onClick="{{t.flip}}" class="tick" style="display: flex; align-items: center; gap: 12px; min-height: 52px; padding: 10px 14px; border: 0; border-radius: 16px; background: {{t.bg}}; box-shadow: {{t.ring}}; color: var(--ink); text-align: left; font-size: 15px; line-height: 21px;">
+          <span style="width: 24px; height: 24px; border-radius: 8px; background: {{t.boxBg}}; box-shadow: {{t.boxRing}}; color: var(--on-cobalt); display: grid; place-items: center;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>
+          </span>
+          {{t.label}}
+        </button>
+      </sc-for>
+    </div>
+  </fieldset>
+
+  <div style="flex-grow: 1;"></div>
+
+  <div style="display: grid; gap: 6px;">
+    <a href="ClaimDetail.dc.html" class="sg-btn sg-btn-primary" style="height: 52px; justify-content: center; font-size: 16px; text-decoration: none;">Continue</a>
+    <a href="Ask.dc.html" class="sg-btn sg-btn-ghost" style="justify-content: center; text-decoration: none;">I'd rather talk to a person</a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { done: ['photos'] }; }
+  renderVals() {
+    var self = this, st = this.state;
+    return {
+      todo: [
+        { id: 'photos', label: 'Take photos of the ceiling and walls' },
+        { id: 'neighbour', label: "Save your neighbour's contact" }
+      ].map(function (t) {
+        var on = st.done.indexOf(t.id) >= 0;
+        return {
+          label: t.label, checked: on ? 'true' : 'false',
+          bg: on ? 'var(--cobalt-soft)' : 'var(--surface)',
+          ring: on ? 'none' : 'inset 0 0 0 1px var(--line)',
+          boxBg: on ? 'var(--cobalt)' : 'var(--surface)',
+          boxRing: on ? 'none' : 'inset 0 0 0 1.5px var(--line-strong)',
+          flip: function () { var d = st.done.slice(), k = d.indexOf(t.id); if (k >= 0) d.splice(k, 1); else d.push(t.id); self.setState({ done: d }); }
+        };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

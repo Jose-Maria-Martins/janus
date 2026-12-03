@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Buy cover: bike (desktop)</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/segurinho/tokens.css">
+<link rel="stylesheet" href="ds/segurinho/components/bundle.css">
+<script src="ds/segurinho/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;700;800&amp;display=swap">
+<style>
+body{margin:0;background:var(--surface)}
+a{color:var(--link)}a:not(.sg-btn):hover{color:var(--cobalt-hover)}
+svg{display:block;flex:none}
+button{font-family:inherit;cursor:pointer}
+@keyframes an-up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes an-glow{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-16px,12px) scale(1.08)}}
+.an-up{animation:an-up .45s cubic-bezier(.2,.8,.2,1) both}
+.an-glow{animation:an-glow 12s ease-in-out infinite}
+.lift{transition:transform .2s ease, box-shadow .2s ease}
+.lift:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(11,19,43,0.12)}
+@keyframes an-pop{from{opacity:0;transform:scale(.5)}to{opacity:1;transform:none}}
+@keyframes an-ride{0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
+@keyframes an-draw{from{stroke-dashoffset:30}to{stroke-dashoffset:0}}
+.an-pop{animation:an-pop .6s cubic-bezier(.34,1.56,.64,1) both}
+.an-ride{animation:an-ride 3s ease-in-out infinite}
+.an-draw{stroke-dasharray:30;animation:an-draw .5s ease-out .45s both}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none !important;transition:none !important}}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--surface); color: var(--ink); font-family: var(--font-text);">
+
+  <aside style="flex: 1 1 240px; background: var(--surface-cloud); border-right: 1px solid var(--line);">
+    <dc-import name="Sidebar" current="home" hint-size="100%,520px"></dc-import>
+  </aside>
+
+  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px 40px 56px;">
+    <div style="max-width: 1040px; margin: 0 auto;">
+<nav aria-label="Breadcrumb" style="font-size: 14px; color: var(--ink-muted);"><a href="HomeDesktop.dc.html" style="text-decoration: none;">Home</a> / <a href="BuyDesktop.dc.html" style="text-decoration: none;">What we found</a> / <span aria-current="page">Bike cover</span></nav>
+
+      <sc-if value="{{reviewing}}" hint-placeholder-val="{{true}}">
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 40px; margin-top: 16px; align-items: start;">
+          <div>
+            <h1 style="margin: 0; font: 700 40px/1.15 var(--font-display); letter-spacing: -0.02em;">Cover your bike</h1>
+            <p style="margin: 10px 0 0; font-size: 18px; line-height: 28px; color: var(--ink-muted);">With Ageas. Anywhere, not just at home.</p>
+            <ul style="list-style: none; margin: 32px 0 0; padding: 0; display: grid; gap: 20px;">
+              <sc-for list="{{points}}" as="p" hint-placeholder-count="3">
+                <li class="an-up" style="display: flex; gap: 14px; animation-delay: {{p.delay}};">
+                  <span style="width: 40px; height: 40px; flex: none; border-radius: 12px; background: {{p.bg}}; color: {{p.ink}}; display: grid; place-items: center;">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{p.d}}"></path></svg>
+                  </span>
+                  <span>
+                    <span style="display: block; font-size: 17px; line-height: 24px; font-weight: 700;">{{p.t}}</span>
+                    <span style="display: block; margin-top: 2px; font-size: 15px; line-height: 22px; color: var(--ink-muted);">{{p.s}}</span>
+                  </span>
+                </li>
+              </sc-for>
+            </ul>
+          </div>
+
+          <section aria-label="Price" style="position: relative; overflow: hidden; padding: 28px; border-radius: 28px; background: var(--cobalt); color: var(--on-cobalt); box-shadow: 0 20px 48px rgba(37,99,235,0.28);">
+            <div aria-hidden="true" class="an-glow" style="position: absolute; top: -120px; right: -90px; width: 300px; height: 300px; border-radius: 9999px; background: var(--sky); opacity: 0.5; filter: blur(70px);"></div>
+            <div style="position: relative; display: flex; align-items: center; justify-content: space-between; gap: 16px;">
+              <div>
+                <p style="margin: 0; font-size: 15px; line-height: 22px; color: var(--on-cobalt-muted);">City bike worth €900</p>
+                <p style="margin: 8px 0 0; font: 800 56px/1 var(--font-display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums;">{{price}}<span style="font: 500 18px/1 var(--font-text); letter-spacing: 0; color: var(--on-cobalt-muted);"> {{per}}</span></p>
+              </div>
+              <span class="an-ride" style="width: 76px; height: 76px; flex: none; border-radius: 24px; background: rgba(255,255,255,0.16); display: grid; place-items: center;">
+                <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5.5 17.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM18.5 17.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7zM5.5 14l4-7h5l4 7M9.5 7 12 14h-6.5M14 4h2"></path></svg>
+              </span>
+            </div>
+            <div role="group" aria-label="How to pay" style="position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; margin-top: 22px; padding: 4px; border-radius: 9999px; background: rgba(255,255,255,0.16);">
+              <sc-for list="{{freq}}" as="f" hint-placeholder-count="2">
+                <button type="button" aria-pressed="{{f.pressed}}" onClick="{{f.pick}}" style="height: 44px; border: 0; border-radius: 9999px; font: 600 15px/1 var(--font-text); background: {{f.bg}}; color: {{f.color}};">{{f.label}}</button>
+              </sc-for>
+            </div>
+            <p style="position: relative; margin: 12px 0 0; font-size: 14px; line-height: 20px; color: var(--on-cobalt-muted);">{{hint}}</p>
+            <button type="button" onClick="{{buy}}" class="sg-btn" style="position: relative; width: 100%; height: 56px; margin-top: 24px; justify-content: center; border: 0; background: var(--white); color: var(--link); font-size: 17px;">Buy for {{price}} {{per}}</button>
+            <p style="position: relative; margin: 12px 0 0; text-align: center; font-size: 13px; line-height: 18px; color: var(--on-cobalt-muted);">Paid by direct debit from the account ending 4821. Cancel free in the first 30 days.</p>
+          </section>
+        </div>
+      </sc-if>
+
+      <sc-if value="{{bought}}" hint-placeholder-val="{{false}}">
+        <div style="display: flex; flex-direction: column; align-items: center; text-align: center; padding: 96px 0 48px;">
+          <span class="an-pop" style="width: 112px; height: 112px; border-radius: 36px; background: var(--cobalt); color: var(--on-cobalt); display: grid; place-items: center; box-shadow: 0 20px 48px rgba(37,99,235,0.35);">
+            <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path class="an-draw" d="M5 12.5l4.5 4.5L19 7"></path></svg>
+          </span>
+          <h1 class="an-up" style="margin: 32px 0 0; font: 700 40px/1.15 var(--font-display); letter-spacing: -0.02em; animation-delay: .3s;">Your bike is covered</h1>
+          <p class="an-up" style="margin: 12px 0 0; max-width: 440px; font-size: 18px; line-height: 28px; color: var(--ink-muted); animation-delay: .4s;">Starts today. The policy is in your documents, and it's now part of your {{total}} total.</p>
+          <div class="an-up" style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 32px; animation-delay: .5s;">
+            <a href="HomeDesktop.dc.html" class="sg-btn sg-btn-primary" style="height: 52px; padding: 0 28px; justify-content: center; font-size: 16px; text-decoration: none;">Back to home</a>
+            <button type="button" onClick="{{undo}}" class="sg-btn sg-btn-ghost" style="height: 52px;">Undo</button>
+          </div>
+        </div>
+      </sc-if>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { freq: 'm', bought: false }; }
+  renderVals() {
+    var self = this, st = this.state, cur = st.freq;
+    var opts = [
+      { id: 'm', label: 'Monthly', price: '€3', per: 'a month', hint: "That's €36 a year. You can switch at renewal.", total: '€86 a month' },
+      { id: 'y', label: 'Yearly', price: '€34', per: 'a year', hint: 'Save €2 compared with paying monthly.', total: '€1,030 a year' }
+    ];
+    var pick = opts.filter(function (o) { return o.id === cur; })[0];
+    return {
+      reviewing: !st.bought,
+      bought: st.bought,
+      price: pick.price, per: pick.per, hint: pick.hint, total: pick.total,
+      buy: function () { self.setState({ bought: true }); },
+      undo: function () { self.setState({ bought: false }); },
+      points: [
+        { t: 'Theft and damage, anywhere', s: 'In the street, at work, on holiday.', d: 'M5 12.5l4.5 4.5L19 7', bg: 'var(--sky-soft)', ink: 'var(--sky-deep)' },
+        { t: 'You pay the first €50', s: 'Per claim. Ageas pays the rest, up to €900.', d: 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM12 8v4.5M12 16v.01', bg: 'var(--surface-cloud)', ink: 'var(--ink)' },
+        { t: 'Lock it when you leave it', s: "Otherwise theft isn't covered.", d: 'M7 11V8a5 5 0 0 1 10 0v3M5 11h14v10H5z', bg: 'var(--surface-cloud)', ink: 'var(--ink)' }
+      ].map(function (p, i) { return Object.assign({}, p, { delay: (0.1 + i * 0.06) + 's' }); }),
+      freq: opts.map(function (o) {
+        var on = o.id === cur;
+        return {
+          label: o.label,
+          pressed: on ? 'true' : 'false',
+          bg: on ? 'var(--white)' : 'transparent',
+          color: on ? 'var(--link)' : 'var(--on-cobalt)',
+          pick: function () { self.setState({ freq: o.id }); }
+        };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

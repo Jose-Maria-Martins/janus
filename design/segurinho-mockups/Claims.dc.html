@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Claims</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/segurinho/tokens.css">
+<link rel="stylesheet" href="ds/segurinho/components/bundle.css">
+<script src="ds/segurinho/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;700;800&amp;display=swap">
+<style>
+body{margin:0;background:var(--surface)}
+a{color:var(--link)}a:not(.sg-btn):hover{color:var(--cobalt-hover)}
+svg{display:block;flex:none}
+@keyframes an-up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes an-fill{from{transform:scaleX(0)}to{transform:none}}
+@keyframes an-pulse{0%{box-shadow:0 0 0 0 rgba(255,255,255,0.7)}70%{box-shadow:0 0 0 10px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+@keyframes an-glow{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-16px,12px) scale(1.08)}}
+.an-up{animation:an-up .45s cubic-bezier(.2,.8,.2,1) both}
+.an-fill{transform-origin:left;animation:an-fill .6s cubic-bezier(.2,.8,.2,1) both}
+.an-pulse{animation:an-pulse 1.8s ease-out infinite}
+.an-glow{animation:an-glow 10s ease-in-out infinite}
+.lift{transition:transform .2s ease}
+.lift:hover{transform:translateY(-2px)}
+@media (prefers-reduced-motion: reduce){.an-up,.an-fill,.an-pulse,.an-glow{animation:none}.lift{transition:none}}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 844px; overflow: hidden; background: var(--surface); color: var(--ink); font-family: var(--font-text);">
+
+  <header style="padding: 24px 20px 0;">
+    <h1 style="margin: 0; font: 700 30px/1.2 var(--font-display); letter-spacing: -0.01em;">Claims</h1>
+    <p style="margin: 6px 0 0; font-size: 15px; line-height: 22px; color: var(--ink-muted);">With any insurer. We follow every step for you.</p>
+  </header>
+
+  <a href="ClaimDetail.dc.html" class="lift an-up" style="position: relative; overflow: hidden; display: block; margin: 20px 16px 0; padding: 20px; border-radius: 24px; background: var(--cobalt); color: var(--on-cobalt); text-decoration: none; box-shadow: 0 16px 40px rgba(37,99,235,0.28);">
+    <div aria-hidden="true" class="an-glow" style="position: absolute; top: -110px; right: -70px; width: 240px; height: 240px; border-radius: 9999px; background: var(--sky); opacity: 0.5; filter: blur(60px);"></div>
+    <div style="position: relative; display: flex; justify-content: space-between; align-items: center; gap: 12px;">
+      <span style="font-size: 13px; font-weight: 700; color: var(--on-cobalt-muted);">Open, step 3 of 4</span>
+      <span style="font-size: 13px; color: var(--on-cobalt-muted);">Tranquilidade</span>
+    </div>
+    <p style="position: relative; margin: 10px 0 0; font: 700 21px/1.3 var(--font-display);">Water leak from upstairs</p>
+
+    <div aria-hidden="true" style="position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; align-items: center; margin-top: 18px;">
+      <span class="an-fill" style="height: 6px; border-radius: 9999px; background: var(--white); animation-delay: .2s;"></span>
+      <span class="an-fill" style="height: 6px; border-radius: 9999px; background: var(--white); animation-delay: .4s;"></span>
+      <span style="position: relative; height: 6px; border-radius: 9999px; background: rgba(255,255,255,0.3);">
+        <span class="an-pulse" style="position: absolute; left: 0; top: -4px; width: 14px; height: 14px; border-radius: 9999px; background: var(--white);"></span>
+      </span>
+      <span style="height: 6px; border-radius: 9999px; background: rgba(255,255,255,0.3);"></span>
+    </div>
+
+    <div style="position: relative; display: flex; align-items: center; gap: 12px; margin-top: 18px; padding: 12px 14px; border-radius: 16px; background: rgba(255,255,255,0.14);">
+      <span style="text-align: center; width: 40px;">
+        <span style="display: block; font: 800 20px/1 var(--font-display);">5</span>
+        <span style="display: block; margin-top: 2px; font-size: 11px; font-weight: 700; color: var(--on-cobalt-muted);">DEC</span>
+      </span>
+      <span style="flex-grow: 1; font-size: 14px; line-height: 20px;"><strong>Assessor visit</strong>, 9:00–13:00</span>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"></path></svg>
+    </div>
+  </a>
+
+  <a href="ReportCovered.dc.html" class="lift an-up" style="display: flex; align-items: center; gap: 14px; margin: 12px 16px 0; padding: 16px 18px; border-radius: 20px; background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--line-strong); color: var(--ink); text-decoration: none; animation-delay: .08s;">
+    <span style="width: 44px; height: 44px; border-radius: 14px; background: var(--cobalt-soft); color: var(--link); display: grid; place-items: center;">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>
+    </span>
+    <span style="flex-grow: 1;">
+      <span style="display: block; font-size: 16px; line-height: 22px; font-weight: 700;">Report something</span>
+      <span style="display: block; font-size: 13px; line-height: 18px; color: var(--ink-muted);">We check if it's covered before you start</span>
+    </span>
+  </a>
+
+  <h2 style="margin: 28px 20px 10px; font: 700 18px/1.3 var(--font-display);">Closed</h2>
+  <a href="ClaimDetail.dc.html" class="an-up" style="display: flex; align-items: center; gap: 12px; margin: 0 16px; padding: 14px 16px; border-radius: 20px; background: var(--surface-cloud); color: var(--ink); text-decoration: none; animation-delay: .16s;">
+    <span style="width: 44px; height: 44px; border-radius: 14px; background: var(--success-soft); color: var(--success-ink); display: grid; place-items: center;">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 13l2-6h14l2 6v5H3zM3 13h18M7 18v2M17 18v2"></path></svg>
+    </span>
+    <div style="flex-grow: 1; min-width: 0;">
+      <p style="margin: 0; font-size: 15px; line-height: 21px; font-weight: 700;">Broken windscreen</p>
+      <p style="margin: 2px 0 0; font-size: 13px; line-height: 18px; color: var(--ink-muted);">Fidelidade paid in 6 days</p>
+    </div>
+    <span class="sg-badge sg-badge-success">€0 for you</span>
+  </a>
+
+  <div style="position: absolute; left: 0; right: 0; bottom: 0;">
+    <dc-import name="TabBar" current="claims" hint-size="390px,84px"></dc-import>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return {};
+  }
+}
+</script>
+</body>
+</html>
