@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Add your policies</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/segurinho/tokens.css">
+<link rel="stylesheet" href="ds/segurinho/components/bundle.css">
+<script src="ds/segurinho/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;700;800&amp;display=swap">
+<style>
+body{margin:0;background:var(--surface)}
+a{color:var(--link)}a:not(.sg-btn):hover{color:var(--cobalt-hover)}
+svg{display:block;flex:none}
+button{font-family:inherit;cursor:pointer}
+@keyframes an-up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.an-up{animation:an-up .45s ease-out both}
+.opt{transition:box-shadow .2s ease, background-color .2s ease, transform .2s ease}
+.opt:active{transform:scale(.98)}
+@media (prefers-reduced-motion: reduce){.an-up{animation:none}.opt{transition:none}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; overflow: hidden; box-sizing: border-box; padding: 16px 20px 28px; background: var(--surface); color: var(--ink); font-family: var(--font-text); display: flex; flex-direction: column;">
+
+  <header style="display: flex; align-items: center; gap: 16px;">
+    <a href="SignUp.dc.html" aria-label="Back" style="width: 44px; height: 44px; border-radius: 9999px; background: var(--surface-cloud); color: var(--ink); display: grid; place-items: center;">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
+    </a>
+    <div role="progressbar" aria-label="Step 2 of 4" aria-valuenow="2" aria-valuemin="1" aria-valuemax="4" style="flex-grow: 1; height: 6px; border-radius: 9999px; background: var(--cobalt-tint);">
+      <div style="width: 50%; height: 6px; border-radius: 9999px; background: var(--cobalt);"></div>
+    </div>
+  </header>
+
+  <h1 style="margin: 28px 0 0; font: 700 32px/1.2 var(--font-display); letter-spacing: -0.01em;">How should we get your policies?</h1>
+  <p style="margin: 10px 0 0; font-size: 16px; line-height: 24px; color: var(--ink-muted);">Pick whatever works best for you. You can add more later.</p>
+
+  <div role="radiogroup" aria-label="How to add your policies" style="display: grid; gap: 12px; margin-top: 28px;">
+    <sc-for list="{{options}}" as="o" hint-placeholder-count="3">
+      <button type="button" role="radio" aria-checked="{{o.checked}}" onClick="{{o.pick}}" class="opt an-up" style="display: flex; align-items: center; gap: 14px; padding: 18px 16px; border: 0; border-radius: 20px; background: {{o.bg}}; box-shadow: {{o.ring}}; text-align: left; color: var(--ink); animation-delay: {{o.delay}};">
+        <span style="width: 52px; height: 52px; border-radius: 16px; background: {{o.tileBg}}; color: {{o.tileInk}}; display: grid; place-items: center;">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{o.d}}"></path></svg>
+        </span>
+        <span style="flex-grow: 1; min-width: 0;">
+          <span style="display: block; font-size: 17px; line-height: 24px; font-weight: 700;">{{o.title}}</span>
+          <span style="display: block; margin-top: 2px; font-size: 14px; line-height: 20px; color: var(--ink-muted);">{{o.sub}}</span>
+        </span>
+        <span aria-hidden="true" style="width: 24px; height: 24px; border-radius: 9999px; box-shadow: {{o.radio}}; display: grid; place-items: center;">
+          <span style="width: 12px; height: 12px; border-radius: 9999px; background: {{o.dot}};"></span>
+        </span>
+      </button>
+    </sc-for>
+  </div>
+
+  <div style="flex-grow: 1;"></div>
+
+  <a href="Insurers.dc.html" class="sg-btn sg-btn-primary" style="height: 52px; justify-content: center; font-size: 16px; text-decoration: none;">{{cta}}</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { opt: 'a' }; }
+  renderVals() {
+    var self = this, st = this.state;
+    var opts = [
+      { id: 'a', title: 'Find them for me', sub: "Give us your NIF, we'll find the rest.", cta: 'Continue', d: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM21 21l-5-5M8 11h6M11 8v6' },
+      { id: 'b1', title: 'Upload PDFs or photos', sub: 'Got the papers? We read them and check.', cta: 'Choose files', d: 'M4 8h3l2-3h6l2 3h3v11H4zM12 17a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z' },
+      { id: 'b2', title: 'Tell us what you have', sub: 'Pick insurers and policy types from a list.', cta: 'Continue', d: 'M9 4h6v3H9zM7 5H5v16h14V5h-2M9 12h6M9 16h4' }
+    ];
+    var cur = opts.filter(function (o) { return o.id === st.opt; })[0];
+    return {
+      cta: cur.cta,
+      options: opts.map(function (o, i) {
+        var on = st.opt === o.id;
+        return {
+          title: o.title, sub: o.sub, d: o.d,
+          delay: (0.05 + i * 0.07) + 's',
+          checked: on ? 'true' : 'false',
+          bg: on ? 'var(--cobalt-soft)' : 'var(--surface-cloud)',
+          ring: on ? 'inset 0 0 0 2px var(--cobalt)' : 'none',
+          tileBg: on ? 'var(--cobalt)' : 'var(--surface)',
+          tileInk: on ? 'var(--on-cobalt)' : 'var(--link)',
+          radio: on ? 'inset 0 0 0 2px var(--cobalt)' : 'inset 0 0 0 2px var(--line-strong)',
+          dot: on ? 'var(--cobalt)' : 'transparent',
+          pick: function () { self.setState({ opt: o.id }); }
+        };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

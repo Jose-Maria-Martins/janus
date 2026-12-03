@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Home (desktop)</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/segurinho/tokens.css">
+<link rel="stylesheet" href="ds/segurinho/components/bundle.css">
+<script src="ds/segurinho/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;700;800&amp;display=swap">
+<style>
+body{margin:0;background:var(--surface)}
+a{color:var(--link)}a:not(.sg-btn):hover{color:var(--cobalt-hover)}
+svg{display:block;flex:none}
+button{font-family:inherit;cursor:pointer}
+@keyframes an-up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes an-pop{from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes an-glow{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-20px,14px) scale(1.08)}}
+.an-up{animation:an-up .5s cubic-bezier(.2,.8,.2,1) both}
+.an-pop{animation:an-pop .6s cubic-bezier(.34,1.56,.64,1) both}
+.an-glow{animation:an-glow 12s ease-in-out infinite}
+.lift{transition:transform .2s ease, box-shadow .2s ease}
+.lift:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(11,19,43,0.12)}
+@media (prefers-reduced-motion: reduce){.an-up,.an-pop,.an-glow{animation:none}.lift{transition:none}}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--surface); color: var(--ink); font-family: var(--font-text);">
+
+  <aside style="flex: 1 1 240px; background: var(--surface-cloud); border-right: 1px solid var(--line);">
+    <dc-import name="Sidebar" current="home" hint-size="100%,460px"></dc-import>
+  </aside>
+
+  <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-wrap: wrap;">
+    <main style="flex: 999 1 520px; min-width: 0; padding: 32px 40px 48px; box-sizing: border-box;">
+
+      <section style="position: relative; overflow: hidden; padding: 28px; border-radius: 28px; background: var(--cobalt); color: var(--on-cobalt);">
+        <div aria-hidden="true" class="an-glow" style="position: absolute; top: -160px; right: -60px; width: 420px; height: 420px; border-radius: 9999px; background: var(--sky); opacity: 0.5; filter: blur(80px);"></div>
+        <div aria-hidden="true" class="an-glow" style="position: absolute; bottom: -200px; left: -140px; width: 420px; height: 420px; border-radius: 9999px; background: var(--ink); opacity: 0.35; filter: blur(80px); animation-delay: -6s;"></div>
+
+        <div style="position: relative; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 28px; align-items: center;">
+          <div class="an-up">
+            <h1 style="margin: 0; font: 700 28px/1.2 var(--font-display);">Hi, Inês</h1>
+            <div style="display: flex; align-items: center; gap: 12px; margin-top: 28px;">
+              <p style="margin: 0; font-size: 15px; line-height: 22px; color: var(--on-cobalt-muted);">{{totalLabel}}</p>
+              <div role="group" aria-label="Show per" style="display: flex; padding: 3px; border-radius: 9999px; background: rgba(255,255,255,0.16);">
+                <sc-for list="{{periods}}" as="p" hint-placeholder-count="2">
+                  <button type="button" aria-pressed="{{p.pressed}}" onClick="{{p.pick}}" style="height: 28px; padding: 0 12px; border: 0; border-radius: 9999px; font-size: 13px; font-weight: 600; background: {{p.bg}}; color: {{p.color}};">{{p.label}}</button>
+                </sc-for>
+              </div>
+            </div>
+            <p style="margin: 6px 0 0; font: 800 64px/1 var(--font-display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums;">{{total}}</p>
+            <p style="margin: 14px 0 0; font-size: 14px; line-height: 20px; color: var(--on-cobalt-muted);">4 active policies with 4 insurers.</p>
+          </div>
+
+          <div>
+            <sc-if value="{{hasItems}}" hint-placeholder-val="{{true}}">
+              <article class="an-pop" style="padding: 22px; border-radius: 22px; background: var(--surface); color: var(--ink); box-shadow: 0 20px 48px rgba(11,19,43,0.22); animation-delay: .12s;">
+                <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+                  <span style="display: inline-flex; align-items: center; gap: 8px; height: 28px; padding: 0 12px 0 6px; border-radius: 9999px; background: {{f.chipBg}}; color: {{f.chipInk}}; font-size: 13px; font-weight: 700;">
+                    <span style="width: 20px; height: 20px; border-radius: 9999px; background: {{f.chipInk}}; color: var(--white); display: grid; place-items: center;">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{f.d}}"></path></svg>
+                    </span>
+                    {{f.kind}}
+                  </span>
+                  <span style="font-size: 13px; font-weight: 600; color: var(--ink-muted);">{{counter}}</span>
+                </div>
+                <p style="margin: 14px 0 0; font: 700 21px/1.3 var(--font-display); letter-spacing: -0.01em;">{{f.title}}</p>
+                <p style="margin: 6px 0 0; font-size: 15px; line-height: 22px; color: var(--ink-muted);">{{f.why}}</p>
+                <div style="display: flex; gap: 8px; margin-top: 18px;">
+                  <a href="{{f.href}}" class="sg-btn sg-btn-primary" style="text-decoration: none;">{{f.action}}</a>
+                  <button type="button" onClick="{{dismiss}}" class="sg-btn sg-btn-secondary">{{f.later}}</button>
+                </div>
+              </article>
+            </sc-if>
+            <sc-if value="{{noItems}}" hint-placeholder-val="{{false}}">
+              <div style="padding: 22px; border-radius: 22px; background: var(--surface); color: var(--ink); display: flex; gap: 14px; align-items: center;">
+                <span style="width: 44px; height: 44px; border-radius: 9999px; background: var(--sky); color: var(--on-sky); display: grid; place-items: center;">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>
+                </span>
+                <p style="margin: 0; flex-grow: 1; font-size: 15px; line-height: 22px;"><strong>You're all set.</strong> We'll tell you 30 days before anything changes.</p>
+                <button type="button" onClick="{{reset}}" class="sg-btn sg-btn-ghost sg-btn-sm">Undo</button>
+              </div>
+            </sc-if>
+          </div>
+        </div>
+      </section>
+
+      <section aria-labelledby="mine-d" style="margin-top: 36px;">
+        <div style="display: flex; align-items: baseline; justify-content: space-between; gap: 12px;">
+          <h2 id="mine-d" style="margin: 0; font: 700 22px/1.3 var(--font-display);">Your policies</h2>
+          <span style="font-size: 14px; color: var(--ink-muted);">Next renewal first</span>
+        </div>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 14px; margin-top: 14px;">
+          <sc-for list="{{policies}}" as="p" hint-placeholder-count="4">
+            <a href="PolicyDesktop.dc.html" class="lift an-up" style="display: flex; flex-direction: column; gap: 14px; padding: 20px; border-radius: 20px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); text-decoration: none; animation-delay: {{p.delay}};">
+              <div style="display: flex; align-items: center; justify-content: space-between;">
+                <span style="width: 48px; height: 48px; border-radius: 16px; background: {{p.tileBg}}; color: {{p.tileInk}}; display: grid; place-items: center;">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{p.d}}"></path></svg>
+                </span>
+                <sc-if value="{{p.hasFlag}}" hint-placeholder-val="{{false}}"><span class="sg-badge sg-badge-danger">{{p.flag}}</span></sc-if>
+              </div>
+              <div>
+                <p style="margin: 0; font-size: 17px; line-height: 24px; font-weight: 700;">{{p.name}}</p>
+                <p style="margin: 2px 0 0; font-size: 14px; line-height: 20px; color: var(--ink-muted);">{{p.sub}}</p>
+              </div>
+              <p style="margin: 0; font: 700 24px/1 var(--font-display); font-variant-numeric: tabular-nums;">{{p.price}}<span style="font: 500 14px/1 var(--font-text); color: var(--ink-muted);"> {{per}}</span></p>
+            </a>
+          </sc-for>
+        </div>
+      </section>
+
+      <section aria-labelledby="pay-d" style="margin-top: 36px;">
+        <h2 id="pay-d" style="margin: 0; font: 700 22px/1.3 var(--font-display);">Coming up</h2>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr)); gap: 14px; margin-top: 14px;">
+          <sc-for list="{{payments}}" as="p" hint-placeholder-count="3">
+            <div style="display: flex; align-items: center; gap: 14px; padding: 14px 16px; border-radius: 16px; background: var(--surface-cloud);">
+              <span style="width: 48px; text-align: center;">
+                <span style="display: block; font: 800 20px/1 var(--font-display);">{{p.day}}</span>
+                <span style="display: block; margin-top: 2px; font-size: 12px; font-weight: 600; color: var(--ink-muted);">{{p.month}}</span>
+              </span>
+              <span style="flex-grow: 1; font-size: 14px; line-height: 20px;">{{p.name}}</span>
+              <span style="font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums;">{{p.amount}}</span>
+            </div>
+          </sc-for>
+        </div>
+      </section>
+    </main>
+
+    <sc-if value="{{chatOpen}}" hint-placeholder-val="{{false}}">
+    <aside id="chat" aria-label="Chat" class="an-up" style="flex: 1 1 320px; min-width: 0; box-sizing: border-box; padding: 32px 28px; display: flex; flex-direction: column; gap: 14px; background: var(--surface-cloud); border-left: 1px solid var(--line);">
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <x-import component-from-global-scope="Segurinho.Logo" mark="pill" size="{{pillSize}}" wordmark="{{no}}"></x-import>
+        <div>
+          <p style="margin: 0; font: 700 17px/1.3 var(--font-display);">Ask anything</p>
+          <p style="margin: 0; font-size: 13px; line-height: 18px; color: var(--ink-muted);">Answers from your policies, with the clause</p>
+        </div>
+        <button type="button" aria-label="Close chat" onClick="{{closeChat}}" style="margin-left: auto; width: 36px; height: 36px; border: 0; border-radius: 9999px; background: var(--surface); color: var(--ink); display: grid; place-items: center;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+        </button>
+      </div>
+
+      <p style="margin: 8px 0 0; align-self: flex-end; max-width: 280px; padding: 12px 14px; border-radius: 18px 18px 6px 18px; background: var(--cobalt); color: var(--on-cobalt); font-size: 15px; line-height: 22px;">{{a.q}}</p>
+      <div class="an-up" style="max-width: 300px; padding: 14px; border-radius: 18px 18px 18px 6px; background: var(--surface); box-shadow: 0 4px 14px rgba(11,19,43,0.06);">
+        <span class="{{a.badgeClass}}">{{a.badge}}</span>
+        <p style="margin: 8px 0 0; font-size: 15px; line-height: 22px;">{{a.answer}}</p>
+        <a href="PolicyDesktop.dc.html" style="display: flex; gap: 6px; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 13px; line-height: 18px; text-decoration: none;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-top: 2px;"><path d="M14 3H6v18h12V7zM14 3v4h4M9 13h6M9 17h6"></path></svg>
+          {{a.clause}}
+        </a>
+      </div>
+
+      <div style="flex-grow: 1;"></div>
+
+      <p style="margin: 0; font-size: 13px; font-weight: 600; color: var(--ink-muted);">Try asking</p>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+        <sc-for list="{{questions}}" as="q" hint-placeholder-count="3">
+          <button type="button" aria-pressed="{{q.pressed}}" onClick="{{q.pick}}" style="padding: 9px 14px; border: 0; border-radius: 9999px; background: {{q.bg}}; box-shadow: {{q.ring}}; color: {{q.color}}; font-size: 14px; line-height: 20px; font-weight: 600; text-align: left;">{{q.short}}</button>
+        </sc-for>
+      </div>
+      <div style="display: flex; align-items: center; gap: 8px; padding: 6px 6px 6px 16px; border-radius: 9999px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-strong);">
+        <label for="ask-d" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">Your question</label>
+        <input id="ask-d" placeholder="Am I covered if…" style="flex-grow: 1; min-width: 0; border: 0; background: transparent; font: 400 15px/22px var(--font-text); color: var(--ink); outline: none;">
+        <button type="button" aria-label="Send" style="width: 40px; height: 40px; border-radius: 9999px; border: 0; background: var(--cobalt); color: var(--on-cobalt); display: grid; place-items: center;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg>
+        </button>
+      </div>
+    </aside>
+    </sc-if>
+  </div>
+  <sc-if value="{{chatClosed}}" hint-placeholder-val="{{true}}">
+    <button type="button" aria-label="Open chat" aria-controls="chat" aria-expanded="false" onClick="{{openChat}}" class="lift an-pop" style="position: fixed; right: 32px; bottom: 32px; z-index: 5; padding: 10px; border: 0; border-radius: 9999px; background: var(--surface); box-shadow: 0 12px 32px rgba(11,19,43,0.18), inset 0 0 0 1px var(--line);">
+      <x-import component-from-global-scope="Segurinho.Logo" mark="pill" size="{{fabSize}}" wordmark="{{no}}"></x-import>
+    </button>
+  </sc-if>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    var self = this, hash = function () { return typeof location !== 'undefined' && location.hash === '#chat'; };
+    this.state = { period: 'm', done: [], q: 0, chat: hash() };
+    if (typeof window !== 'undefined') window.addEventListener('hashchange', function () { if (hash()) self.setState({ chat: true }); });
+  }
+  renderVals() {
+    var self = this, st = this.state, yr = st.period === 'y';
+    function eur(n) { return '€' + n.toLocaleString('en-GB', { minimumFractionDigits: n % 1 ? 2 : 0 }); }
+    var all = [
+      { id: 'renew', kind: 'Renewal', d: 'M5 5h14v15H5zM5 10h14M9 3v4M15 3v4', chipBg: 'var(--cobalt-soft)', chipInk: 'var(--link)',
+        title: 'Your car insurance goes up €54 on 2 Jan', why: 'Ageas gives you the same cover for €78 less a year.', action: 'Compare offers', href: 'CompareDesktop.dc.html', later: 'Later' },
+      { id: 'double', kind: 'Paying twice', d: 'M8 8h12v12H8zM4 16V4h12', chipBg: 'var(--danger-soft)', chipInk: 'var(--danger-ink)',
+        title: "You're paying twice for travel cover", why: 'Your Visa card already covers your trips.', action: 'See why', href: 'BuyDesktop.dc.html', later: 'Later' },
+      { id: 'gap', kind: 'Gap', d: 'M12 5v14M5 12h14', chipBg: 'var(--sky-soft)', chipInk: 'var(--sky-deep)',
+        title: "Your bike isn't covered outside home", why: 'Cover it from €3 a month.', action: 'See options', href: 'BuyReviewDesktop.dc.html', later: 'Later' },
+      { id: 'life', kind: 'Check-in', d: 'M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7', chipBg: 'var(--surface-cloud)', chipInk: 'var(--ink)',
+        title: 'Has anything changed this year?', why: 'New job, flat or car? Your cover might need a tweak.', action: 'Tell us', href: 'CheckInDesktop.dc.html', later: 'Nothing' }
+    ];
+    var left = all.filter(function (f) { return st.done.indexOf(f.id) < 0; });
+    var n = left.length;
+    var policies = [
+      { m: 38, name: 'Car', sub: 'Fidelidade, renews 2 Jan', flag: 'Up €54', tileBg: 'var(--cobalt-soft)', tileInk: 'var(--link)', d: 'M3 13l2-6h14l2 6v5H3zM3 13h18M7 18v2M17 18v2' },
+      { m: 4, name: 'Travel', sub: 'Allianz, renews 15 Feb', flag: 'Paying twice', tileBg: 'var(--sky-soft)', tileInk: 'var(--sky-deep)', d: 'M2 16l20-8-6 13-4-6zM12 15l-2 5' },
+      { m: 9, name: 'Home contents', sub: 'Tranquilidade, renews 1 Mar', flag: '', tileBg: 'var(--success-soft)', tileInk: 'var(--success-ink)', d: 'M3 10.5 12 3l9 7.5V20H3zM9 20v-6h6v6' },
+      { m: 32, name: 'Health', sub: 'Médis, renews 1 Jun', flag: '', tileBg: 'var(--cobalt-tint)', tileInk: 'var(--ink)', d: 'M12 20s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z' }
+    ];
+    var qs = [
+      { short: 'Broken car window?', q: 'Am I covered if someone breaks my car window?', badge: 'Covered', tone: 'covered', answer: "Yes. Broken glass is covered and you don't pay a deductible.", clause: 'Fidelidade car policy, Art. 9: Broken glass' },
+      { short: 'Dentist?', q: 'Does my health insurance cover the dentist?', badge: 'In part', tone: 'info', answer: 'Check-ups only, at 20% off in the Médis network. Treatment is not included.', clause: 'Médis health policy, Art. 5.2: Dental care' },
+      { short: 'Laptop stolen at home?', q: 'If my laptop is stolen at home, who pays?', badge: 'Covered', tone: 'covered', answer: 'Your contents policy pays up to €2,500 per item. You pay the first €150.', clause: 'Tranquilidade contents policy, Art. 3.4: Theft' }
+    ];
+    var a = qs[st.q];
+    return {
+      pillSize: 40, fabSize: 44, no: false,
+      chatOpen: !!st.chat, chatClosed: !st.chat,
+      openChat: function () { self.setState({ chat: true }); },
+      closeChat: function () { if (typeof history !== 'undefined' && location.hash === '#chat') history.replaceState(null, '', location.pathname + location.search); self.setState({ chat: false }); },
+      totalLabel: yr ? 'You pay a year' : 'Your monthly bill',
+      total: eur(yr ? 996 : 83),
+      per: yr ? 'a year' : 'a month',
+      periods: [['m', 'Month'], ['y', 'Year']].map(function (p) {
+        var on = st.period === p[0];
+        return { label: p[1], pressed: on ? 'true' : 'false', bg: on ? 'var(--white)' : 'transparent', color: on ? 'var(--link)' : 'var(--on-cobalt)', pick: function () { self.setState({ period: p[0] }); } };
+      }),
+      hasItems: n > 0, noItems: n === 0,
+      counter: n ? '1 of ' + n : '',
+      f: n ? left[0] : all[0],
+      dismiss: function () { if (n) self.setState({ done: st.done.concat([left[0].id]) }); },
+      reset: function () { self.setState({ done: [] }); },
+      policies: policies.map(function (p, i) {
+        return Object.assign({}, p, { price: eur(yr ? p.m * 12 : p.m), hasFlag: !!p.flag, delay: (0.2 + i * 0.06) + 's' });
+      }),
+      payments: [['1', 'Jan', 'Médis health', 32], ['2', 'Jan', 'Car, new price', 42.5], ['8', 'Jan', 'Home contents', 9]].map(function (p) {
+        return { day: p[0], month: p[1], name: p[2], amount: eur(p[3]) };
+      }),
+      a: { q: a.q, badge: a.badge, badgeClass: 'sg-badge sg-badge-' + a.tone, answer: a.answer, clause: a.clause },
+      questions: qs.map(function (x, k) {
+        var on = k === st.q;
+        return { short: x.short, pressed: on ? 'true' : 'false', bg: on ? 'var(--cobalt)' : 'var(--surface)', color: on ? 'var(--on-cobalt)' : 'var(--ink)', ring: on ? 'none' : 'inset 0 0 0 1px var(--line)', pick: function () { self.setState({ q: k }); } };
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

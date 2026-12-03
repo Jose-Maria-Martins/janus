@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Life check-in</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/segurinho/tokens.css">
+<link rel="stylesheet" href="ds/segurinho/components/bundle.css">
+<script src="ds/segurinho/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;700;800&amp;display=swap">
+<style>
+body{margin:0;background:var(--surface)}
+a{color:var(--link)}a:not(.sg-btn):hover{color:var(--cobalt-hover)}
+svg{display:block;flex:none}
+button{font-family:inherit;cursor:pointer}
+@keyframes an-up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.an-up{animation:an-up .4s ease-out both}
+.chip{transition:background-color .15s ease, color .15s ease, transform .15s ease}
+.chip:active{transform:scale(.96)}
+@media (prefers-reduced-motion: reduce){.an-up{animation:none}.chip{transition:none}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; overflow: hidden; box-sizing: border-box; padding: 16px 20px 28px; background: var(--surface); color: var(--ink); font-family: var(--font-text); display: flex; flex-direction: column;">
+
+  <header>
+    <a href="Main.dc.html" aria-label="Back" style="width: 44px; height: 44px; border-radius: 9999px; background: var(--surface-cloud); color: var(--ink); display: grid; place-items: center;">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
+    </a>
+  </header>
+
+  <h1 style="margin: 28px 0 0; font: 700 32px/1.2 var(--font-display); letter-spacing: -0.01em;">What changed this year?</h1>
+  <p style="margin: 10px 0 0; font-size: 16px; line-height: 24px; color: var(--ink-muted);">Tap all that apply. We'll tell you what to adjust.</p>
+
+  <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 24px;">
+    <sc-for list="{{events}}" as="e" hint-placeholder-count="4">
+      <button type="button" aria-pressed="{{e.pressed}}" onClick="{{e.flip}}" class="chip" style="display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: 16px; border: 0; border-radius: 20px; background: {{e.bg}}; color: {{e.color}}; text-align: left;">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{e.d}}"></path></svg>
+        <span style="font-size: 16px; line-height: 22px; font-weight: 700;">{{e.label}}</span>
+      </button>
+    </sc-for>
+  </div>
+
+  <div style="display: grid; gap: 10px; margin-top: 20px;">
+    <sc-for list="{{advice}}" as="a" hint-placeholder-count="1">
+      <div class="an-up" style="padding: 16px; border-radius: 16px; background: var(--surface-cloud);">
+        <p style="margin: 0; font-size: 15px; line-height: 22px; font-weight: 700;">{{a.label}}</p>
+        <p style="margin: 2px 0 0; font-size: 14px; line-height: 20px; color: var(--ink-body);">{{a.t}}</p>
+      </div>
+    </sc-for>
+  </div>
+
+  <div style="flex-grow: 1;"></div>
+
+  <a href="Main.dc.html" class="sg-btn sg-btn-primary" style="height: 52px; justify-content: center; font-size: 16px; text-decoration: none;">Done</a>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { on: ['job'] }; }
+  renderVals() {
+    var self = this, st = this.state;
+    var events = [
+      { id: 'job', label: 'New job', d: 'M4 8h16v12H4zM9 8V5h6v3M4 13h16', t: 'If your new employer gives you health insurance, you could drop Médis and save €384 a year.' },
+      { id: 'home', label: 'New flat', d: 'M3 10.5 12 3l9 7.5V20H3zM9 20v-6h6v6', t: 'Update the address on your contents policy. The price can change with the area.' },
+      { id: 'car', label: 'New car', d: 'M3 13l2-6h14l2 6v5H3zM3 13h18M7 18v2M17 18v2', t: 'We move your car insurance to the new car before you drive it.' },
+      { id: 'trip', label: 'Long trip', d: 'M2 16l20-8-6 13-4-6zM12 15l-2 5', t: 'Your Visa card covers trips up to 90 days. Longer than that needs its own policy.' }
+    ];
+    return {
+      events: events.map(function (e) {
+        var on = st.on.indexOf(e.id) >= 0;
+        return {
+          label: e.label, d: e.d, pressed: on ? 'true' : 'false',
+          bg: on ? 'var(--cobalt)' : 'var(--surface-cloud)', color: on ? 'var(--on-cobalt)' : 'var(--ink)',
+          flip: function () { var o = st.on.slice(), k = o.indexOf(e.id); if (k >= 0) o.splice(k, 1); else o.push(e.id); self.setState({ on: o }); }
+        };
+      }),
+      advice: events.filter(function (e) { return st.on.indexOf(e.id) >= 0; }).map(function (e) { return { label: e.label, t: e.t }; })
+    };
+  }
+}
+</script>
+</body>
+</html>
