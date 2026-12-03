@@ -38,11 +38,11 @@ Shared pieces: `TabBar.dc.html` is the phone tab bar, and `Sidebar.dc.html` is t
 - `*.dc.html`: one file per screen. Each is HTML with `{{holes}}` and a small `Component` class at the bottom that fills them in and handles taps. They render inside the design canvas, which supplies `support.js`. Opened straight in a browser they show the raw template.
 - `canvas.json`: where each screen sits on the canvas, and its title.
 - `ds/segurinho/`: the Segurinho design tokens (`tokens.css`, `tokens.json`) and the small component bundle the screens use (logo, app icon, buttons, badges).
-- `assets/`: insurer logos (Ageas, Allianz, Generali, Tranquilidade).
+- `assets/`: insurer logos (Ageas, Allianz, Generali, Tranquilidade) and the two people photos.
 
 ## Images
 
-Some phone screens carry the insurer logos inline. The desktop screens load them from canvas uploads instead, so on GitHub those links don't resolve:
+Some phone screens carry the insurer logos inline. The other screens load images from canvas uploads instead, so on GitHub those links don't resolve:
 
 | Link in the files | File here |
 | --- | --- |
@@ -50,5 +50,7 @@ Some phone screens carry the insurer logos inline. The desktop screens load them
 | `/_blob/f8d9111ff794da7d20931d810ff83752` | `assets/allianz.png` |
 | `/_blob/2c5c740f0f176f5af7c327d175a7a4bd` | `assets/generali.png` |
 | `/_blob/b3be3cb056adec5db6a00406a5e0cb8f` | `assets/tranquilidade.png` |
+| `/_blob/ac7a0322573ff84ab339d416fb82b8ac` | `assets/rita.png` (Rita, the claims handler) |
+| `/_blob/2750ed4c97d42d83740cf9df2bccbb2e` | `assets/me.png` (profile picture) |
 
-The two people photos aren't included, because they're stock photos: Rita, the claims handler (`/_blob/ac7a0322573ff84ab339d416fb82b8ac`), and the profile picture (`/_blob/2750ed4c97d42d83740cf9df2bccbb2e`). Insurers without a logo file (Fidelidade, Médis, Zurich, Lusitania, Multicare) use simple placeholder marks.
+Insurers without a logo file (Fidelidade, Médis, Zurich, Lusitania, Multicare) use simple placeholder marks.
