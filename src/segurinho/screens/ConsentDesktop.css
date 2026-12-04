@@ -1,0 +1,14 @@
+/* Ported from design/segurinho-mockups/ConsentDesktop.dc.html; scoped to this screen. */
+:where(.sg-ConsentDesktop) a { color:var(--link) }
+:where(.sg-ConsentDesktop) a:not(.sg-btn):hover { color:var(--cobalt-hover) }
+:where(.sg-ConsentDesktop) svg { display:block;flex:none }
+:where(.sg-ConsentDesktop) button { font-family:inherit;cursor:pointer }
+@keyframes ConsentDesktop-an-up {from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes ConsentDesktop-an-glow {0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-16px,12px) scale(1.08)}}
+:where(.sg-ConsentDesktop) .an-up { animation:ConsentDesktop-an-up .45s cubic-bezier(.2,.8,.2,1) both }
+:where(.sg-ConsentDesktop) .an-glow { animation:ConsentDesktop-an-glow 12s ease-in-out infinite }
+:where(.sg-ConsentDesktop) .lift { transition:transform .2s ease, box-shadow .2s ease }
+:where(.sg-ConsentDesktop) .lift:hover { transform:translateY(-3px);box-shadow:0 14px 32px rgba(11,19,43,0.12) }
+@media (prefers-reduced-motion: reduce) {
+:where(.sg-ConsentDesktop) *, :where(.sg-ConsentDesktop) *::before, :where(.sg-ConsentDesktop) *::after { animation:none !important;transition:none !important }
+}

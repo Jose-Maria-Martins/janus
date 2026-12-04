@@ -1,0 +1,18 @@
+/* Ported from design/segurinho-mockups/ProfileDesktop.dc.html; scoped to this screen. */
+:where(.sg-ProfileDesktop) a { color:var(--link) }
+:where(.sg-ProfileDesktop) a:not(.sg-btn):hover { color:var(--cobalt-hover) }
+:where(.sg-ProfileDesktop) svg { display:block;flex:none }
+:where(.sg-ProfileDesktop) button { font-family:inherit;cursor:pointer }
+@keyframes ProfileDesktop-an-up {from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes ProfileDesktop-an-glow {0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-16px,12px) scale(1.08)}}
+:where(.sg-ProfileDesktop) .an-up { animation:ProfileDesktop-an-up .45s cubic-bezier(.2,.8,.2,1) both }
+:where(.sg-ProfileDesktop) .an-glow { animation:ProfileDesktop-an-glow 12s ease-in-out infinite }
+:where(.sg-ProfileDesktop) .lift { transition:transform .2s ease, box-shadow .2s ease }
+:where(.sg-ProfileDesktop) .lift:hover { transform:translateY(-3px);box-shadow:0 14px 32px rgba(11,19,43,0.12) }
+:where(.sg-ProfileDesktop) .knob { transition:transform .2s cubic-bezier(.34,1.56,.64,1) }
+:where(.sg-ProfileDesktop) .track { transition:background-color .2s ease }
+:where(.sg-ProfileDesktop) .row { transition:background-color .15s ease }
+:where(.sg-ProfileDesktop) .row:hover { background:var(--surface-cloud) }
+@media (prefers-reduced-motion: reduce) {
+:where(.sg-ProfileDesktop) *, :where(.sg-ProfileDesktop) *::before, :where(.sg-ProfileDesktop) *::after { animation:none !important;transition:none !important }
+}

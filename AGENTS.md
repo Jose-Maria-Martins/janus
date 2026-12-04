@@ -1,6 +1,6 @@
 # Working on Janus
 
-Janus is a clickable prototype of a "Revolut for company insurance" app, built for Nova SBE's Product Management in Technology course. Several people build it, each with their own coding agent. This file is for those agents.
+Janus is a clickable prototype of **segurinho**, a personal insurance app that keeps all your policies in one place, built for Nova SBE's Product Management in Technology course. Several people build it, each with their own coding agent. This file is for those agents.
 
 Live site: https://janus.jose-maria-martins.workers.dev
 
@@ -51,13 +51,12 @@ Never run `npm run deploy` or `wrangler deploy`. Cloudflare deploys `main` by it
 ## How the app is built
 
 - **Stack:** Vite, React 19, TypeScript, Tailwind v4, React Router v7 (import from `react-router`), shadcn/ui (`radix-nova` style), lucide-react icons and `motion`.
-- **No backend.** All data comes from `src/data/mock.json`. Dates in it are relative to `anchorDate` and shift to today, so the demo never goes stale. Anything the user changes lives in the store (`src/data/store.ts`: `useStore`, `setState`) and is saved in the browser. **Profile → Reset demo** clears it.
-- **Screens** live in `src/screens/<area>/`. Routes are in `src/App.tsx`.
-- **Look:** dark only, with a palette taken from Revolut's dark app. Use the colour tokens in `src/index.css`. Never hard-code colours.
-- **Reuse these components** before making new ones:
-  - Pages: `TabScreen`, `PushScreen` and `Widget` (`src/components/Screen.tsx`), and `FlowScreen` / `FlowHeading` for step-by-step flows.
-  - Rows: shadcn `Item` (`ItemMedia`, `ItemContent`, `ItemTitle`, `ItemDescription`, `ItemActions`), `RowTitle` for a title with an amount, `IconCircle`, `InsurerLogo`, `PolicyIcon` and `DocRow`.
-  - Overlays and endings: `BottomSheet`, then `SuccessView` when a flow finishes.
-- **Buttons:** the main action is `<Button size="lg" className="w-full">`, and secondary actions use `variant="link"`.
-- **New shadcn components:** `npx shadcn@latest add <name>`.
-- **Words:** short, plain English that a busy company owner understands at a glance. No insurance jargon.
+- **Screens come from the Segurinho mockups** in `design/segurinho-mockups` (one `.dc.html` per screen, phone and desktop). `scripts/port-segurinho-mockups.py` turns each one into `src/segurinho/screens/<Name>.tsx` (markup), `<Name>.logic.ts` (the mockup's own logic and data, as written) and `<Name>.css` (its styles, scoped to the screen). To change a screen, change the mockup and run the script again; don't edit the generated files by hand:
+  ```bash
+  python3 scripts/port-segurinho-mockups.py design/segurinho-mockups .
+  ```
+- **Routes** are in `src/App.tsx`. Each path shows the phone mockup below 1024px and the desktop one from there.
+- **Look:** light, in the Segurinho brand: cobalt, sky and ink, Plus Jakarta Sans for headings and Inter for text. The tokens and the `sg-*` component classes are in `src/segurinho/segurinho.css`. Use the tokens; never hard-code colours.
+- **No backend.** Each screen's data is in its `.logic.ts`. The only thing saved in the browser is whether you've been through the welcome flow (`src/data/store.ts`).
+- **Older screens** in `src/screens` and `src/components` (the dark Revolut-style version) are no longer routed. They stay until the team decides to remove them.
+- **Words:** short, plain English. No insurance jargon. Lowercase "segurinho".

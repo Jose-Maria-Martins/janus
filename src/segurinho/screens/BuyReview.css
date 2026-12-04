@@ -1,0 +1,18 @@
+/* Ported from design/segurinho-mockups/BuyReview.dc.html; scoped to this screen. */
+:where(.sg-BuyReview) a { color:var(--link) }
+:where(.sg-BuyReview) a:not(.sg-btn):hover { color:var(--cobalt-hover) }
+:where(.sg-BuyReview) svg { display:block;flex:none }
+:where(.sg-BuyReview) button { font-family:inherit;cursor:pointer }
+@keyframes BuyReview-an-up {from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes BuyReview-an-pop {from{opacity:0;transform:scale(.5)}to{opacity:1;transform:none}}
+@keyframes BuyReview-an-ride {0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
+@keyframes BuyReview-an-glow {0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-14px,10px) scale(1.08)}}
+@keyframes BuyReview-an-draw {from{stroke-dashoffset:30}to{stroke-dashoffset:0}}
+:where(.sg-BuyReview) .an-up { animation:BuyReview-an-up .45s cubic-bezier(.2,.8,.2,1) both }
+:where(.sg-BuyReview) .an-pop { animation:BuyReview-an-pop .6s cubic-bezier(.34,1.56,.64,1) both }
+:where(.sg-BuyReview) .an-ride { animation:BuyReview-an-ride 3s ease-in-out infinite }
+:where(.sg-BuyReview) .an-glow { animation:BuyReview-an-glow 10s ease-in-out infinite }
+:where(.sg-BuyReview) .an-draw { stroke-dasharray:30;animation:BuyReview-an-draw .5s ease-out .45s both }
+@media (prefers-reduced-motion: reduce) {
+:where(.sg-BuyReview) .an-up, :where(.sg-BuyReview) .an-pop, :where(.sg-BuyReview) .an-ride, :where(.sg-BuyReview) .an-glow, :where(.sg-BuyReview) .an-draw { animation:none }
+}

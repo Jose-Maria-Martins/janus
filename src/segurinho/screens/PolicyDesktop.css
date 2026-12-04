@@ -1,0 +1,16 @@
+/* Ported from design/segurinho-mockups/PolicyDesktop.dc.html; scoped to this screen. */
+:where(.sg-PolicyDesktop) a { color:var(--link) }
+:where(.sg-PolicyDesktop) a:not(.sg-btn):hover { color:var(--cobalt-hover) }
+:where(.sg-PolicyDesktop) svg { display:block;flex:none }
+:where(.sg-PolicyDesktop) button { font-family:inherit;cursor:pointer }
+@keyframes PolicyDesktop-an-up {from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes PolicyDesktop-an-glow {0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-20px,14px) scale(1.08)}}
+@keyframes PolicyDesktop-an-fill {from{width:0}}
+:where(.sg-PolicyDesktop) .an-up { animation:PolicyDesktop-an-up .45s cubic-bezier(.2,.8,.2,1) both }
+:where(.sg-PolicyDesktop) .an-glow { animation:PolicyDesktop-an-glow 12s ease-in-out infinite }
+:where(.sg-PolicyDesktop) .an-fill { animation:PolicyDesktop-an-fill 1.2s cubic-bezier(.2,.8,.2,1) .3s both }
+:where(.sg-PolicyDesktop) .tab { transition:background-color .15s ease,color .15s ease }
+@media (prefers-reduced-motion: reduce) {
+:where(.sg-PolicyDesktop) .an-up, :where(.sg-PolicyDesktop) .an-glow, :where(.sg-PolicyDesktop) .an-fill { animation:none }
+:where(.sg-PolicyDesktop) .tab { transition:none }
+}

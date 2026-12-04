@@ -1,0 +1,9 @@
+/* Ported from design/segurinho-mockups/SignUp.dc.html; scoped to this screen. */
+:where(.sg-SignUp) a { color:var(--link) }
+:where(.sg-SignUp) a:not(.sg-btn):hover { color:var(--cobalt-hover) }
+:where(.sg-SignUp) svg { display:block;flex:none }
+@keyframes SignUp-an-up {from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+:where(.sg-SignUp) .an-up { animation:SignUp-an-up .45s ease-out both }
+@media (prefers-reduced-motion: reduce) {
+:where(.sg-SignUp) .an-up { animation:none }
+}

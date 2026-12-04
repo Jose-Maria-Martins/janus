@@ -1,0 +1,20 @@
+/* Ported from design/segurinho-mockups/ReportCovered.dc.html; scoped to this screen. */
+:where(.sg-ReportCovered) a { color:var(--link) }
+:where(.sg-ReportCovered) a:not(.sg-btn):hover { color:var(--cobalt-hover) }
+:where(.sg-ReportCovered) svg { display:block;flex:none }
+:where(.sg-ReportCovered) button { font-family:inherit;cursor:pointer }
+@keyframes ReportCovered-an-up {from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes ReportCovered-an-pop {from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+@keyframes ReportCovered-an-draw {from{stroke-dashoffset:30}to{stroke-dashoffset:0}}
+@keyframes ReportCovered-an-ring {from{transform:scale(.6);opacity:.8}to{transform:scale(1.6);opacity:0}}
+@keyframes ReportCovered-an-fill {from{width:25%}}
+:where(.sg-ReportCovered) .an-up { animation:ReportCovered-an-up .45s cubic-bezier(.2,.8,.2,1) both }
+:where(.sg-ReportCovered) .an-pop { animation:ReportCovered-an-pop .6s cubic-bezier(.34,1.56,.64,1) both }
+:where(.sg-ReportCovered) .an-draw { stroke-dasharray:30;animation:ReportCovered-an-draw .45s ease-out .4s both }
+:where(.sg-ReportCovered) .an-ring { animation:ReportCovered-an-ring 1.6s ease-out .5s 2 both }
+:where(.sg-ReportCovered) .an-fill { animation:ReportCovered-an-fill .8s cubic-bezier(.2,.8,.2,1) both }
+:where(.sg-ReportCovered) .tick { transition:background-color .15s ease, box-shadow .15s ease }
+@media (prefers-reduced-motion: reduce) {
+:where(.sg-ReportCovered) .an-up, :where(.sg-ReportCovered) .an-pop, :where(.sg-ReportCovered) .an-draw, :where(.sg-ReportCovered) .an-ring, :where(.sg-ReportCovered) .an-fill { animation:none }
+:where(.sg-ReportCovered) .tick { transition:none }
+}

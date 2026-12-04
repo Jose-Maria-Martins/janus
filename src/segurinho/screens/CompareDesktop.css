@@ -1,0 +1,19 @@
+/* Ported from design/segurinho-mockups/CompareDesktop.dc.html; scoped to this screen. */
+:where(.sg-CompareDesktop) a { color:var(--link) }
+:where(.sg-CompareDesktop) a:not(.sg-btn):hover { color:var(--cobalt-hover) }
+:where(.sg-CompareDesktop) svg { display:block;flex:none }
+:where(.sg-CompareDesktop) button { font-family:inherit;cursor:pointer }
+:where(.sg-CompareDesktop) .sr { position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap }
+@keyframes CompareDesktop-an-up {from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes CompareDesktop-an-pop {from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes CompareDesktop-an-fill {from{width:0}}
+:where(.sg-CompareDesktop) .an-up { animation:CompareDesktop-an-up .5s cubic-bezier(.2,.8,.2,1) both }
+:where(.sg-CompareDesktop) .an-pop { animation:CompareDesktop-an-pop .55s cubic-bezier(.34,1.56,.64,1) both }
+:where(.sg-CompareDesktop) .an-fill { animation:CompareDesktop-an-fill 1s cubic-bezier(.2,.8,.2,1) both }
+:where(.sg-CompareDesktop) .offer { transition:transform .2s ease, box-shadow .2s ease }
+:where(.sg-CompareDesktop) .offer:hover { transform:translateY(-3px) }
+@media (prefers-reduced-motion: reduce) {
+:where(.sg-CompareDesktop) .an-up, :where(.sg-CompareDesktop) .an-pop, :where(.sg-CompareDesktop) .an-fill { animation:none }
+:where(.sg-CompareDesktop) .offer { transition:none }
+:where(.sg-CompareDesktop) .offer:hover { transform:none }
+}

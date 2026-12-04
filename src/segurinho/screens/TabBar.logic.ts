@@ -1,0 +1,28 @@
+/* oxlint-disable */
+// @ts-nocheck: the mockup's own screen logic, kept as written in plain JavaScript
+// so it can be copied over again when the mockup changes.
+// From design/segurinho-mockups/TabBar.dc.html.
+import { DCLogic } from '../dc';
+
+export class Logic extends DCLogic {
+  renderVals() {
+    var cur = this.props.current ?? 'home';
+    var tabs = [
+      { id: 'home', label: 'Home', href: '/', d: 'M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z' },
+      { id: 'ask', label: 'Ask', href: '/ask', d: 'M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z' },
+      { id: 'claims', label: 'Claims', href: '/claims', d: 'M9 4h6v3H9zM7 5H5v16h14V5h-2M9 12h6M9 16h4' },
+      { id: 'profile', label: 'Profile', href: '/profile', d: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.6-6 8-6s8 2 8 6' }
+    ];
+    return {
+      tabs: tabs.map(function (t) {
+        var on = t.id === cur;
+        return Object.assign({}, t, {
+          current: on ? 'page' : 'false',
+          color: on ? 'var(--link)' : 'var(--ink-muted)',
+          pill: on ? 'var(--cobalt-soft)' : 'transparent',
+          weight: on ? 700 : 500
+        });
+      })
+    };
+  }
+}

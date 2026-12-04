@@ -1,0 +1,13 @@
+/* Ported from design/segurinho-mockups/CheckIn.dc.html; scoped to this screen. */
+:where(.sg-CheckIn) a { color:var(--link) }
+:where(.sg-CheckIn) a:not(.sg-btn):hover { color:var(--cobalt-hover) }
+:where(.sg-CheckIn) svg { display:block;flex:none }
+:where(.sg-CheckIn) button { font-family:inherit;cursor:pointer }
+@keyframes CheckIn-an-up {from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+:where(.sg-CheckIn) .an-up { animation:CheckIn-an-up .4s ease-out both }
+:where(.sg-CheckIn) .chip { transition:background-color .15s ease, color .15s ease, transform .15s ease }
+:where(.sg-CheckIn) .chip:active { transform:scale(.96) }
+@media (prefers-reduced-motion: reduce) {
+:where(.sg-CheckIn) .an-up { animation:none }
+:where(.sg-CheckIn) .chip { transition:none }
+}

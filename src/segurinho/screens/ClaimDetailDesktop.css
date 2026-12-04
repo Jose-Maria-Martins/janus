@@ -1,0 +1,24 @@
+/* Ported from design/segurinho-mockups/ClaimDetailDesktop.dc.html; scoped to this screen. */
+:where(.sg-ClaimDetailDesktop) a { color:var(--link) }
+:where(.sg-ClaimDetailDesktop) a:not(.sg-btn):hover { color:var(--cobalt-hover) }
+:where(.sg-ClaimDetailDesktop) svg { display:block;flex:none }
+:where(.sg-ClaimDetailDesktop) button { font-family:inherit;cursor:pointer }
+@keyframes ClaimDetailDesktop-an-up {from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes ClaimDetailDesktop-an-glow {0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-16px,12px) scale(1.08)}}
+:where(.sg-ClaimDetailDesktop) .an-up { animation:ClaimDetailDesktop-an-up .45s cubic-bezier(.2,.8,.2,1) both }
+:where(.sg-ClaimDetailDesktop) .an-glow { animation:ClaimDetailDesktop-an-glow 12s ease-in-out infinite }
+:where(.sg-ClaimDetailDesktop) .lift { transition:transform .2s ease, box-shadow .2s ease }
+:where(.sg-ClaimDetailDesktop) .lift:hover { transform:translateY(-3px);box-shadow:0 14px 32px rgba(11,19,43,0.12) }
+:where(.sg-ClaimDetailDesktop) summary { list-style:none }
+:where(.sg-ClaimDetailDesktop) summary::-webkit-details-marker { display:none }
+:where(.sg-ClaimDetailDesktop) details[open] .chev { transform:rotate(180deg) }
+:where(.sg-ClaimDetailDesktop) .chev { transition:transform .2s ease }
+@keyframes ClaimDetailDesktop-an-grow {from{transform:scaleY(0)}to{transform:none}}
+@keyframes ClaimDetailDesktop-an-pulse {0%{box-shadow:0 0 0 0 rgba(56,189,248,0.6)}70%{box-shadow:0 0 0 10px rgba(56,189,248,0)}100%{box-shadow:0 0 0 0 rgba(56,189,248,0)}}
+@keyframes ClaimDetailDesktop-an-fill {from{width:0}}
+:where(.sg-ClaimDetailDesktop) .an-grow { transform-origin:top;animation:ClaimDetailDesktop-an-grow .4s ease-out both }
+:where(.sg-ClaimDetailDesktop) .an-pulse { animation:ClaimDetailDesktop-an-pulse 1.8s ease-out infinite }
+:where(.sg-ClaimDetailDesktop) .an-fill { animation:ClaimDetailDesktop-an-fill 1.1s cubic-bezier(.2,.8,.2,1) .3s both }
+@media (prefers-reduced-motion: reduce) {
+:where(.sg-ClaimDetailDesktop) *, :where(.sg-ClaimDetailDesktop) *::before, :where(.sg-ClaimDetailDesktop) *::after { animation:none !important;transition:none !important }
+}

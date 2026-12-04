@@ -1,0 +1,13 @@
+/* Ported from design/segurinho-mockups/Tracking.dc.html; scoped to this screen. */
+:where(.sg-Tracking) a { color:var(--link) }
+:where(.sg-Tracking) a:not(.sg-btn):hover { color:var(--cobalt-hover) }
+:where(.sg-Tracking) svg { display:block;flex:none }
+@keyframes Tracking-an-ring {from{stroke-dashoffset:415}}
+@keyframes Tracking-an-up {from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes Tracking-an-pulse {0%{box-shadow:0 0 0 0 rgba(56,189,248,.55)}70%{box-shadow:0 0 0 10px rgba(56,189,248,0)}100%{box-shadow:0 0 0 0 rgba(56,189,248,0)}}
+:where(.sg-Tracking) .an-ring { animation:Tracking-an-ring 1.4s .2s cubic-bezier(.2,.8,.2,1) both }
+:where(.sg-Tracking) .an-up { animation:Tracking-an-up .4s ease-out both }
+:where(.sg-Tracking) .an-pulse { animation:Tracking-an-pulse 1.8s ease-out infinite }
+@media (prefers-reduced-motion: reduce) {
+:where(.sg-Tracking) .an-ring, :where(.sg-Tracking) .an-up, :where(.sg-Tracking) .an-pulse { animation:none }
+}

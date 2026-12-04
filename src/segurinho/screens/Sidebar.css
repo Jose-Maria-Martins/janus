@@ -1,0 +1,4 @@
+/* Ported from design/segurinho-mockups/Sidebar.dc.html; scoped to this screen. */
+:where(.sg-Sidebar) svg { display:block;flex:none }
+:where(.sg-Sidebar) .nav-a { transition:background-color .15s ease }
+:where(.sg-Sidebar) .nav-a:hover { background:var(--surface-cloud) }

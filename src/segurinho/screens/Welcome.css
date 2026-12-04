@@ -1,0 +1,20 @@
+/* Ported from design/segurinho-mockups/Welcome.dc.html; scoped to this screen. */
+:where(.sg-Welcome) a { color:var(--link) }
+:where(.sg-Welcome) a:not(.sg-btn):hover { color:var(--cobalt-hover) }
+:where(.sg-Welcome) svg { display:block;flex:none }
+@keyframes Welcome-an-cycle {0%{opacity:0;transform:translateY(16px);filter:blur(6px)}3.4%,21.6%{opacity:1;transform:none;filter:blur(0)}25%,100%{opacity:0;transform:translateY(-16px);filter:blur(6px)}}
+@keyframes Welcome-an-pop {from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes Welcome-an-float {0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes Welcome-an-fill {from{width:0}}
+@keyframes Welcome-an-up {from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes Welcome-an-glow {0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(12px,-10px) scale(1.06)}}
+:where(.sg-Welcome) .an-q { position:absolute;left:0;right:0;top:0;opacity:0;animation:Welcome-an-cycle 10.4s infinite both }
+:where(.sg-Welcome) .an-pop { animation:Welcome-an-pop .6s cubic-bezier(.34,1.56,.64,1) both }
+:where(.sg-Welcome) .an-float { animation:Welcome-an-float 4s ease-in-out infinite }
+:where(.sg-Welcome) .an-fill { animation:Welcome-an-fill 1.2s .4s ease-out both }
+:where(.sg-Welcome) .an-up { animation:Welcome-an-up .45s ease-out both }
+:where(.sg-Welcome) .an-glow { animation:Welcome-an-glow 9s ease-in-out infinite }
+@media (prefers-reduced-motion: reduce) {
+:where(.sg-Welcome) .an-q, :where(.sg-Welcome) .an-pop, :where(.sg-Welcome) .an-float, :where(.sg-Welcome) .an-fill, :where(.sg-Welcome) .an-up, :where(.sg-Welcome) .an-glow { animation:none;opacity:1;filter:none;transform:none }
+:where(.sg-Welcome) .an-q ~ .an-q { display:none }
+}
