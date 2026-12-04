@@ -1,0 +1,17 @@
+/* Ported from design/segurinho-mockups/HomeDesktop.dc.html; scoped to this screen. */
+:where(.sg-HomeDesktop) a { color:var(--link) }
+:where(.sg-HomeDesktop) a:not(.sg-btn):hover { color:var(--cobalt-hover) }
+:where(.sg-HomeDesktop) svg { display:block;flex:none }
+:where(.sg-HomeDesktop) button { font-family:inherit;cursor:pointer }
+@keyframes HomeDesktop-an-up {from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes HomeDesktop-an-pop {from{opacity:0;transform:translateY(20px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes HomeDesktop-an-glow {0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-20px,14px) scale(1.08)}}
+:where(.sg-HomeDesktop) .an-up { animation:HomeDesktop-an-up .5s cubic-bezier(.2,.8,.2,1) both }
+:where(.sg-HomeDesktop) .an-pop { animation:HomeDesktop-an-pop .6s cubic-bezier(.34,1.56,.64,1) both }
+:where(.sg-HomeDesktop) .an-glow { animation:HomeDesktop-an-glow 12s ease-in-out infinite }
+:where(.sg-HomeDesktop) .lift { transition:transform .2s ease, box-shadow .2s ease }
+:where(.sg-HomeDesktop) .lift:hover { transform:translateY(-3px);box-shadow:0 14px 32px rgba(11,19,43,0.12) }
+@media (prefers-reduced-motion: reduce) {
+:where(.sg-HomeDesktop) .an-up, :where(.sg-HomeDesktop) .an-pop, :where(.sg-HomeDesktop) .an-glow { animation:none }
+:where(.sg-HomeDesktop) .lift { transition:none }
+}

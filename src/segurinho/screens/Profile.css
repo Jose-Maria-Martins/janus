@@ -1,0 +1,17 @@
+/* Ported from design/segurinho-mockups/Profile.dc.html; scoped to this screen. */
+:where(.sg-Profile) a { color:var(--link) }
+:where(.sg-Profile) a:not(.sg-btn):hover { color:var(--cobalt-hover) }
+:where(.sg-Profile) svg { display:block;flex:none }
+:where(.sg-Profile) button { font-family:inherit;cursor:pointer }
+@keyframes Profile-an-up {from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes Profile-an-glow {0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-16px,12px) scale(1.08)}}
+:where(.sg-Profile) .an-up { animation:Profile-an-up .45s cubic-bezier(.2,.8,.2,1) both }
+:where(.sg-Profile) .an-glow { animation:Profile-an-glow 10s ease-in-out infinite }
+:where(.sg-Profile) .knob { transition:transform .2s cubic-bezier(.34,1.56,.64,1) }
+:where(.sg-Profile) .track { transition:background-color .2s ease }
+:where(.sg-Profile) .row { transition:background-color .15s ease }
+:where(.sg-Profile) .row:hover { background:var(--surface-cloud) }
+@media (prefers-reduced-motion: reduce) {
+:where(.sg-Profile) .an-up, :where(.sg-Profile) .an-glow { animation:none }
+:where(.sg-Profile) .knob, :where(.sg-Profile) .track, :where(.sg-Profile) .row { transition:none }
+}

@@ -1,0 +1,18 @@
+/* Ported from design/segurinho-mockups/TrackingDesktop.dc.html; scoped to this screen. */
+:where(.sg-TrackingDesktop) a { color:var(--link) }
+:where(.sg-TrackingDesktop) a:not(.sg-btn):hover { color:var(--cobalt-hover) }
+:where(.sg-TrackingDesktop) svg { display:block;flex:none }
+:where(.sg-TrackingDesktop) button { font-family:inherit;cursor:pointer }
+@keyframes TrackingDesktop-an-up {from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes TrackingDesktop-an-glow {0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-16px,12px) scale(1.08)}}
+:where(.sg-TrackingDesktop) .an-up { animation:TrackingDesktop-an-up .45s cubic-bezier(.2,.8,.2,1) both }
+:where(.sg-TrackingDesktop) .an-glow { animation:TrackingDesktop-an-glow 12s ease-in-out infinite }
+:where(.sg-TrackingDesktop) .lift { transition:transform .2s ease, box-shadow .2s ease }
+:where(.sg-TrackingDesktop) .lift:hover { transform:translateY(-3px);box-shadow:0 14px 32px rgba(11,19,43,0.12) }
+@keyframes TrackingDesktop-an-ring {from{stroke-dashoffset:415}}
+@keyframes TrackingDesktop-an-pulse {0%{box-shadow:0 0 0 0 rgba(56,189,248,.55)}70%{box-shadow:0 0 0 10px rgba(56,189,248,0)}100%{box-shadow:0 0 0 0 rgba(56,189,248,0)}}
+:where(.sg-TrackingDesktop) .an-ring { animation:TrackingDesktop-an-ring 1.4s .2s cubic-bezier(.2,.8,.2,1) both }
+:where(.sg-TrackingDesktop) .an-pulse { animation:TrackingDesktop-an-pulse 1.8s ease-out infinite }
+@media (prefers-reduced-motion: reduce) {
+:where(.sg-TrackingDesktop) *, :where(.sg-TrackingDesktop) *::before, :where(.sg-TrackingDesktop) *::after { animation:none !important;transition:none !important }
+}

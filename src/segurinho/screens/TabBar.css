@@ -1,0 +1,2 @@
+/* Ported from design/segurinho-mockups/TabBar.dc.html; scoped to this screen. */
+:where(.sg-TabBar) svg { display:block;flex:none }

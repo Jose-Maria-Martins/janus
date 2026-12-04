@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Broker agreement</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/segurinho/tokens.css">
+<link rel="stylesheet" href="ds/segurinho/components/bundle.css">
+<script src="ds/segurinho/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;700;800&amp;display=swap">
+<style>
+body{margin:0;background:var(--surface)}
+a{color:var(--link)}a:not(.sg-btn):hover{color:var(--cobalt-hover)}
+svg{display:block;flex:none}
+@keyframes an-up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.an-up{animation:an-up .45s ease-out both}
+@media (prefers-reduced-motion: reduce){.an-up{animation:none}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; overflow: hidden; box-sizing: border-box; padding: 16px 20px 28px; background: var(--surface); color: var(--ink); font-family: var(--font-text); display: flex; flex-direction: column;">
+
+  <header style="display: flex; align-items: center; gap: 16px;">
+    <a href="Insurers.dc.html" aria-label="Back" style="width: 44px; height: 44px; border-radius: 9999px; background: var(--surface-cloud); color: var(--ink); display: grid; place-items: center;">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
+    </a>
+    <div role="progressbar" aria-label="Step 4 of 4" aria-valuenow="4" aria-valuemin="1" aria-valuemax="4" style="flex-grow: 1; height: 6px; border-radius: 9999px; background: var(--cobalt);"></div>
+  </header>
+
+  <h1 style="margin: 28px 0 0; font: 700 32px/1.2 var(--font-display); letter-spacing: -0.01em;">Can we have a word with your insurers?</h1>
+  <p style="margin: 10px 0 0; font-size: 16px; line-height: 24px; color: var(--ink-muted);">The broker agreement, in plain words:</p>
+
+  <ul style="list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 18px;">
+    <sc-for list="{{can}}" as="c" hint-placeholder-count="3">
+      <li class="an-up" style="display: flex; gap: 14px; align-items: flex-start; animation-delay: {{c.delay}};">
+        <span style="width: 40px; height: 40px; border-radius: 12px; background: var(--cobalt-soft); color: var(--link); display: grid; place-items: center;">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{c.d}}"></path></svg>
+        </span>
+        <span>
+          <span style="display: block; font-size: 16px; line-height: 22px; font-weight: 700;">{{c.title}}</span>
+          <span style="display: block; margin-top: 2px; font-size: 14px; line-height: 20px; color: var(--ink-muted);">{{c.text}}</span>
+        </span>
+      </li>
+    </sc-for>
+  </ul>
+
+  <div class="an-up" style="margin-top: 24px; padding: 18px; border-radius: 20px; background: var(--ink); color: var(--white); animation-delay: 0.3s;">
+    <p style="margin: 0; font: 700 17px/1.35 var(--font-display);">We never buy, switch or cancel anything without your yes.</p>
+    <p style="margin: 6px 0 0; font-size: 14px; line-height: 20px; color: var(--on-cobalt-muted);">Cancel the agreement any time, in the app.</p>
+  </div>
+
+  <a href="#" style="margin-top: 16px; font-size: 14px; font-weight: 600; text-decoration: none;">Read the full agreement (4 pages)</a>
+
+  <div style="flex-grow: 1;"></div>
+
+  <div style="display: grid; gap: 10px;">
+    <a href="Tracking.dc.html" class="sg-btn sg-btn-primary" style="height: 52px; justify-content: center; font-size: 16px; text-decoration: none;">Sign with Chave Móvel Digital</a>
+    <p style="margin: 0; text-align: center; font-size: 13px; line-height: 18px; color: var(--ink-muted);">Signing also gives us your NIF.</p>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    var rows = [
+      ['M12 15V4M7 9l5-5 5 5M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4', 'We fetch your policies', 'From the insurers you ticked, so you never dig through email.'],
+      ['M14 3H6v18h12V7zM14 3v4h4M9 13h6M9 17h6', 'We explain them', 'What is covered and what is not, citing the clause.'],
+      ['M7 4 3 8l4 4M3 8h14M17 12l4 4-4 4M21 16H7', 'We look for better deals', 'Before every renewal, and we handle the switch if you say so.']
+    ];
+    return {
+      can: rows.map(function (r, i) { return { d: r[0], title: r[1], text: r[2], delay: (0.05 + i * 0.08) + 's' }; })
+    };
+  }
+}
+</script>
+</body>
+</html>

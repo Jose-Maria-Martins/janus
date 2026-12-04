@@ -1,0 +1,16 @@
+/* Ported from design/segurinho-mockups/CompareOffers.dc.html; scoped to this screen. */
+:where(.sg-CompareOffers) a { color:var(--link) }
+:where(.sg-CompareOffers) a:not(.sg-btn):hover { color:var(--cobalt-hover) }
+:where(.sg-CompareOffers) svg { display:block;flex:none }
+:where(.sg-CompareOffers) button { font-family:inherit;cursor:pointer }
+@keyframes CompareOffers-an-up {from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes CompareOffers-an-sheet {from{transform:translateY(100%)}to{transform:none}}
+@keyframes CompareOffers-an-fade {from{opacity:0}to{opacity:1}}
+:where(.sg-CompareOffers) .an-up { animation:CompareOffers-an-up .4s cubic-bezier(.2,.8,.2,1) both }
+:where(.sg-CompareOffers) .an-sheet { animation:CompareOffers-an-sheet .45s cubic-bezier(.2,.9,.25,1) both }
+:where(.sg-CompareOffers) .an-fade { animation:CompareOffers-an-fade .3s ease both }
+:where(.sg-CompareOffers) .offer { transition:box-shadow .2s ease, background-color .2s ease }
+@media (prefers-reduced-motion: reduce) {
+:where(.sg-CompareOffers) .an-up, :where(.sg-CompareOffers) .an-sheet, :where(.sg-CompareOffers) .an-fade { animation:none }
+:where(.sg-CompareOffers) .offer { transition:none }
+}

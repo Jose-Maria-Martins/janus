@@ -1,0 +1,20 @@
+/* Ported from design/segurinho-mockups/BuyReviewDesktop.dc.html; scoped to this screen. */
+:where(.sg-BuyReviewDesktop) a { color:var(--link) }
+:where(.sg-BuyReviewDesktop) a:not(.sg-btn):hover { color:var(--cobalt-hover) }
+:where(.sg-BuyReviewDesktop) svg { display:block;flex:none }
+:where(.sg-BuyReviewDesktop) button { font-family:inherit;cursor:pointer }
+@keyframes BuyReviewDesktop-an-up {from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes BuyReviewDesktop-an-glow {0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-16px,12px) scale(1.08)}}
+:where(.sg-BuyReviewDesktop) .an-up { animation:BuyReviewDesktop-an-up .45s cubic-bezier(.2,.8,.2,1) both }
+:where(.sg-BuyReviewDesktop) .an-glow { animation:BuyReviewDesktop-an-glow 12s ease-in-out infinite }
+:where(.sg-BuyReviewDesktop) .lift { transition:transform .2s ease, box-shadow .2s ease }
+:where(.sg-BuyReviewDesktop) .lift:hover { transform:translateY(-3px);box-shadow:0 14px 32px rgba(11,19,43,0.12) }
+@keyframes BuyReviewDesktop-an-pop {from{opacity:0;transform:scale(.5)}to{opacity:1;transform:none}}
+@keyframes BuyReviewDesktop-an-ride {0%,100%{transform:translateX(0)}50%{transform:translateX(6px)}}
+@keyframes BuyReviewDesktop-an-draw {from{stroke-dashoffset:30}to{stroke-dashoffset:0}}
+:where(.sg-BuyReviewDesktop) .an-pop { animation:BuyReviewDesktop-an-pop .6s cubic-bezier(.34,1.56,.64,1) both }
+:where(.sg-BuyReviewDesktop) .an-ride { animation:BuyReviewDesktop-an-ride 3s ease-in-out infinite }
+:where(.sg-BuyReviewDesktop) .an-draw { stroke-dasharray:30;animation:BuyReviewDesktop-an-draw .5s ease-out .45s both }
+@media (prefers-reduced-motion: reduce) {
+:where(.sg-BuyReviewDesktop) *, :where(.sg-BuyReviewDesktop) *::before, :where(.sg-BuyReviewDesktop) *::after { animation:none !important;transition:none !important }
+}

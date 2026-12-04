@@ -1,0 +1,20 @@
+/* Ported from design/segurinho-mockups/InsurersDesktop.dc.html; scoped to this screen. */
+:where(.sg-InsurersDesktop) a { color:var(--link) }
+:where(.sg-InsurersDesktop) a:not(.sg-btn):hover { color:var(--cobalt-hover) }
+:where(.sg-InsurersDesktop) svg { display:block;flex:none }
+:where(.sg-InsurersDesktop) button { font-family:inherit;cursor:pointer }
+@keyframes InsurersDesktop-an-up {from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes InsurersDesktop-an-glow {0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-16px,12px) scale(1.08)}}
+:where(.sg-InsurersDesktop) .an-up { animation:InsurersDesktop-an-up .45s cubic-bezier(.2,.8,.2,1) both }
+:where(.sg-InsurersDesktop) .an-glow { animation:InsurersDesktop-an-glow 12s ease-in-out infinite }
+:where(.sg-InsurersDesktop) .lift { transition:transform .2s ease, box-shadow .2s ease }
+:where(.sg-InsurersDesktop) .lift:hover { transform:translateY(-3px);box-shadow:0 14px 32px rgba(11,19,43,0.12) }
+@keyframes InsurersDesktop-an-pop {from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+@keyframes InsurersDesktop-an-tick {from{transform:scale(0)}60%{transform:scale(1.2)}to{transform:scale(1)}}
+:where(.sg-InsurersDesktop) .an-pop { animation:InsurersDesktop-an-pop .35s cubic-bezier(.34,1.56,.64,1) both }
+:where(.sg-InsurersDesktop) .an-tick { animation:InsurersDesktop-an-tick .3s ease-out both }
+:where(.sg-InsurersDesktop) .tile { transition:background-color .2s ease, box-shadow .2s ease, transform .15s ease }
+:where(.sg-InsurersDesktop) .tile:hover { transform:translateY(-2px) }
+@media (prefers-reduced-motion: reduce) {
+:where(.sg-InsurersDesktop) *, :where(.sg-InsurersDesktop) *::before, :where(.sg-InsurersDesktop) *::after { animation:none !important;transition:none !important }
+}

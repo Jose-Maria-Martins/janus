@@ -1,0 +1,21 @@
+/* Ported from design/segurinho-mockups/Buy.dc.html; scoped to this screen. */
+:where(.sg-Buy) a { color:var(--link) }
+:where(.sg-Buy) a:not(.sg-btn):hover { color:var(--cobalt-hover) }
+:where(.sg-Buy) svg { display:block;flex:none }
+:where(.sg-Buy) button { font-family:inherit;cursor:pointer }
+:where(.sg-Buy) summary { list-style:none }
+:where(.sg-Buy) summary::-webkit-details-marker { display:none }
+:where(.sg-Buy) details[open] .chev { transform:rotate(180deg) }
+:where(.sg-Buy) .chev { transition:transform .2s ease }
+@keyframes Buy-an-up {from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes Buy-an-l {from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+@keyframes Buy-an-r {from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes Buy-an-pop {from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+:where(.sg-Buy) .an-up { animation:Buy-an-up .45s cubic-bezier(.2,.8,.2,1) both }
+:where(.sg-Buy) .an-l { animation:Buy-an-l .7s cubic-bezier(.2,.8,.2,1) .2s both }
+:where(.sg-Buy) .an-r { animation:Buy-an-r .7s cubic-bezier(.2,.8,.2,1) .2s both }
+:where(.sg-Buy) .an-pop { animation:Buy-an-pop .5s cubic-bezier(.34,1.56,.64,1) .75s both }
+@media (prefers-reduced-motion: reduce) {
+:where(.sg-Buy) .an-up, :where(.sg-Buy) .an-l, :where(.sg-Buy) .an-r, :where(.sg-Buy) .an-pop { animation:none }
+:where(.sg-Buy) .chev { transition:none }
+}

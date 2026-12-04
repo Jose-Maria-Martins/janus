@@ -1,0 +1,9 @@
+/* Ported from design/segurinho-mockups/Consent.dc.html; scoped to this screen. */
+:where(.sg-Consent) a { color:var(--link) }
+:where(.sg-Consent) a:not(.sg-btn):hover { color:var(--cobalt-hover) }
+:where(.sg-Consent) svg { display:block;flex:none }
+@keyframes Consent-an-up {from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+:where(.sg-Consent) .an-up { animation:Consent-an-up .45s ease-out both }
+@media (prefers-reduced-motion: reduce) {
+:where(.sg-Consent) .an-up { animation:none }
+}

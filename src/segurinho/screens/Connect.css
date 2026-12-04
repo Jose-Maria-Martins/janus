@@ -1,0 +1,13 @@
+/* Ported from design/segurinho-mockups/Connect.dc.html; scoped to this screen. */
+:where(.sg-Connect) a { color:var(--link) }
+:where(.sg-Connect) a:not(.sg-btn):hover { color:var(--cobalt-hover) }
+:where(.sg-Connect) svg { display:block;flex:none }
+:where(.sg-Connect) button { font-family:inherit;cursor:pointer }
+@keyframes Connect-an-up {from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+:where(.sg-Connect) .an-up { animation:Connect-an-up .45s ease-out both }
+:where(.sg-Connect) .opt { transition:box-shadow .2s ease, background-color .2s ease, transform .2s ease }
+:where(.sg-Connect) .opt:active { transform:scale(.98) }
+@media (prefers-reduced-motion: reduce) {
+:where(.sg-Connect) .an-up { animation:none }
+:where(.sg-Connect) .opt { transition:none }
+}

@@ -1,0 +1,16 @@
+/* Ported from design/segurinho-mockups/CheckInDesktop.dc.html; scoped to this screen. */
+:where(.sg-CheckInDesktop) a { color:var(--link) }
+:where(.sg-CheckInDesktop) a:not(.sg-btn):hover { color:var(--cobalt-hover) }
+:where(.sg-CheckInDesktop) svg { display:block;flex:none }
+:where(.sg-CheckInDesktop) button { font-family:inherit;cursor:pointer }
+@keyframes CheckInDesktop-an-up {from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes CheckInDesktop-an-glow {0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-16px,12px) scale(1.08)}}
+:where(.sg-CheckInDesktop) .an-up { animation:CheckInDesktop-an-up .45s cubic-bezier(.2,.8,.2,1) both }
+:where(.sg-CheckInDesktop) .an-glow { animation:CheckInDesktop-an-glow 12s ease-in-out infinite }
+:where(.sg-CheckInDesktop) .lift { transition:transform .2s ease, box-shadow .2s ease }
+:where(.sg-CheckInDesktop) .lift:hover { transform:translateY(-3px);box-shadow:0 14px 32px rgba(11,19,43,0.12) }
+:where(.sg-CheckInDesktop) .chip { transition:background-color .15s ease, color .15s ease, transform .15s ease }
+:where(.sg-CheckInDesktop) .chip:hover { transform:translateY(-2px) }
+@media (prefers-reduced-motion: reduce) {
+:where(.sg-CheckInDesktop) *, :where(.sg-CheckInDesktop) *::before, :where(.sg-CheckInDesktop) *::after { animation:none !important;transition:none !important }
+}

@@ -1,0 +1,30 @@
+/* Ported from design/segurinho-mockups/WelcomeDesktop.dc.html; scoped to this screen. */
+:where(.sg-WelcomeDesktop) a { color:var(--link) }
+:where(.sg-WelcomeDesktop) a:not(.sg-btn):hover { color:var(--cobalt-hover) }
+:where(.sg-WelcomeDesktop) svg { display:block;flex:none }
+:where(.sg-WelcomeDesktop) button { font-family:inherit;cursor:pointer }
+@keyframes WelcomeDesktop-an-up {from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes WelcomeDesktop-an-glow {0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-16px,12px) scale(1.08)}}
+:where(.sg-WelcomeDesktop) .an-up { animation:WelcomeDesktop-an-up .45s cubic-bezier(.2,.8,.2,1) both }
+:where(.sg-WelcomeDesktop) .an-glow { animation:WelcomeDesktop-an-glow 12s ease-in-out infinite }
+:where(.sg-WelcomeDesktop) .lift { transition:transform .2s ease, box-shadow .2s ease }
+:where(.sg-WelcomeDesktop) .lift:hover { transform:translateY(-3px);box-shadow:0 14px 32px rgba(11,19,43,0.12) }
+@keyframes WelcomeDesktop-an-cycle {0%{opacity:0;transform:translateY(16px);filter:blur(6px)}3.4%,21.6%{opacity:1;transform:none;filter:blur(0)}25%,100%{opacity:0;transform:translateY(-16px);filter:blur(6px)}}
+@keyframes WelcomeDesktop-an-pop {from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes WelcomeDesktop-an-float {0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes WelcomeDesktop-an-fill {from{width:0}}
+:where(.sg-WelcomeDesktop) .an-q { position:absolute;left:0;right:0;top:0;opacity:0;animation:WelcomeDesktop-an-cycle 10.4s infinite both }
+:where(.sg-WelcomeDesktop) .an-pop { animation:WelcomeDesktop-an-pop .6s cubic-bezier(.34,1.56,.64,1) both }
+:where(.sg-WelcomeDesktop) .an-float { animation:WelcomeDesktop-an-float 4s ease-in-out infinite }
+:where(.sg-WelcomeDesktop) .an-fill { animation:WelcomeDesktop-an-fill 1.2s .4s ease-out both }
+:where(.sg-WelcomeDesktop) .q-h { height:2.4em }
+@media (max-width: 720px) {
+:where(.sg-WelcomeDesktop) .q-h { height:3.6em }
+}
+@media (prefers-reduced-motion: reduce) {
+:where(.sg-WelcomeDesktop) .an-q { opacity:1 }
+:where(.sg-WelcomeDesktop) .an-q ~ .an-q { display:none }
+}
+@media (prefers-reduced-motion: reduce) {
+:where(.sg-WelcomeDesktop) *, :where(.sg-WelcomeDesktop) *::before, :where(.sg-WelcomeDesktop) *::after { animation:none !important;transition:none !important }
+}

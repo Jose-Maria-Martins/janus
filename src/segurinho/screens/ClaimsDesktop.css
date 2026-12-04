@@ -1,0 +1,18 @@
+/* Ported from design/segurinho-mockups/ClaimsDesktop.dc.html; scoped to this screen. */
+:where(.sg-ClaimsDesktop) a { color:var(--link) }
+:where(.sg-ClaimsDesktop) a:not(.sg-btn):hover { color:var(--cobalt-hover) }
+:where(.sg-ClaimsDesktop) svg { display:block;flex:none }
+:where(.sg-ClaimsDesktop) button { font-family:inherit;cursor:pointer }
+@keyframes ClaimsDesktop-an-up {from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes ClaimsDesktop-an-glow {0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-16px,12px) scale(1.08)}}
+:where(.sg-ClaimsDesktop) .an-up { animation:ClaimsDesktop-an-up .45s cubic-bezier(.2,.8,.2,1) both }
+:where(.sg-ClaimsDesktop) .an-glow { animation:ClaimsDesktop-an-glow 12s ease-in-out infinite }
+:where(.sg-ClaimsDesktop) .lift { transition:transform .2s ease, box-shadow .2s ease }
+:where(.sg-ClaimsDesktop) .lift:hover { transform:translateY(-3px);box-shadow:0 14px 32px rgba(11,19,43,0.12) }
+@keyframes ClaimsDesktop-an-fill {from{transform:scaleX(0)}to{transform:none}}
+@keyframes ClaimsDesktop-an-pulse {0%{box-shadow:0 0 0 0 rgba(255,255,255,0.7)}70%{box-shadow:0 0 0 10px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+:where(.sg-ClaimsDesktop) .an-fill { transform-origin:left;animation:ClaimsDesktop-an-fill .6s cubic-bezier(.2,.8,.2,1) both }
+:where(.sg-ClaimsDesktop) .an-pulse { animation:ClaimsDesktop-an-pulse 1.8s ease-out infinite }
+@media (prefers-reduced-motion: reduce) {
+:where(.sg-ClaimsDesktop) *, :where(.sg-ClaimsDesktop) *::before, :where(.sg-ClaimsDesktop) *::after { animation:none !important;transition:none !important }
+}

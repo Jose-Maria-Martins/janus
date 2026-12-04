@@ -1,0 +1,24 @@
+/* Ported from design/segurinho-mockups/BuyDesktop.dc.html; scoped to this screen. */
+:where(.sg-BuyDesktop) a { color:var(--link) }
+:where(.sg-BuyDesktop) a:not(.sg-btn):hover { color:var(--cobalt-hover) }
+:where(.sg-BuyDesktop) svg { display:block;flex:none }
+:where(.sg-BuyDesktop) button { font-family:inherit;cursor:pointer }
+@keyframes BuyDesktop-an-up {from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes BuyDesktop-an-glow {0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-16px,12px) scale(1.08)}}
+:where(.sg-BuyDesktop) .an-up { animation:BuyDesktop-an-up .45s cubic-bezier(.2,.8,.2,1) both }
+:where(.sg-BuyDesktop) .an-glow { animation:BuyDesktop-an-glow 12s ease-in-out infinite }
+:where(.sg-BuyDesktop) .lift { transition:transform .2s ease, box-shadow .2s ease }
+:where(.sg-BuyDesktop) .lift:hover { transform:translateY(-3px);box-shadow:0 14px 32px rgba(11,19,43,0.12) }
+:where(.sg-BuyDesktop) summary { list-style:none }
+:where(.sg-BuyDesktop) summary::-webkit-details-marker { display:none }
+:where(.sg-BuyDesktop) details[open] .chev { transform:rotate(180deg) }
+:where(.sg-BuyDesktop) .chev { transition:transform .2s ease }
+@keyframes BuyDesktop-an-l {from{opacity:0;transform:translateX(-28px)}to{opacity:1;transform:none}}
+@keyframes BuyDesktop-an-r {from{opacity:0;transform:translateX(28px)}to{opacity:1;transform:none}}
+@keyframes BuyDesktop-an-pop {from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+:where(.sg-BuyDesktop) .an-l { animation:BuyDesktop-an-l .7s cubic-bezier(.2,.8,.2,1) .2s both }
+:where(.sg-BuyDesktop) .an-r { animation:BuyDesktop-an-r .7s cubic-bezier(.2,.8,.2,1) .2s both }
+:where(.sg-BuyDesktop) .an-pop { animation:BuyDesktop-an-pop .5s cubic-bezier(.34,1.56,.64,1) .75s both }
+@media (prefers-reduced-motion: reduce) {
+:where(.sg-BuyDesktop) *, :where(.sg-BuyDesktop) *::before, :where(.sg-BuyDesktop) *::after { animation:none !important;transition:none !important }
+}

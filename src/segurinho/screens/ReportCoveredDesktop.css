@@ -1,0 +1,23 @@
+/* Ported from design/segurinho-mockups/ReportCoveredDesktop.dc.html; scoped to this screen. */
+:where(.sg-ReportCoveredDesktop) a { color:var(--link) }
+:where(.sg-ReportCoveredDesktop) a:not(.sg-btn):hover { color:var(--cobalt-hover) }
+:where(.sg-ReportCoveredDesktop) svg { display:block;flex:none }
+:where(.sg-ReportCoveredDesktop) button { font-family:inherit;cursor:pointer }
+@keyframes ReportCoveredDesktop-an-up {from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes ReportCoveredDesktop-an-glow {0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-16px,12px) scale(1.08)}}
+:where(.sg-ReportCoveredDesktop) .an-up { animation:ReportCoveredDesktop-an-up .45s cubic-bezier(.2,.8,.2,1) both }
+:where(.sg-ReportCoveredDesktop) .an-glow { animation:ReportCoveredDesktop-an-glow 12s ease-in-out infinite }
+:where(.sg-ReportCoveredDesktop) .lift { transition:transform .2s ease, box-shadow .2s ease }
+:where(.sg-ReportCoveredDesktop) .lift:hover { transform:translateY(-3px);box-shadow:0 14px 32px rgba(11,19,43,0.12) }
+@keyframes ReportCoveredDesktop-an-pop {from{opacity:0;transform:scale(.4)}to{opacity:1;transform:none}}
+@keyframes ReportCoveredDesktop-an-draw {from{stroke-dashoffset:30}to{stroke-dashoffset:0}}
+@keyframes ReportCoveredDesktop-an-ring {from{transform:scale(.6);opacity:.8}to{transform:scale(1.6);opacity:0}}
+@keyframes ReportCoveredDesktop-an-fill {from{width:25%}}
+:where(.sg-ReportCoveredDesktop) .an-pop { animation:ReportCoveredDesktop-an-pop .6s cubic-bezier(.34,1.56,.64,1) both }
+:where(.sg-ReportCoveredDesktop) .an-draw { stroke-dasharray:30;animation:ReportCoveredDesktop-an-draw .45s ease-out .4s both }
+:where(.sg-ReportCoveredDesktop) .an-ring { animation:ReportCoveredDesktop-an-ring 1.6s ease-out .5s 2 both }
+:where(.sg-ReportCoveredDesktop) .an-fill { animation:ReportCoveredDesktop-an-fill .8s cubic-bezier(.2,.8,.2,1) both }
+:where(.sg-ReportCoveredDesktop) .tick { transition:background-color .15s ease, box-shadow .15s ease }
+@media (prefers-reduced-motion: reduce) {
+:where(.sg-ReportCoveredDesktop) *, :where(.sg-ReportCoveredDesktop) *::before, :where(.sg-ReportCoveredDesktop) *::after { animation:none !important;transition:none !important }
+}

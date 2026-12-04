@@ -1,0 +1,15 @@
+/* Ported from design/segurinho-mockups/Insurers.dc.html; scoped to this screen. */
+:where(.sg-Insurers) a { color:var(--link) }
+:where(.sg-Insurers) a:not(.sg-btn):hover { color:var(--cobalt-hover) }
+:where(.sg-Insurers) svg { display:block;flex:none }
+:where(.sg-Insurers) button { font-family:inherit;cursor:pointer }
+@keyframes Insurers-an-pop {from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+@keyframes Insurers-an-tick {from{transform:scale(0)}60%{transform:scale(1.2)}to{transform:scale(1)}}
+:where(.sg-Insurers) .an-pop { animation:Insurers-an-pop .35s cubic-bezier(.34,1.56,.64,1) both }
+:where(.sg-Insurers) .an-tick { animation:Insurers-an-tick .3s ease-out both }
+:where(.sg-Insurers) .tile { transition:background-color .2s ease, box-shadow .2s ease, transform .15s ease }
+:where(.sg-Insurers) .tile:active { transform:scale(.96) }
+@media (prefers-reduced-motion: reduce) {
+:where(.sg-Insurers) .an-pop, :where(.sg-Insurers) .an-tick { animation:none }
+:where(.sg-Insurers) .tile { transition:none }
+}
