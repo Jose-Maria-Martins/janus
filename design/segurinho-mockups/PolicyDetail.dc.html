@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Policy</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/segurinho/tokens.css">
+<link rel="stylesheet" href="ds/segurinho/components/bundle.css">
+<script src="ds/segurinho/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;700;800&amp;display=swap">
+<style>
+body{margin:0;background:var(--surface)}
+a{color:var(--link)}a:not(.sg-btn):hover{color:var(--cobalt-hover)}
+svg{display:block;flex:none}
+button{font-family:inherit;cursor:pointer}
+@keyframes an-up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes an-pop{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes an-glow{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-16px,12px) scale(1.08)}}
+@keyframes an-fill{from{width:0}}
+.an-up{animation:an-up .4s cubic-bezier(.2,.8,.2,1) both}
+.an-pop{animation:an-pop .6s cubic-bezier(.34,1.56,.64,1) .1s both}
+.an-glow{animation:an-glow 10s ease-in-out infinite}
+.an-fill{animation:an-fill 1.2s cubic-bezier(.2,.8,.2,1) .4s both}
+@media (prefers-reduced-motion: reduce){.an-up,.an-pop,.an-glow,.an-fill{animation:none}}
+</style>
+</helmet>
+<div style="position: relative; width: 390px; height: 960px; overflow: hidden; background: var(--surface); color: var(--ink); font-family: var(--font-text);">
+
+  <section style="position: relative; overflow: hidden; padding: 16px 20px 80px; border-radius: 0 0 32px 32px; background: var(--cobalt); color: var(--on-cobalt);">
+    <div aria-hidden="true" class="an-glow" style="position: absolute; top: -120px; right: -100px; width: 300px; height: 300px; border-radius: 9999px; background: var(--sky); opacity: 0.5; filter: blur(70px);"></div>
+    <header style="position: relative; display: flex; align-items: center; justify-content: space-between;">
+      <a href="Main.dc.html" aria-label="Back" style="width: 44px; height: 44px; border-radius: 9999px; background: rgba(255,255,255,0.16); color: var(--on-cobalt); display: grid; place-items: center;">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
+      </a>
+      <span style="font-size: 13px; color: var(--on-cobalt-muted);">AU-2023-448120</span>
+    </header>
+    <div style="position: relative; display: flex; align-items: center; gap: 14px; margin-top: 20px;">
+      <span aria-hidden="true" style="width: 52px; height: 52px; border-radius: 16px; background: var(--success-ink); color: var(--white); box-shadow: 0 0 0 2px rgba(255,255,255,0.9); display: grid; place-items: center;" title="Fidelidade (placeholder logo)"><svg width="45%" height="45%" viewBox="0 0 24 24"><path d="M12 3l9 9-9 9-9-9z" fill="currentColor"></path></svg></span>
+      <div>
+        <h1 style="margin: 0; font: 700 24px/1.25 var(--font-display);">Car insurance</h1>
+        <p style="margin: 0; font-size: 14px; line-height: 20px; color: var(--on-cobalt-muted);">Fidelidade, Clio, AA-12-BC</p>
+      </div>
+    </div>
+    <p style="position: relative; margin: 20px 0 0; font: 800 48px/1 var(--font-display); letter-spacing: -0.03em; font-variant-numeric: tabular-nums;">€38<span style="font: 500 17px/1 var(--font-text); letter-spacing: 0; color: var(--on-cobalt-muted);"> a month</span></p>
+  </section>
+
+  <section class="an-pop" style="position: relative; margin: -56px 16px 0; padding: 18px; border-radius: 22px; background: var(--surface); box-shadow: 0 16px 40px rgba(11,19,43,0.16);">
+    <p style="margin: 0; font-size: 16px; line-height: 23px; font-weight: 700;">Renews 2 Jan at €42.50 a month</p>
+    <p style="margin: 4px 0 0; font-size: 14px; line-height: 20px; color: var(--ink-muted);">€54 more a year. Ageas covers the same for €36 a month.</p>
+    <div aria-hidden="true" style="margin-top: 14px; height: 6px; border-radius: 9999px; background: var(--surface-cloud); overflow: hidden;">
+      <div class="an-fill" style="width: 92%; height: 100%; border-radius: 9999px; background: var(--cobalt);"></div>
+    </div>
+    <p style="margin: 6px 0 0; font-size: 13px; line-height: 18px; color: var(--ink-muted);">30 days left to decide</p>
+  </section>
+
+  <section style="padding: 24px 20px 0;">
+    <div role="tablist" aria-label="Cover" style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; padding: 4px; border-radius: 9999px; background: var(--surface-cloud);">
+      <sc-for list="{{tabs}}" as="t" hint-placeholder-count="2">
+        <button type="button" role="tab" aria-selected="{{t.selected}}" onClick="{{t.pick}}" style="height: 40px; border: 0; border-radius: 9999px; font-size: 14px; font-weight: 600; background: {{t.bg}}; color: {{t.color}}; box-shadow: {{t.shadow}};">{{t.label}}</button>
+      </sc-for>
+    </div>
+    <div role="tabpanel" style="margin-top: 6px;">
+      <sc-for list="{{items}}" as="c" hint-placeholder-count="4">
+        <div class="an-up" style="display: flex; gap: 12px; padding: 14px 0; border-top: {{c.border}}; animation-delay: {{c.delay}};">
+          <span style="width: 32px; height: 32px; border-radius: 10px; background: {{c.dotBg}}; color: {{c.dotInk}}; display: grid; place-items: center;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{c.d}}"></path></svg>
+          </span>
+          <div style="min-width: 0;">
+            <p style="margin: 0; font-size: 15px; line-height: 21px; font-weight: 700;">{{c.t}}</p>
+            <p style="margin: 2px 0 0; font-size: 14px; line-height: 20px; color: var(--ink-body);">{{c.plain}}</p>
+            <a href="#" style="display: inline-block; margin-top: 4px; font-size: 13px; line-height: 18px; text-decoration: none;">{{c.clause}}</a>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <details style="margin: 8px 20px 0; border-radius: 16px; background: var(--surface-cloud);">
+    <summary style="padding: 14px 16px; font-size: 15px; font-weight: 600; cursor: pointer;">Policy details</summary>
+    <div style="padding: 0 16px 12px;">
+      <sc-for list="{{details}}" as="d" hint-placeholder-count="3">
+        <div style="display: flex; justify-content: space-between; gap: 12px; padding: 8px 0; font-size: 14px; line-height: 20px;">
+          <span style="color: var(--ink-muted);">{{d.k}}</span>
+          <span style="font-weight: 600; text-align: right;">{{d.v}}</span>
+        </div>
+      </sc-for>
+    </div>
+  </details>
+
+  <div style="position: absolute; left: 0; right: 0; bottom: 0; display: flex; gap: 10px; padding: 14px 20px 28px; background: rgba(255,255,255,0.86); backdrop-filter: blur(20px) saturate(180%); -webkit-backdrop-filter: blur(20px) saturate(180%); border-top: 1px solid var(--line);">
+    <a href="CompareOffers.dc.html" class="sg-btn sg-btn-primary" style="flex-grow: 1; height: 52px; justify-content: center; font-size: 16px; text-decoration: none;">Compare 3 offers</a>
+    <a href="Ask.dc.html" aria-label="Ask about this policy" class="sg-btn sg-btn-secondary" style="width: 52px; height: 52px; padding: 0; justify-content: center;">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"></path></svg>
+    </a>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":960}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { tab: 'yes' }; }
+  renderVals() {
+    var self = this, st = this.state;
+    function b(i) { return i ? '1px solid var(--line)' : '0'; }
+    var yes = [
+      { t: 'Damage to other people', plain: 'If you cause an accident, we pay for the other side, up to €6,450,000.', clause: 'Art. 4: Third-party liability' },
+      { t: 'Broken glass', plain: 'Windscreen, windows and rear window. No deductible.', clause: 'Art. 9: Broken glass' },
+      { t: 'Towing and roadside help', plain: '24 hours a day, up to 150 km, in Portugal and Spain.', clause: 'Art. 12: Roadside assistance' },
+      { t: 'Legal help', plain: 'A lawyer if there is a dispute after an accident, up to €5,000.', clause: 'Art. 14: Legal protection' }
+    ];
+    var no = [
+      { t: 'Damage to your own car', plain: 'After an accident, you pay to repair your car.', clause: 'Art. 4.3: Exclusions' },
+      { t: 'Car theft', plain: 'This needs an extra cover.', clause: 'Art. 6: Optional cover' },
+      { t: 'New drivers', plain: "Anyone who's had a licence for under 2 years can't drive it.", clause: 'Art. 2.5: Drivers' }
+    ];
+    var isYes = st.tab === 'yes';
+    return {
+      tabs: [['yes', 'Covered (4)'], ['no', 'Not covered (3)']].map(function (t) {
+        var on = st.tab === t[0];
+        return { label: t[1], selected: on ? 'true' : 'false', bg: on ? 'var(--surface)' : 'transparent', color: on ? 'var(--ink)' : 'var(--ink-muted)', shadow: on ? '0 2px 8px rgba(11,19,43,0.08)' : 'none', pick: function () { self.setState({ tab: t[0] }); } };
+      }),
+      items: (isYes ? yes : no).map(function (c, i) {
+        return Object.assign({}, c, {
+          border: b(i),
+          delay: (i * 0.05) + 's',
+          d: isYes ? 'M5 12.5l4.5 4.5L19 7' : 'M7 7l10 10M17 7 7 17',
+          dotBg: isYes ? 'var(--sky-soft)' : 'var(--danger-soft)',
+          dotInk: isYes ? 'var(--sky-deep)' : 'var(--danger-ink)'
+        });
+      }),
+      details: [
+        { k: 'Payment', v: 'Monthly by direct debit' },
+        { k: 'Main driver', v: 'Inês Rocha' },
+        { k: 'Since', v: '2 Jan 2023' }
+      ]
+    };
+  }
+}
+</script>
+</body>
+</html>

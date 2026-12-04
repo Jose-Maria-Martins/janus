@@ -1,0 +1,463 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Ask.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 32,
+      "title": "Ask",
+      "w": 390,
+      "x": 2820,
+      "y": 1520
+    },
+    "AskDesktop.dc.html": {
+      "expand": "fill",
+      "h": 960,
+      "is_interactive": true,
+      "radius": 16,
+      "title": "Desktop: Ask",
+      "w": 1440,
+      "x": 9120,
+      "y": 4360
+    },
+    "Buy.dc.html": {
+      "h": 960,
+      "is_interactive": true,
+      "radius": 32,
+      "title": "What we found: paying twice, gap",
+      "w": 390,
+      "x": 940,
+      "y": 1520
+    },
+    "BuyDesktop.dc.html": {
+      "expand": "fill",
+      "h": 1000,
+      "is_interactive": true,
+      "radius": 16,
+      "title": "Desktop: What we found",
+      "w": 1440,
+      "x": 6080,
+      "y": 4360
+    },
+    "BuyReview.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 32,
+      "title": "Buy cover: bike",
+      "w": 390,
+      "x": 1410,
+      "y": 1520
+    },
+    "BuyReviewDesktop.dc.html": {
+      "expand": "fill",
+      "h": 960,
+      "is_interactive": true,
+      "radius": 16,
+      "title": "Desktop: Buy cover: bike",
+      "w": 1440,
+      "x": 7600,
+      "y": 4360
+    },
+    "CheckIn.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 32,
+      "title": "Life check-in",
+      "w": 390,
+      "x": 470,
+      "y": 1520
+    },
+    "CheckInDesktop.dc.html": {
+      "expand": "fill",
+      "h": 960,
+      "is_interactive": true,
+      "radius": 16,
+      "title": "Desktop: Life check-in",
+      "w": 1440,
+      "x": 4560,
+      "y": 4360
+    },
+    "ClaimDetail.dc.html": {
+      "h": 960,
+      "is_interactive": true,
+      "radius": 32,
+      "title": "Open claim",
+      "w": 390,
+      "x": 940,
+      "y": 2940
+    },
+    "ClaimDetailDesktop.dc.html": {
+      "expand": "fill",
+      "h": 960,
+      "is_interactive": true,
+      "radius": 16,
+      "title": "Desktop: Open claim",
+      "w": 1440,
+      "x": 3040,
+      "y": 7240
+    },
+    "Claims.dc.html": {
+      "h": 844,
+      "radius": 32,
+      "title": "Claims",
+      "w": 390,
+      "x": 0,
+      "y": 2940
+    },
+    "ClaimsDesktop.dc.html": {
+      "expand": "fill",
+      "h": 960,
+      "is_interactive": true,
+      "radius": 16,
+      "title": "Desktop: Claims",
+      "w": 1440,
+      "x": 0,
+      "y": 7240
+    },
+    "CompareDesktop.dc.html": {
+      "expand": "fill",
+      "h": 960,
+      "is_interactive": true,
+      "radius": 16,
+      "title": "Desktop: Compare and switch",
+      "w": 1440,
+      "x": 3040,
+      "y": 4360
+    },
+    "CompareOffers.dc.html": {
+      "h": 920,
+      "is_interactive": true,
+      "radius": 32,
+      "title": "Compare offers",
+      "w": 390,
+      "x": 2350,
+      "y": 1520
+    },
+    "Connect.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 32,
+      "title": "Onboarding 2: How we get your policies",
+      "w": 390,
+      "x": 940,
+      "y": 0
+    },
+    "ConnectDesktop.dc.html": {
+      "expand": "fill",
+      "h": 960,
+      "is_interactive": true,
+      "radius": 16,
+      "title": "Desktop onboarding 2: How we get your policies",
+      "w": 1440,
+      "x": 3040,
+      "y": 5740
+    },
+    "Consent.dc.html": {
+      "h": 844,
+      "radius": 32,
+      "title": "Onboarding 4: Your OK",
+      "w": 390,
+      "x": 1880,
+      "y": 0
+    },
+    "ConsentDesktop.dc.html": {
+      "expand": "fill",
+      "h": 960,
+      "is_interactive": true,
+      "radius": 16,
+      "title": "Desktop onboarding 4: Your OK",
+      "w": 1440,
+      "x": 6080,
+      "y": 5740
+    },
+    "HomeDesktop.dc.html": {
+      "expand": "fill",
+      "h": 960,
+      "is_interactive": true,
+      "radius": 16,
+      "title": "Desktop: Home",
+      "w": 1440,
+      "x": 0,
+      "y": 4360
+    },
+    "Insurers.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 32,
+      "title": "Onboarding 3: Your insurers",
+      "w": 390,
+      "x": 1410,
+      "y": 0
+    },
+    "InsurersDesktop.dc.html": {
+      "expand": "fill",
+      "h": 960,
+      "is_interactive": true,
+      "radius": 16,
+      "title": "Desktop onboarding 3: Your insurers",
+      "w": 1440,
+      "x": 4560,
+      "y": 5740
+    },
+    "Main.dc.html": {
+      "h": 920,
+      "is_interactive": true,
+      "radius": 32,
+      "title": "Home: interactive",
+      "w": 390,
+      "x": 0,
+      "y": 1520
+    },
+    "PolicyDesktop.dc.html": {
+      "expand": "fill",
+      "h": 960,
+      "is_interactive": true,
+      "radius": 16,
+      "title": "Desktop: Policy with assistant",
+      "w": 1440,
+      "x": 1520,
+      "y": 4360
+    },
+    "PolicyDetail.dc.html": {
+      "h": 960,
+      "is_interactive": true,
+      "radius": 32,
+      "title": "Policy: Car",
+      "w": 390,
+      "x": 1880,
+      "y": 1520
+    },
+    "Profile.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 32,
+      "title": "Profile",
+      "w": 390,
+      "x": 1410,
+      "y": 2940
+    },
+    "ProfileDesktop.dc.html": {
+      "expand": "fill",
+      "h": 960,
+      "is_interactive": true,
+      "radius": 16,
+      "title": "Desktop: Profile",
+      "w": 1440,
+      "x": 4560,
+      "y": 7240
+    },
+    "ReportCovered.dc.html": {
+      "h": 844,
+      "is_interactive": true,
+      "radius": 32,
+      "title": "Report: you're covered",
+      "w": 390,
+      "x": 470,
+      "y": 2940
+    },
+    "ReportCoveredDesktop.dc.html": {
+      "expand": "fill",
+      "h": 960,
+      "is_interactive": true,
+      "radius": 16,
+      "title": "Desktop: Report: you're covered",
+      "w": 1440,
+      "x": 1520,
+      "y": 7240
+    },
+    "Sidebar.dc.html": {
+      "h": 460,
+      "radius": 16,
+      "title": "Component: Desktop sidebar",
+      "w": 248,
+      "x": 470,
+      "y": 8620
+    },
+    "SignUp.dc.html": {
+      "h": 844,
+      "radius": 32,
+      "title": "Onboarding 1: Account",
+      "w": 390,
+      "x": 470,
+      "y": 0
+    },
+    "SignUpDesktop.dc.html": {
+      "expand": "fill",
+      "h": 960,
+      "is_interactive": true,
+      "radius": 16,
+      "title": "Desktop onboarding 1: Account",
+      "w": 1440,
+      "x": 1520,
+      "y": 5740
+    },
+    "TabBar.dc.html": {
+      "h": 84,
+      "radius": 32,
+      "title": "Component: Tab bar",
+      "w": 390,
+      "x": 0,
+      "y": 8620
+    },
+    "Tracking.dc.html": {
+      "h": 844,
+      "radius": 32,
+      "title": "Onboarding: Policies arriving",
+      "w": 390,
+      "x": 2350,
+      "y": 0
+    },
+    "TrackingDesktop.dc.html": {
+      "expand": "fill",
+      "h": 960,
+      "is_interactive": true,
+      "radius": 16,
+      "title": "Desktop onboarding: Policies arriving",
+      "w": 1440,
+      "x": 7600,
+      "y": 5740
+    },
+    "Welcome.dc.html": {
+      "h": 1060,
+      "radius": 32,
+      "title": "Welcome: animated, like the live app",
+      "w": 390,
+      "x": 0,
+      "y": 0
+    },
+    "WelcomeDesktop.dc.html": {
+      "expand": "fill",
+      "h": 1080,
+      "is_interactive": true,
+      "radius": 16,
+      "title": "Desktop: Welcome",
+      "w": 1440,
+      "x": 0,
+      "y": 5740
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-12-03T16:48:41Z",
+    "v": 1
+  },
+  "designSystems": [
+    {
+      "artifact": "https://claude.ai/artifact/AjZLgYtmzCsT7n829ASJqV",
+      "copiedAt": "2026-12-03T16:48:41Z",
+      "namespace": "segurinho",
+      "title": "Segurinho",
+      "version": "1796315996-e4ba"
+    }
+  ],
+  "launch": {
+    "view": "canvas"
+  },
+  "noteOrder": [
+    "t2",
+    "t1",
+    "t3",
+    "t4",
+    "t5",
+    "t6",
+    "t7"
+  ],
+  "notes": {
+    "t1": {
+      "kind": "title1",
+      "maxW": 3210,
+      "text": "Home, policies and savings on mobile",
+      "w": 240,
+      "x": 0,
+      "y": 1220
+    },
+    "t2": {
+      "kind": "title1",
+      "maxW": 2740,
+      "text": "First visit and onboarding",
+      "w": 240,
+      "x": 0,
+      "y": -300
+    },
+    "t3": {
+      "kind": "title1",
+      "maxW": 1800,
+      "text": "Claims and profile",
+      "w": 240,
+      "x": 0,
+      "y": 2640
+    },
+    "t4": {
+      "kind": "title1",
+      "maxW": 8000,
+      "text": "Desktop: home, policies and savings",
+      "w": 240,
+      "x": 0,
+      "y": 4060
+    },
+    "t5": {
+      "kind": "title1",
+      "maxW": 1800,
+      "text": "Shared components",
+      "w": 240,
+      "x": 0,
+      "y": 8320
+    },
+    "t6": {
+      "kind": "title1",
+      "maxW": 8000,
+      "text": "Desktop: first visit and onboarding",
+      "w": 240,
+      "x": 0,
+      "y": 5440
+    },
+    "t7": {
+      "kind": "title1",
+      "maxW": 5920,
+      "text": "Desktop: claims and profile",
+      "w": 240,
+      "x": 0,
+      "y": 6940
+    }
+  },
+  "order": [
+    "Welcome.dc.html",
+    "SignUp.dc.html",
+    "Connect.dc.html",
+    "Insurers.dc.html",
+    "Consent.dc.html",
+    "Tracking.dc.html",
+    "Main.dc.html",
+    "CheckIn.dc.html",
+    "Buy.dc.html",
+    "BuyReview.dc.html",
+    "PolicyDetail.dc.html",
+    "CompareOffers.dc.html",
+    "Ask.dc.html",
+    "Claims.dc.html",
+    "ReportCovered.dc.html",
+    "ClaimDetail.dc.html",
+    "Profile.dc.html",
+    "HomeDesktop.dc.html",
+    "PolicyDesktop.dc.html",
+    "CompareDesktop.dc.html",
+    "CheckInDesktop.dc.html",
+    "BuyDesktop.dc.html",
+    "BuyReviewDesktop.dc.html",
+    "AskDesktop.dc.html",
+    "WelcomeDesktop.dc.html",
+    "SignUpDesktop.dc.html",
+    "ConnectDesktop.dc.html",
+    "InsurersDesktop.dc.html",
+    "ConsentDesktop.dc.html",
+    "TrackingDesktop.dc.html",
+    "ClaimsDesktop.dc.html",
+    "ReportCoveredDesktop.dc.html",
+    "ClaimDetailDesktop.dc.html",
+    "ProfileDesktop.dc.html",
+    "TabBar.dc.html",
+    "Sidebar.dc.html"
+  ],
+  "pages": [],
+  "title": "Segurinho App Redesign"
+}

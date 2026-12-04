@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Your insurers (desktop)</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/segurinho/tokens.css">
+<link rel="stylesheet" href="ds/segurinho/components/bundle.css">
+<script src="ds/segurinho/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;700;800&amp;display=swap">
+<style>
+body{margin:0;background:var(--surface)}
+a{color:var(--link)}a:not(.sg-btn):hover{color:var(--cobalt-hover)}
+svg{display:block;flex:none}
+button{font-family:inherit;cursor:pointer}
+@keyframes an-up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes an-glow{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-16px,12px) scale(1.08)}}
+.an-up{animation:an-up .45s cubic-bezier(.2,.8,.2,1) both}
+.an-glow{animation:an-glow 12s ease-in-out infinite}
+.lift{transition:transform .2s ease, box-shadow .2s ease}
+.lift:hover{transform:translateY(-3px);box-shadow:0 14px 32px rgba(11,19,43,0.12)}
+@keyframes an-pop{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+@keyframes an-tick{from{transform:scale(0)}60%{transform:scale(1.2)}to{transform:scale(1)}}
+.an-pop{animation:an-pop .35s cubic-bezier(.34,1.56,.64,1) both}
+.an-tick{animation:an-tick .3s ease-out both}
+.tile{transition:background-color .2s ease, box-shadow .2s ease, transform .15s ease}
+.tile:hover{transform:translateY(-2px)}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none !important;transition:none !important}}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--surface); color: var(--ink); font-family: var(--font-text);">
+
+  <aside style="position: relative; overflow: hidden; flex: 1 1 340px; box-sizing: border-box; padding: 32px 32px 28px; background: var(--surface-cloud); display: flex; flex-direction: column; gap: 40px;">
+    <div aria-hidden="true" class="an-glow" style="position: absolute; top: -140px; left: -120px; width: 380px; height: 380px; border-radius: 9999px; background: var(--cobalt); opacity: 0.16; filter: blur(70px);"></div>
+    <div aria-hidden="true" class="an-glow" style="position: absolute; bottom: -120px; right: -120px; width: 340px; height: 340px; border-radius: 9999px; background: var(--sky); opacity: 0.25; filter: blur(70px); animation-delay: -6s;"></div>
+    <a href="WelcomeDesktop.dc.html" aria-label="Segurinho" style="position: relative; align-self: flex-start; text-decoration: none;">
+      <x-import component-from-global-scope="Segurinho.Logo" mark="wrap" size="{{logoSize}}"></x-import>
+    </a>
+    <ol aria-label="Setup steps" style="position: relative; list-style: none; margin: auto 0; padding: 0; display: grid; gap: 6px;">
+      <sc-for list="{{steps}}" as="s" hint-placeholder-count="4">
+        <li aria-current="{{s.current}}" style="display: flex; align-items: center; gap: 14px; padding: 12px 14px; border-radius: 18px; background: {{s.bg}}; box-shadow: {{s.shadow}};">
+          <span style="width: 32px; height: 32px; flex: none; border-radius: 9999px; background: {{s.dot}}; box-shadow: {{s.ring}}; color: {{s.dotInk}}; display: grid; place-items: center; font: 700 14px/1 var(--font-display);">
+            <sc-if value="{{s.done}}" hint-placeholder-val="{{false}}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg></sc-if>
+            <sc-if value="{{s.notDone}}" hint-placeholder-val="{{true}}">{{s.n}}</sc-if>
+          </span>
+          <span style="min-width: 0;"><span style="display: block; font-size: 15px; line-height: 21px; font-weight: {{s.weight}}; color: {{s.color}}">{{s.label}}</span>
+          </span>
+        </li>
+      </sc-for>
+    </ol>
+    
+  </aside>
+
+  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px 48px 48px; display: flex; flex-direction: column;">
+    <div style="flex-grow: 1; width: 100%; max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; justify-content: center; padding: 24px 0;">
+<a href="ConnectDesktop.dc.html" class="sg-btn sg-btn-ghost sg-btn-sm" style="align-self: flex-start; gap: 6px; padding-left: 8px; text-decoration: none;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>Back</a>
+      <h1 style="margin: 32px 0 0; font: 700 40px/1.15 var(--font-display); letter-spacing: -0.02em;">Who are you insured with?</h1>
+      <p style="margin: 12px 0 0; font-size: 18px; line-height: 28px; color: var(--ink-muted);">Tick every insurer that sends you letters or charges your card.</p>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-top: 32px;">
+        <sc-for list="{{insurers}}" as="i" hint-placeholder-count="9">
+          <button type="button" aria-pressed="{{i.pressed}}" onClick="{{i.flip}}" class="tile an-pop" style="position: relative; display: grid; justify-items: center; gap: 10px; padding: 22px 8px 18px; border: 0; border-radius: 20px; background: {{i.bg}}; box-shadow: {{i.ring}}; color: var(--ink); animation-delay: {{i.delay}};">
+            <span aria-hidden="true" style="width: 52px; height: 52px; flex: none; border-radius: 9999px; background: var(--surface-raised); box-shadow: inset 0 0 0 1px var(--line), 0 2px 6px rgba(11,19,43,0.06); display: grid; place-items: center; overflow: hidden;"><sc-if value="{{i.hasLogo}}" hint-placeholder-val="{{false}}"><img src="{{i.logo}}" alt="" style="width: {{i.logoW}}; height: {{i.logoW}}; object-fit: contain;"></sc-if><sc-if value="{{i.noLogo}}" hint-placeholder-val="{{true}}"><span style="width: 100%; height: 100%; background: {{i.phBg}}; color: var(--white); display: grid; place-items: center;"><svg width="45%" height="45%" viewBox="0 0 24 24"><path d="{{i.phD}}" fill="currentColor" fill-rule="evenodd"></path></svg></span></sc-if></span>
+            <span style="font-size: 14px; line-height: 20px; font-weight: 600;">{{i.name}}</span>
+            <sc-if value="{{i.on}}" hint-placeholder-val="{{false}}">
+              <span aria-hidden="true" class="an-tick" style="position: absolute; top: 10px; right: 10px; width: 24px; height: 24px; border-radius: 9999px; background: var(--cobalt); color: var(--on-cobalt); display: grid; place-items: center;">
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>
+              </span>
+            </sc-if>
+          </button>
+        </sc-for>
+      </div>
+
+      <a href="ConsentDesktop.dc.html" class="sg-btn sg-btn-primary" style="align-self: flex-start; min-width: 260px; height: 52px; margin-top: 32px; justify-content: center; font-size: 16px; text-decoration: none;">{{cta}}</a>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { ticked: ['FI', 'TR', 'AL', 'MD'] }; }
+  renderVals() {
+    var self = this, st = this.state;
+    var STEPS = [
+      ['Your account', 'Apple, Google or email'],
+      ['How we get your policies', 'NIF, files or a list'],
+      ['Your insurers', 'Who sends you letters'],
+      ['Your OK', 'Sign the broker agreement']
+    ];
+    function steps(cur) {
+      return STEPS.map(function (s, i) {
+        var n = i + 1, done = n < cur, now = n === cur;
+        return {
+          n: n, label: s[0], sub: s[1], done: done, notDone: !done,
+          current: now ? 'step' : 'false',
+          bg: now ? 'var(--surface)' : 'transparent',
+          shadow: now ? '0 8px 24px rgba(11,19,43,0.08)' : 'none',
+          dot: done ? 'var(--cobalt)' : now ? 'var(--cobalt-soft)' : 'transparent',
+          dotInk: done ? 'var(--on-cobalt)' : now ? 'var(--link)' : 'var(--ink-muted)',
+          ring: done || now ? 'none' : 'inset 0 0 0 2px var(--line-strong)',
+          weight: now ? 700 : 600,
+          color: n > cur ? 'var(--ink-muted)' : 'var(--ink)'
+        };
+      });
+    }
+    var LOGOS = { TR: '/_blob/b3be3cb056adec5db6a00406a5e0cb8f', AL: '/_blob/f8d9111ff794da7d20931d810ff83752', AG: '/_blob/fc9c6de911f6f11f1e8ecf5ae06cda27', GE: '/_blob/2c5c740f0f176f5af7c327d175a7a4bd' };
+    var LOGOW = { AG: '78%', GE: '80%' };
+    var PH = { FI: ['var(--success-ink)', 'M12 3l9 9-9 9-9-9z'], MD: ['var(--sky-deep)', 'M9.5 4h5v5.5H20v5h-5.5V20h-5v-5.5H4v-5h5.5z'], ZU: ['var(--ink)', 'M12 4l8 15H4z'], LU: ['var(--link)', 'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zm0 5a3 3 0 1 1 0 6 3 3 0 0 1 0-6z'], MC: ['var(--ink-body)', 'M4 6h16v5H4zM4 14h10v5H4z'] };
+    var PHX = ['var(--ink-muted)', 'M6 6h12v12H6z'];
+    function logo(id) { var p = PH[id] || PHX; return { logo: LOGOS[id] || '', hasLogo: !!LOGOS[id], noLogo: !LOGOS[id], logoW: LOGOW[id] || '100%', phBg: p[0], phD: p[1] }; }
+    var ins = [['FI', 'Fidelidade'], ['TR', 'Tranquilidade'], ['AL', 'Allianz'], ['AG', 'Ageas'], ['MD', 'Médis'], ['GE', 'Generali'], ['ZU', 'Zurich'], ['LU', 'Lusitania'], ['MC', 'Multicare']];
+    var n = st.ticked.length;
+    return {
+      logoSize: 30,
+      steps: steps(3),
+      cta: n ? 'Continue with ' + n + (n === 1 ? ' insurer' : ' insurers') : 'Skip for now',
+      insurers: ins.map(function (i, k) {
+        var on = st.ticked.indexOf(i[0]) >= 0;
+        return Object.assign(logo(i[0]), {
+          name: i[1], on: on, pressed: on ? 'true' : 'false',
+          delay: (k * 0.03) + 's',
+          bg: on ? 'var(--cobalt-soft)' : 'var(--surface-cloud)',
+          ring: on ? 'inset 0 0 0 2px var(--cobalt)' : 'none',
+          flip: function () {
+            var t = st.ticked.slice(), j = t.indexOf(i[0]);
+            if (j >= 0) t.splice(j, 1); else t.push(i[0]);
+            self.setState({ ticked: t });
+          }
+        });
+      })
+    };
+  }
+}
+</script>
+</body>
+</html>

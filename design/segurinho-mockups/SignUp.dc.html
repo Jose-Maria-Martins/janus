@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Create your account</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/segurinho/tokens.css">
+<link rel="stylesheet" href="ds/segurinho/components/bundle.css">
+<script src="ds/segurinho/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;700;800&amp;display=swap">
+<style>
+body{margin:0;background:var(--surface)}
+a{color:var(--link)}a:not(.sg-btn):hover{color:var(--cobalt-hover)}
+svg{display:block;flex:none}
+@keyframes an-up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.an-up{animation:an-up .45s ease-out both}
+@media (prefers-reduced-motion: reduce){.an-up{animation:none}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; box-sizing: border-box; padding: 16px 20px 28px; background: var(--surface); color: var(--ink); font-family: var(--font-text); display: flex; flex-direction: column;">
+
+  <div aria-hidden="true" style="position: absolute; top: -140px; right: -120px; width: 320px; height: 320px; border-radius: 9999px; background: var(--sky); opacity: 0.25; filter: blur(64px);"></div>
+
+  <header style="position: relative; display: flex; align-items: center; gap: 16px;">
+    <a href="Welcome.dc.html" aria-label="Back" style="width: 44px; height: 44px; border-radius: 9999px; background: var(--surface-cloud); color: var(--ink); display: grid; place-items: center;">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
+    </a>
+    <div role="progressbar" aria-label="Step 1 of 4" aria-valuenow="1" aria-valuemin="1" aria-valuemax="4" style="flex-grow: 1; height: 6px; border-radius: 9999px; background: var(--cobalt-tint);">
+      <div style="width: 25%; height: 6px; border-radius: 9999px; background: var(--cobalt);"></div>
+    </div>
+  </header>
+
+  <div class="an-up" style="position: relative; margin-top: 40px;">
+    <x-import component-from-global-scope="Segurinho.AppIcon" mark="wrap" size="{{iconSize}}"></x-import>
+    <h1 style="margin: 24px 0 0; font: 700 32px/1.2 var(--font-display); letter-spacing: -0.01em;">Create an account</h1>
+    <p style="margin: 10px 0 0; font-size: 17px; line-height: 26px; color: var(--ink-muted);">It keeps your policies private and lets us tell you before anything changes.</p>
+  </div>
+
+  <div style="flex-grow: 1;"></div>
+
+  <div class="an-up" style="position: relative; display: grid; gap: 12px; animation-delay: 0.1s;">
+    <a href="Connect.dc.html" class="sg-btn" style="height: 52px; justify-content: center; gap: 10px; background: var(--ink); color: var(--white); font-size: 16px; text-decoration: none;">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.6c0-2.4 2-3.5 2-3.6-1.1-1.6-2.8-1.8-3.4-1.8-1.4-.2-2.8.8-3.5.8-.7 0-1.8-.8-3-.8-1.5 0-3 .9-3.8 2.3-1.6 2.8-.4 7 1.2 9.3.8 1.1 1.7 2.4 2.9 2.3 1.2 0 1.6-.7 3-.7s1.8.7 3 .7c1.3 0 2.1-1.1 2.8-2.2.9-1.3 1.3-2.5 1.3-2.6 0 0-2.5-1-2.5-3.7zM14.2 5.6c.6-.8 1.1-1.9 1-3-.9 0-2.1.6-2.7 1.4-.6.7-1.1 1.8-1 2.9 1 .1 2.1-.5 2.7-1.3z"></path></svg>
+      Continue with Apple
+    </a>
+    <a href="Connect.dc.html" class="sg-btn sg-btn-secondary" style="height: 52px; justify-content: center; font-size: 16px; text-decoration: none;">Continue with Google</a>
+    <a href="Connect.dc.html" class="sg-btn sg-btn-ghost" style="height: 52px; justify-content: center; font-size: 16px; text-decoration: none;">Use email instead</a>
+    <p style="margin: 4px 0 0; text-align: center; font-size: 13px; line-height: 18px; color: var(--ink-muted);">By continuing you agree to our <a href="#">terms</a> and <a href="#">privacy policy</a>.</p>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { iconSize: 64 };
+  }
+}
+</script>
+</body>
+</html>
