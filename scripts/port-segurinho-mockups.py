@@ -56,6 +56,8 @@ FLEXY = re.compile(r'display:\s*(inline-)?(flex|grid)')
 INLINE = {'a', 'span', 'strong', 'em', 'b', 'i', 'img', 'code', 'small', 'br', 'abbr', 'mark', 'sup', 'sub', 'time', 'kbd', 'q', 'x-import', 'link-a'}
 ATTR = {
     'class': 'className', 'for': 'htmlFor', 'onclick': 'onClick', 'tabindex': 'tabIndex', 'readonly': 'readOnly',
+    'onsubmit': 'onSubmit', 'onchange': 'onChange', 'oninput': 'onInput',
+    'onpointerdown': 'onPointerDown', 'onpointermove': 'onPointerMove', 'onpointerup': 'onPointerUp', 'onpointerleave': 'onPointerLeave',
     'maxlength': 'maxLength', 'autocomplete': 'autoComplete', 'inputmode': 'inputMode', 'enterkeyhint': 'enterKeyHint',
     'autofocus': 'autoFocus', 'spellcheck': 'spellCheck', 'srcset': 'srcSet', 'crossorigin': 'crossOrigin',
     'colspan': 'colSpan', 'rowspan': 'rowSpan', 'viewbox': 'viewBox', 'preserveaspectratio': 'preserveAspectRatio',
