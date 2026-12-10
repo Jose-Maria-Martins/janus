@@ -108,6 +108,10 @@ export class Logic extends DCLogic {
     var isYes = st.tab === 'yes';
     return {
       pol: pol,
+      others: [['car', 'Car', '/policies#car'], ['travel', 'Travel', '/policies#travel'], ['home', 'Home', '/policies#home'], ['health', 'Health', '/policies#health']].map(function (o) {
+        var on = POLICIES[o[0]] === p;
+        return { label: o[1], href: o[2], current: on ? 'page' : 'false', bg: on ? 'var(--white)' : 'rgba(255,255,255,0.16)', color: on ? 'var(--link)' : 'var(--on-cobalt)' };
+      }),
       tabs: [['yes', 'Covered (' + yes.length + ')'], ['no', 'Not covered (' + no.length + ')']].map(function (t) {
         var on = st.tab === t[0];
         return { label: t[1], selected: on ? 'true' : 'false', bg: on ? 'var(--surface)' : 'transparent', color: on ? 'var(--ink)' : 'var(--ink-muted)', shadow: on ? '0 2px 8px rgba(11,19,43,0.08)' : 'none', pick: function () { self.setState({ tab: t[0] }); } };

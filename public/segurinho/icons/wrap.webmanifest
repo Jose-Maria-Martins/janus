@@ -1,0 +1,20 @@
+{
+  "name": "segurinho",
+  "short_name": "segurinho",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#2563eb",
+  "icons": [
+    {
+      "src": "/segurinho/icons/wrap-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/segurinho/icons/wrap-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

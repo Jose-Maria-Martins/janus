@@ -38,6 +38,11 @@ button{font-family:inherit;cursor:pointer}
       </a>
       <span style="font-size: 13px; color: var(--on-cobalt-muted);">{{pol.num}}</span>
     </header>
+    <nav aria-label="Your policies" style="position: relative; display: flex; gap: 8px; margin-top: 16px;">
+      <sc-for list="{{others}}" as="o" hint-placeholder-count="4">
+        <a href="{{o.href}}" aria-current="{{o.current}}" style="height: 32px; padding: 0 14px; border-radius: 9999px; display: inline-flex; align-items: center; font-size: 14px; font-weight: 600; text-decoration: none; background: {{o.bg}}; color: {{o.color}};">{{o.label}}</a>
+      </sc-for>
+    </nav>
     <div style="position: relative; display: flex; align-items: center; gap: 14px; margin-top: 20px;">
       <span aria-hidden="true" style="width: 52px; height: 52px; border-radius: 16px; background: {{pol.tileBg}}; color: var(--white); box-shadow: 0 0 0 2px rgba(255,255,255,0.9); display: grid; place-items: center; overflow: hidden;"><sc-if value="{{pol.hasLogo}}" hint-placeholder-val="{{false}}"><img src="{{pol.logo}}" alt="" style="width: 80%; height: 80%; object-fit: contain;"></sc-if><sc-if value="{{pol.noLogo}}" hint-placeholder-val="{{true}}"><svg width="45%" height="45%" viewBox="0 0 24 24"><path d="{{pol.phD}}" fill="currentColor"></path></svg></sc-if></span>
       <div>
@@ -204,6 +209,10 @@ class Component extends DCLogic {
     var isYes = st.tab === 'yes';
     return {
       pol: pol,
+      others: [['car', 'Car', 'PolicyDetail.dc.html#car'], ['travel', 'Travel', 'PolicyDetail.dc.html#travel'], ['home', 'Home', 'PolicyDetail.dc.html#home'], ['health', 'Health', 'PolicyDetail.dc.html#health']].map(function (o) {
+        var on = POLICIES[o[0]] === p;
+        return { label: o[1], href: o[2], current: on ? 'page' : 'false', bg: on ? 'var(--white)' : 'rgba(255,255,255,0.16)', color: on ? 'var(--link)' : 'var(--on-cobalt)' };
+      }),
       tabs: [['yes', 'Covered (' + yes.length + ')'], ['no', 'Not covered (' + no.length + ')']].map(function (t) {
         var on = st.tab === t[0];
         return { label: t[1], selected: on ? 'true' : 'false', bg: on ? 'var(--surface)' : 'transparent', color: on ? 'var(--ink)' : 'var(--ink-muted)', shadow: on ? '0 2px 8px rgba(11,19,43,0.08)' : 'none', pick: function () { self.setState({ tab: t[0] }); } };

@@ -80,6 +80,19 @@ button{font-family:inherit;cursor:pointer}
     </sc-for>
   </section>
 
+  <section aria-labelledby="appicon" style="margin: 12px 16px 0; padding: 4px 16px; border-radius: 20px; background: var(--surface-cloud);">
+    <h2 id="appicon" style="margin: 12px 0 2px; font-size: 13px; line-height: 18px; font-weight: 700; color: var(--ink-muted);">App icon</h2>
+    <div role="radiogroup" aria-labelledby="appicon" style="display: flex; gap: 16px; padding: 10px 0 16px;">
+      <sc-for list="{{icons}}" as="c" hint-placeholder-count="3">
+        <button type="button" role="radio" aria-checked="{{c.checked}}" onClick="{{c.pick}}" style="display: grid; justify-items: center; gap: 8px; padding: 0; border: 0; background: transparent; color: var(--ink); font-size: 13px; font-weight: {{c.weight}};">
+          <img src="{{c.src}}" alt="" width="56" height="56" style="display: block; border-radius: 13px; box-shadow: {{c.ring}};">
+          {{c.label}}
+        </button>
+      </sc-for>
+    </div>
+    <p style="margin: 0 0 14px; font-size: 13px; line-height: 18px; color: var(--ink-muted);">Shown when you add segurinho to your home screen.</p>
+  </section>
+
   <div style="margin: 14px 0 0; text-align: center;">
     <a href="Welcome.dc.html" class="sg-btn sg-btn-ghost sg-btn-sm" style="text-decoration: none; color: var(--ink-muted);">Restart the demo</a>
   </div>
@@ -91,7 +104,7 @@ button{font-family:inherit;cursor:pointer}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { renewals: true, claims: true }; }
+  constructor(props) { super(props); this.state = { renewals: true, claims: true, icon: (function () { try { return localStorage.getItem('sg-icon') || 'wrap'; } catch (e) { return 'wrap'; } })() }; }
   renderVals() {
     var self = this, st = this.state;
     var opts = [
@@ -99,6 +112,15 @@ class Component extends DCLogic {
       { id: 'claims', label: 'Claim updates', sub: 'Whenever a claim moves forward' }
     ];
     return {
+      icons: [['wrap', 'Wrap'], ['pill', 'Sidekick'], ['aura', 'Aura']].map(function (c) {
+        var on = st.icon === c[0];
+        return { label: c[1], src: '/segurinho/icons/' + c[0] + '-180.png', checked: on ? 'true' : 'false', ring: on ? '0 0 0 3px var(--cobalt)' : '0 0 0 1px var(--line-strong)', weight: on ? 700 : 500,
+          pick: function () {
+            try { localStorage.setItem('sg-icon', c[0]); } catch (e) {}
+            document.querySelectorAll('link[data-sg-icon]').forEach(function (l) { l.href = l.getAttribute('href').replace(/wrap|pill|aura/, c[0]); });
+            self.setState({ icon: c[0] });
+          } };
+      }),
       stats: [['4', 'policies'], ['4', 'insurers'], ['€83', 'a month']].map(function (s, i) {
         return { v: s[0], k: s[1], delay: (0.1 + i * 0.06) + 's' };
       }),

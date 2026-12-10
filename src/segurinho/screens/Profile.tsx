@@ -62,6 +62,18 @@ export function Profile() {
           </div>
         ))}
       </section>
+      <section aria-labelledby="appicon" style={{ margin: "12px 16px 0", padding: "4px 16px", borderRadius: "20px", background: "var(--surface-cloud)" }}>
+        <h2 id="appicon" style={{ margin: "12px 0 2px", fontSize: "13px", lineHeight: "18px", fontWeight: "700", color: "var(--ink-muted)" }}>App icon</h2>
+        <div role="radiogroup" aria-labelledby="appicon" style={{ display: "flex", gap: "16px", padding: "10px 0 16px" }}>
+          {vals.icons.map((c: any, _k: number) => (
+            <button key={_k} type="button" role="radio" aria-checked={c.checked} onClick={c.pick} style={{ display: "grid", justifyItems: "center", gap: "8px", padding: "0", border: "0", background: "transparent", color: "var(--ink)", fontSize: "13px", fontWeight: c.weight }}>
+              <img src={c.src} alt="" width="56" height="56" style={{ display: "block", borderRadius: "13px", boxShadow: c.ring }} />
+              {c.label}
+            </button>
+          ))}
+        </div>
+        <p style={{ margin: "0 0 14px", fontSize: "13px", lineHeight: "18px", color: "var(--ink-muted)" }}>Shown when you add segurinho to your home screen.</p>
+      </section>
       <div style={{ margin: "14px 0 0", textAlign: "center" }}>
         <Link to="/welcome" className="sg-btn sg-btn-ghost sg-btn-sm" style={{ textDecoration: "none", color: "var(--ink-muted)" }}>Restart the demo</Link>
       </div>

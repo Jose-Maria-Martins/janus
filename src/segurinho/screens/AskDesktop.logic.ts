@@ -5,7 +5,7 @@
 import { DCLogic } from '../dc';
 
 export class Logic extends DCLogic {
-  constructor(props) { super(props); this.state = { q: 0, n: 0, asked: null }; }
+  constructor(props) { super(props); this.state = { q: 0, n: 0, asked: null, story: 0, thread: [] }; }
   renderVals() {
     var self = this, st = this.state;
     var LOGOS = { TR: '/segurinho/tranquilidade.png', AL: '/segurinho/allianz.png', AG: '/segurinho/ageas.png', GE: '/segurinho/generali.png' };
@@ -28,6 +28,23 @@ export class Logic extends DCLogic {
       { q: "I'd like to talk to a person", badge: 'A person', tone: 'neutral', a: 'Sure. Rita, from our team, will reply here within the hour on working days.' },
       { badge: 'Not in your policies', tone: 'neutral', a: "I couldn't find this in your 4 policies, and I won't guess. Someone from our team will check and reply here within a day." }
     ];
+    var STORY = [
+      [
+        ["I'm sorry, that's horrible. First, take photos of the window and the car. I've started a claim, so you can add them there.", 'Smashed car window', 'Fidelidade car claim, started today', '/claims/open#window', 'M9 4h6l1 2h3v14H5V6h3zM9 13l2 2 4-4'],
+        ['Then report it to the police (PSP). Have ready where and when it happened, and your car insurance documents.', 'Car insurance', 'Fidelidade, your policy documents', '/policies#car', 'M14 3H6v18h12V7zM14 3v4h4M9 13h6M9 17h6']
+      ],
+      [
+        ["Well done. Now scan the police report and your photos into the claim. I'll fill it in and send it to Fidelidade for you.", 'Scan your documents', 'Smashed car window claim', '/claims/open#window', 'M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16']
+      ]
+    ];
+    var NEXT = 'I filed the police report. What now?';
+    function tell(t, i) {
+      self.setState({ story: i + 1, thread: (i ? st.thread : []).concat([{ q: t, i: i }]), n: st.n + 1 });
+      setTimeout(function () {
+        var qs = document.querySelectorAll('.an-q');
+        if (qs.length) qs[qs.length - 1].scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 50);
+    }
     var HUMAN = 11, NONE = 12, ORDER = [0, 5, 1, 2, 3, 6, 7, 8, 9, 10, 4];
     function match(t) {
       t = t.toLowerCase();
@@ -44,19 +61,26 @@ export class Logic extends DCLogic {
       var input = e.currentTarget.querySelector('input'), t = input.value.trim();
       if (!t) return;
       input.value = '';
-      self.setState({ q: match(t), asked: t, n: st.n + 1 });
+      var low = t.toLowerCase();
+      if (st.story === 1) return tell(t, 1);
+      if (/smash|broke into|broken into/.test(low) && /window|glass/.test(low)) return tell(t, 0);
+      self.setState({ q: match(t), asked: t, n: st.n + 1, story: 0, thread: [] });
     }
     var x = qs[st.q];
     return {
       markSize: 44, avatarSize: 32, no: false,
-      even: st.n % 2 === 0, odd: st.n % 2 === 1,
+      story: st.story > 0,
+      even: !st.story && st.n % 2 === 0, odd: !st.story && st.n % 2 === 1,
+      thread: st.thread.map(function (m) {
+        return { q: m.q, parts: STORY[m.i].map(function (p, k) { return { text: p[0], title: p[1], sub: p[2], href: p[3], d: p[4], mt: k ? '14px' : '0' }; }) };
+      }),
       x: { q: st.asked || x.q, a: x.a, badge: x.badge, badgeClass: 'sg-badge sg-badge-' + x.tone, clause: x.clause || '', hasClause: !!x.clause, policy: x.policy || '#', hasCta: !!x.cta, cta: x.cta || '', href: x.href || '#' },
       send: send,
-      talk: function () { self.setState({ q: HUMAN, asked: null, n: st.n + 1 }); },
-      chips: qs.slice(0, 5).map(function (c, k) {
+      talk: function () { self.setState({ q: HUMAN, asked: null, n: st.n + 1, story: 0, thread: [] }); },
+      chips: st.story === 1 ? [{ label: NEXT, pressed: 'false', bg: 'var(--cobalt-soft)', color: 'var(--link)', ring: 'none', pick: function () { tell(NEXT, 1); } }] : qs.slice(0, 5).map(function (c, k) {
         var on = k === st.q && !st.asked;
         return { label: c.label, pressed: on ? 'true' : 'false', bg: on ? 'var(--cobalt)' : 'var(--cobalt-soft)', color: on ? 'var(--on-cobalt)' : 'var(--link)',
-          pick: function () { if (!on) self.setState({ q: k, asked: null, n: st.n + 1 }); } };
+          pick: function () { if (!on || st.story) self.setState({ q: k, asked: null, n: st.n + 1, story: 0, thread: [] }); } };
       }),
       sources: [
         ['FI', 'Car', 'Fidelidade'], ['AL', 'Travel', 'Allianz'], ['TR', 'Home contents', 'Tranquilidade'], ['MD', 'Health', 'Médis']

@@ -5,7 +5,7 @@
 import { DCLogic } from '../dc';
 
 export class Logic extends DCLogic {
-  constructor(props) { super(props); this.state = { renewals: true, claims: true }; }
+  constructor(props) { super(props); this.state = { renewals: true, claims: true, icon: (function () { try { return localStorage.getItem('sg-icon') || 'wrap'; } catch (e) { return 'wrap'; } })() }; }
   renderVals() {
     var self = this, st = this.state;
     var opts = [
@@ -13,6 +13,15 @@ export class Logic extends DCLogic {
       { id: 'claims', label: 'Claim updates', sub: 'Whenever a claim moves forward' }
     ];
     return {
+      icons: [['wrap', 'Wrap'], ['pill', 'Sidekick'], ['aura', 'Aura']].map(function (c) {
+        var on = st.icon === c[0];
+        return { label: c[1], src: '/segurinho/icons/' + c[0] + '-180.png', checked: on ? 'true' : 'false', ring: on ? '0 0 0 3px var(--cobalt)' : '0 0 0 1px var(--line-strong)', weight: on ? 700 : 500,
+          pick: function () {
+            try { localStorage.setItem('sg-icon', c[0]); } catch (e) {}
+            document.querySelectorAll('link[data-sg-icon]').forEach(function (l) { l.href = l.getAttribute('href').replace(/wrap|pill|aura/, c[0]); });
+            self.setState({ icon: c[0] });
+          } };
+      }),
       stats: [['4', 'policies'], ['4', 'insurers'], ['€83', 'a month']].map(function (s, i) {
         return { v: s[0], k: s[1], delay: (0.1 + i * 0.06) + 's' };
       }),
