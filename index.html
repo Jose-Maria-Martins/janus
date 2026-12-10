@@ -2,7 +2,17 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/png" href="/segurinho/brand/wrap.png" />
+    <link rel="icon" type="image/svg+xml" href="/segurinho/icons/wrap.svg" data-sg-icon />
+    <link rel="apple-touch-icon" href="/segurinho/icons/wrap-180.png" data-sg-icon />
+    <link rel="manifest" href="/segurinho/icons/wrap.webmanifest" data-sg-icon />
+    <meta name="apple-mobile-web-app-title" content="segurinho" />
+    <script>
+      // The app icon picked in Profile (wrap, pill or aura).
+      try {
+        var sgIcon = localStorage.getItem('sg-icon');
+        if (sgIcon) document.querySelectorAll('link[data-sg-icon]').forEach(function (l) { l.href = l.getAttribute('href').replace(/wrap|pill|aura/, sgIcon); });
+      } catch (e) {}
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#ffffff" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />

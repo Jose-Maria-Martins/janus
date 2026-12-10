@@ -73,6 +73,18 @@ export function ProfileDesktop() {
                   </div>
                 ))}
               </section>
+              <section aria-labelledby="appicon" style={{ marginTop: "16px", padding: "8px 20px", borderRadius: "24px", background: "var(--surface-cloud)" }}>
+                <h2 id="appicon" style={{ margin: "14px 0 4px", font: "700 20px/1.3 var(--font-display)" }}>App icon</h2>
+                <div role="radiogroup" aria-labelledby="appicon" style={{ display: "flex", gap: "16px", padding: "10px 0 16px" }}>
+                  {vals.icons.map((c: any, _k: number) => (
+                    <button key={_k} type="button" role="radio" aria-checked={c.checked} onClick={c.pick} style={{ display: "grid", justifyItems: "center", gap: "8px", padding: "0", border: "0", background: "transparent", color: "var(--ink)", fontSize: "13px", fontWeight: c.weight }}>
+                      <img src={c.src} alt="" width="64" height="64" style={{ display: "block", borderRadius: "14px", boxShadow: c.ring }} />
+                      {c.label}
+                    </button>
+                  ))}
+                </div>
+                <p style={{ margin: "0 0 14px", fontSize: "13px", lineHeight: "18px", color: "var(--ink-muted)" }}>Shown when you add segurinho to your home screen.</p>
+              </section>
               {' '}
               <Link to="/welcome" className="sg-btn sg-btn-ghost sg-btn-sm" style={{ marginTop: "14px", textDecoration: "none", color: "var(--ink-muted)" }}>Restart the demo</Link>
             </div>
