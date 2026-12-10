@@ -5,7 +5,7 @@
 import { DCLogic } from '../dc';
 
 export class Logic extends DCLogic {
-  constructor(props) { super(props); this.state = { opt: 'a' }; }
+  constructor(props) { super(props); this.state = { opt: 'a', files: [] }; }
   renderVals() {
     var self = this, st = this.state;
     var STEPS = [
@@ -36,10 +36,37 @@ export class Logic extends DCLogic {
       { id: 'b2', title: 'Tell us what you have', sub: 'Pick insurers and policy types from a list.', cta: 'Continue', d: 'M9 4h6v3H9zM7 5H5v16h14V5h-2M9 12h6M9 16h4' }
     ];
     var cur = opts.filter(function (o) { return o.id === st.opt; })[0];
+    var GUESS = [['Car', 'Fidelidade'], ['Home contents', 'Tranquilidade'], ['Travel', 'Allianz'], ['Health', 'Médis']];
+    var DOC = 'M14 3H6v18h12V7zM14 3v4h4M9 13h6M9 17h6', TICK = 'M5 12.5l4.5 4.5L19 7';
+    function addFiles(names) {
+      var start = self.state.files.length;
+      self.setState({ files: self.state.files.concat(names.map(function (n) { return { name: n, read: false }; })) });
+      names.forEach(function (n, k) {
+        setTimeout(function () {
+          self.setState({ files: self.state.files.map(function (f, i) { return i === start + k ? { name: f.name, read: true } : f; }) });
+        }, 900 + k * 600);
+      });
+    }
+    var files = st.files, up = st.opt === 'b1';
+    var reading = files.some(function (f) { return !f.read; });
     return {
       logoSize: 30,
       steps: steps(2),
       cta: cur.cta,
+      isUpload: up, notUpload: !up, noFiles: !files.length, hasFiles: files.length > 0,
+      showPick: up && !files.length, reading: up && reading, allRead: up && files.length > 0 && !reading,
+      doneLabel: 'Continue with ' + files.length + (files.length === 1 ? ' policy' : ' policies'),
+      files: files.map(function (f, i) {
+        var g = GUESS[i % GUESS.length];
+        return { name: f.name, d: f.read ? TICK : DOC, status: f.read ? 'Read: ' + g[0] + ', ' + g[1] : 'Reading…',
+          tileBg: f.read ? 'var(--success-soft)' : 'var(--surface)', tileInk: f.read ? 'var(--success-ink)' : 'var(--ink-muted)', statusInk: f.read ? 'var(--success-ink)' : 'var(--ink-muted)' };
+      }),
+      pickFiles: function (e) {
+        var list = Array.prototype.slice.call(e.target.files || []);
+        e.target.value = '';
+        if (list.length) addFiles(list.map(function (f) { return f.name; }));
+      },
+      useSamples: function () { addFiles(['fidelidade-car-2025.pdf', 'tranquilidade-home.pdf', 'allianz-travel.jpg']); },
       options: opts.map(function (o, i) {
         var on = st.opt === o.id;
         return {

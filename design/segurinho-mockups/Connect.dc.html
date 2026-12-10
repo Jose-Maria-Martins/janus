@@ -55,14 +55,51 @@ button{font-family:inherit;cursor:pointer}
     </sc-for>
   </div>
 
-  <div style="flex-grow: 1;"></div>
+  <sc-if value="{{isUpload}}" hint-placeholder-val="{{false}}">
+    <div class="an-up" style="margin-top: 16px; padding: 16px; border-radius: 20px; background: var(--surface-cloud);">
+      <sc-if value="{{noFiles}}" hint-placeholder-val="{{true}}">
+        <p style="margin: 0; font-size: 14px; line-height: 20px; color: var(--ink-muted);">PDFs or photos of your policies or the letters your insurers send. We read them to find your policies and what they cover.</p>
+        <button type="button" onClick="{{useSamples}}" class="sg-btn sg-btn-ghost sg-btn-sm" style="margin-top: 8px; padding-left: 0;">No files at hand? Use sample files</button>
+      </sc-if>
+      <sc-if value="{{hasFiles}}" hint-placeholder-val="{{false}}">
+        <ul aria-live="polite" style="list-style: none; margin: 0; padding: 0; display: grid; gap: 12px;">
+          <sc-for list="{{files}}" as="f" hint-placeholder-count="2">
+            <li class="an-up" style="display: flex; align-items: center; gap: 12px;">
+              <span style="width: 36px; height: 36px; flex: none; border-radius: 12px; background: {{f.tileBg}}; color: {{f.tileInk}}; display: grid; place-items: center;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{f.d}}"></path></svg>
+              </span>
+              <span style="flex-grow: 1; min-width: 0;">
+                <span style="display: block; font-size: 15px; line-height: 21px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{f.name}}</span>
+                <span style="display: block; font-size: 13px; line-height: 18px; color: {{f.statusInk}};">{{f.status}}</span>
+              </span>
+            </li>
+          </sc-for>
+        </ul>
+      </sc-if>
+    </div>
+  </sc-if>
+  <div style="flex-grow: 1; min-height: 24px;"></div>
+  <div style="display: grid; gap: 6px;">
+    <sc-if value="{{showPick}}" hint-placeholder-val="{{false}}">
+      <label class="sg-btn sg-btn-primary" style="position: relative; height: 52px; justify-content: center; font-size: 16px; cursor: pointer;">Choose files<input type="file" multiple accept="application/pdf,image/*" onChange="{{pickFiles}}" style="position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden;"></label>
+    </sc-if>
+    <sc-if value="{{reading}}" hint-placeholder-val="{{false}}">
+      <button type="button" disabled class="sg-btn sg-btn-primary" style="height: 52px; justify-content: center; font-size: 16px;">Reading your files…</button>
+    </sc-if>
+    <sc-if value="{{allRead}}" hint-placeholder-val="{{false}}">
+      <a href="Consent.dc.html" class="sg-btn sg-btn-primary" style="height: 52px; justify-content: center; font-size: 16px; text-decoration: none;">{{doneLabel}}</a>
+      <label class="sg-btn sg-btn-ghost" style="position: relative; justify-content: center; cursor: pointer;">Add more files<input type="file" multiple accept="application/pdf,image/*" onChange="{{pickFiles}}" style="position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden;"></label>
+    </sc-if>
+    <sc-if value="{{notUpload}}" hint-placeholder-val="{{true}}">
+      <a href="Insurers.dc.html" class="sg-btn sg-btn-primary" style="height: 52px; justify-content: center; font-size: 16px; text-decoration: none;">{{cta}}</a>
+    </sc-if>
+  </div>
 
-  <a href="Insurers.dc.html" class="sg-btn sg-btn-primary" style="height: 52px; justify-content: center; font-size: 16px; text-decoration: none;">{{cta}}</a>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { opt: 'a' }; }
+  constructor(props) { super(props); this.state = { opt: 'a', files: [] }; }
   renderVals() {
     var self = this, st = this.state;
     var opts = [
@@ -71,8 +108,35 @@ class Component extends DCLogic {
       { id: 'b2', title: 'Tell us what you have', sub: 'Pick insurers and policy types from a list.', cta: 'Continue', d: 'M9 4h6v3H9zM7 5H5v16h14V5h-2M9 12h6M9 16h4' }
     ];
     var cur = opts.filter(function (o) { return o.id === st.opt; })[0];
+    var GUESS = [['Car', 'Fidelidade'], ['Home contents', 'Tranquilidade'], ['Travel', 'Allianz'], ['Health', 'Médis']];
+    var DOC = 'M14 3H6v18h12V7zM14 3v4h4M9 13h6M9 17h6', TICK = 'M5 12.5l4.5 4.5L19 7';
+    function addFiles(names) {
+      var start = self.state.files.length;
+      self.setState({ files: self.state.files.concat(names.map(function (n) { return { name: n, read: false }; })) });
+      names.forEach(function (n, k) {
+        setTimeout(function () {
+          self.setState({ files: self.state.files.map(function (f, i) { return i === start + k ? { name: f.name, read: true } : f; }) });
+        }, 900 + k * 600);
+      });
+    }
+    var files = st.files, up = st.opt === 'b1';
+    var reading = files.some(function (f) { return !f.read; });
     return {
       cta: cur.cta,
+      isUpload: up, notUpload: !up, noFiles: !files.length, hasFiles: files.length > 0,
+      showPick: up && !files.length, reading: up && reading, allRead: up && files.length > 0 && !reading,
+      doneLabel: 'Continue with ' + files.length + (files.length === 1 ? ' policy' : ' policies'),
+      files: files.map(function (f, i) {
+        var g = GUESS[i % GUESS.length];
+        return { name: f.name, d: f.read ? TICK : DOC, status: f.read ? 'Read: ' + g[0] + ', ' + g[1] : 'Reading…',
+          tileBg: f.read ? 'var(--success-soft)' : 'var(--surface)', tileInk: f.read ? 'var(--success-ink)' : 'var(--ink-muted)', statusInk: f.read ? 'var(--success-ink)' : 'var(--ink-muted)' };
+      }),
+      pickFiles: function (e) {
+        var list = Array.prototype.slice.call(e.target.files || []);
+        e.target.value = '';
+        if (list.length) addFiles(list.map(function (f) { return f.name; }));
+      },
+      useSamples: function () { addFiles(['fidelidade-car-2025.pdf', 'tranquilidade-home.pdf', 'allianz-travel.jpg']); },
       options: opts.map(function (o, i) {
         var on = st.opt === o.id;
         return {
