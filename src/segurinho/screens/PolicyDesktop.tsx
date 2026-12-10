@@ -17,37 +17,50 @@ export function PolicyDesktop() {
         <main style={{ flex: "999 1 520px", minWidth: "0", padding: "32px 40px 48px", boxSizing: "border-box" }}>
           <nav aria-label="Breadcrumb" style={{ fontSize: "14px", color: "var(--ink-muted)" }}>
             <Link to="/" style={{ textDecoration: "none" }}>Home</Link>
-            {" / Car insurance"}
+            {" / "}{vals.pol.title}
           </nav>
           <section style={{ position: "relative", overflow: "hidden", marginTop: "16px", padding: "28px", borderRadius: "28px", background: "var(--cobalt)", color: "var(--on-cobalt)" }}>
             <div aria-hidden="true" className="an-glow" style={{ position: "absolute", top: "-180px", right: "-80px", width: "420px", height: "420px", borderRadius: "9999px", background: "var(--sky)", opacity: "0.45", filter: "blur(80px)" }} />
             <div style={{ position: "relative", display: "flex", flexWrap: "wrap", alignItems: "center", gap: "20px" }}>
-              <span aria-hidden="true" style={{ width: "60px", height: "60px", borderRadius: "20px", background: "var(--success-ink)", color: "var(--white)", boxShadow: "0 0 0 2px rgba(255,255,255,0.9)", display: "grid", placeItems: "center" }} title="Fidelidade (placeholder logo)">
-                <svg width="45%" height="45%" viewBox="0 0 24 24">
-                  <path d="M12 3l9 9-9 9-9-9z" fill="currentColor" />
-                </svg>
+              <span aria-hidden="true" style={{ width: "60px", height: "60px", borderRadius: "20px", background: vals.pol.tileBg, color: "var(--white)", boxShadow: "0 0 0 2px rgba(255,255,255,0.9)", display: "grid", placeItems: "center", overflow: "hidden" }}>
+                {vals.pol.hasLogo ? (
+                  <>
+                    <img src={vals.pol.logo} alt="" style={{ width: "80%", height: "80%", objectFit: "contain" }} />
+                  </>
+                ) : null}
+                {vals.pol.noLogo ? (
+                  <>
+                    <svg width="45%" height="45%" viewBox="0 0 24 24">
+                      <path d={vals.pol.phD} fill="currentColor" />
+                    </svg>
+                  </>
+                ) : null}
               </span>
               <div style={{ flex: "1 1 240px", minWidth: "0" }}>
-                <h1 style={{ margin: "0", font: "700 30px/1.2 var(--font-display)", letterSpacing: "-0.01em" }}>Car insurance</h1>
-                <p style={{ margin: "4px 0 0", fontSize: "15px", lineHeight: "22px", color: "var(--on-cobalt-muted)" }}>Fidelidade, Renault Clio 2019, AA-12-BC</p>
+                <h1 style={{ margin: "0", font: "700 30px/1.2 var(--font-display)", letterSpacing: "-0.01em" }}>{vals.pol.title}</h1>
+                <p style={{ margin: "4px 0 0", fontSize: "15px", lineHeight: "22px", color: "var(--on-cobalt-muted)" }}>{vals.pol.subLong}</p>
               </div>
               <div>
                 <p style={{ margin: "0", font: "800 40px/1 var(--font-display)", letterSpacing: "-0.02em", fontVariantNumeric: "tabular-nums" }}>
-                  €38
+                  {vals.pol.price}
                   <span style={{ font: "500 16px/1 var(--font-text)", letterSpacing: "0", color: "var(--on-cobalt-muted)" }}>{" a month"}</span>
                 </p>
               </div>
             </div>
             <div style={{ position: "relative", marginTop: "24px", padding: "18px 20px", borderRadius: "20px", background: "var(--surface)", color: "var(--ink)", display: "flex", flexWrap: "wrap", alignItems: "center", gap: "16px" }}>
               <div style={{ flex: "1 1 280px", minWidth: "0" }}>
-                <p style={{ margin: "0", fontSize: "16px", lineHeight: "24px", fontWeight: "700" }}>Renews 2 Jan at €42.50 a month</p>
-                <p style={{ margin: "2px 0 0", fontSize: "14px", lineHeight: "20px", color: "var(--ink-muted)" }}>That's €54 more a year. Nothing changes without your yes.</p>
+                <p style={{ margin: "0", fontSize: "16px", lineHeight: "24px", fontWeight: "700" }}>{vals.pol.renewTitle}</p>
+                <p style={{ margin: "2px 0 0", fontSize: "14px", lineHeight: "20px", color: "var(--ink-muted)" }}>{vals.pol.renewTextLong}</p>
                 <div aria-hidden="true" style={{ marginTop: "12px", height: "6px", borderRadius: "9999px", background: "var(--surface-cloud)", overflow: "hidden" }}>
-                  <div className="an-fill" style={{ width: "92%", height: "100%", borderRadius: "9999px", background: "var(--cobalt)" }} />
+                  <div className="an-fill" style={{ width: vals.pol.bar, height: "100%", borderRadius: "9999px", background: "var(--cobalt)" }} />
                 </div>
-                <p style={{ margin: "6px 0 0", fontSize: "13px", lineHeight: "18px", color: "var(--ink-muted)" }}>30 days left to decide</p>
+                <p style={{ margin: "6px 0 0", fontSize: "13px", lineHeight: "18px", color: "var(--ink-muted)" }}>{vals.pol.left}</p>
               </div>
-              <Link to="/compare" className="sg-btn sg-btn-primary" style={{ textDecoration: "none" }}>Compare 3 offers</Link>
+              {vals.pol.hasCompare ? (
+                <>
+                  <Link to={vals.pol.ctaHref} className="sg-btn sg-btn-primary" style={{ textDecoration: "none" }}>{vals.pol.cta}</Link>
+                </>
+              ) : null}
             </div>
           </section>
           <section aria-label="Cover" style={{ marginTop: "32px" }}>
@@ -68,7 +81,7 @@ export function PolicyDesktop() {
                     <p style={{ margin: "0", fontSize: "16px", lineHeight: "22px", fontWeight: "700" }}>{c.t}</p>
                     <p style={{ margin: "4px 0 0", fontSize: "14px", lineHeight: "20px", color: "var(--ink-body)" }}>{c.plain}</p>
                     {' '}
-                    <a href="#" style={{ display: "inline-block", marginTop: "6px", fontSize: "13px", lineHeight: "18px", textDecoration: "none" }}>{c.clause}</a>
+                    <span style={{ display: "inline-block", marginTop: "6px", fontSize: "13px", lineHeight: "18px", color: "var(--ink-muted)" }}>{c.clause}</span>
                   </div>
                 </div>
               ))}
@@ -90,7 +103,7 @@ export function PolicyDesktop() {
           <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
             <Logo mark="pill" size={vals.pillSize} wordmark={vals.no} />
             <div>
-              <p style={{ margin: "0", font: "700 17px/1.3 var(--font-display)" }}>Ask about your car</p>
+              <p style={{ margin: "0", font: "700 17px/1.3 var(--font-display)" }}>{vals.pol.askTitle}</p>
               <p style={{ margin: "0", fontSize: "13px", lineHeight: "18px", color: "var(--ink-muted)" }}>Answers come with the clause</p>
             </div>
           </div>

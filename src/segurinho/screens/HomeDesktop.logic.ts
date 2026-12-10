@@ -27,10 +27,10 @@ export class Logic extends DCLogic {
     var left = all.filter(function (f) { return st.done.indexOf(f.id) < 0; });
     var n = left.length;
     var policies = [
-      { m: 38, name: 'Car', sub: 'Fidelidade, renews 2 Jan', flag: 'Up €54', tileBg: 'var(--cobalt-soft)', tileInk: 'var(--link)', d: 'M3 13l2-6h14l2 6v5H3zM3 13h18M7 18v2M17 18v2' },
-      { m: 4, name: 'Travel', sub: 'Allianz, renews 15 Feb', flag: 'Paying twice', tileBg: 'var(--sky-soft)', tileInk: 'var(--sky-deep)', d: 'M2 16l20-8-6 13-4-6zM12 15l-2 5' },
-      { m: 9, name: 'Home contents', sub: 'Tranquilidade, renews 1 Mar', flag: '', tileBg: 'var(--success-soft)', tileInk: 'var(--success-ink)', d: 'M3 10.5 12 3l9 7.5V20H3zM9 20v-6h6v6' },
-      { m: 32, name: 'Health', sub: 'Médis, renews 1 Jun', flag: '', tileBg: 'var(--cobalt-tint)', tileInk: 'var(--ink)', d: 'M12 20s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z' }
+      { m: 38, name: 'Car', href: '/policies#car', sub: 'Fidelidade, renews 2 Jan', flag: 'Up €54', tileBg: 'var(--cobalt-soft)', tileInk: 'var(--link)', d: 'M3 13l2-6h14l2 6v5H3zM3 13h18M7 18v2M17 18v2' },
+      { m: 4, name: 'Travel', href: '/policies#travel', sub: 'Allianz, renews 15 Feb', flag: 'Paying twice', tileBg: 'var(--sky-soft)', tileInk: 'var(--sky-deep)', d: 'M2 16l20-8-6 13-4-6zM12 15l-2 5' },
+      { m: 9, name: 'Home contents', href: '/policies#home', sub: 'Tranquilidade, renews 1 Mar', flag: '', tileBg: 'var(--success-soft)', tileInk: 'var(--success-ink)', d: 'M3 10.5 12 3l9 7.5V20H3zM9 20v-6h6v6' },
+      { m: 32, name: 'Health', href: '/policies#health', sub: 'Médis, renews 1 Jun', flag: '', tileBg: 'var(--cobalt-tint)', tileInk: 'var(--ink)', d: 'M12 20s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z' }
     ];
     var qs = [
       { label: 'Bike stolen outside?', q: 'Is my bike covered if it gets stolen in the street?', badge: 'Not covered', tone: 'danger', a: "Your contents policy only covers your bike at home. Stolen in the street, you'd pay.", clause: 'Tranquilidade contents policy, Art. 3.2: Items away from home', policy: '/policies#home', cta: 'Cover your bike from €3 a month', href: '/buy/bike', keys: ['bike', 'bicycle'] },

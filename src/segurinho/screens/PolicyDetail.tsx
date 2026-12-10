@@ -16,31 +16,40 @@ export function PolicyDetail() {
               <path d="M15 18l-6-6 6-6" />
             </svg>
           </Link>
-          <span style={{ fontSize: "13px", color: "var(--on-cobalt-muted)" }}>AU-2023-448120</span>
+          <span style={{ fontSize: "13px", color: "var(--on-cobalt-muted)" }}>{vals.pol.no}</span>
         </header>
         <div style={{ position: "relative", display: "flex", alignItems: "center", gap: "14px", marginTop: "20px" }}>
-          <span aria-hidden="true" style={{ width: "52px", height: "52px", borderRadius: "16px", background: "var(--success-ink)", color: "var(--white)", boxShadow: "0 0 0 2px rgba(255,255,255,0.9)", display: "grid", placeItems: "center" }} title="Fidelidade (placeholder logo)">
-            <svg width="45%" height="45%" viewBox="0 0 24 24">
-              <path d="M12 3l9 9-9 9-9-9z" fill="currentColor" />
-            </svg>
+          <span aria-hidden="true" style={{ width: "52px", height: "52px", borderRadius: "16px", background: vals.pol.tileBg, color: "var(--white)", boxShadow: "0 0 0 2px rgba(255,255,255,0.9)", display: "grid", placeItems: "center", overflow: "hidden" }}>
+            {vals.pol.hasLogo ? (
+              <>
+                <img src={vals.pol.logo} alt="" style={{ width: "80%", height: "80%", objectFit: "contain" }} />
+              </>
+            ) : null}
+            {vals.pol.noLogo ? (
+              <>
+                <svg width="45%" height="45%" viewBox="0 0 24 24">
+                  <path d={vals.pol.phD} fill="currentColor" />
+                </svg>
+              </>
+            ) : null}
           </span>
           <div>
-            <h1 style={{ margin: "0", font: "700 24px/1.25 var(--font-display)" }}>Car insurance</h1>
-            <p style={{ margin: "0", fontSize: "14px", lineHeight: "20px", color: "var(--on-cobalt-muted)" }}>Fidelidade, Clio, AA-12-BC</p>
+            <h1 style={{ margin: "0", font: "700 24px/1.25 var(--font-display)" }}>{vals.pol.title}</h1>
+            <p style={{ margin: "0", fontSize: "14px", lineHeight: "20px", color: "var(--on-cobalt-muted)" }}>{vals.pol.sub}</p>
           </div>
         </div>
         <p style={{ position: "relative", margin: "20px 0 0", font: "800 48px/1 var(--font-display)", letterSpacing: "-0.03em", fontVariantNumeric: "tabular-nums" }}>
-          €38
+          {vals.pol.price}
           <span style={{ font: "500 17px/1 var(--font-text)", letterSpacing: "0", color: "var(--on-cobalt-muted)" }}>{" a month"}</span>
         </p>
       </section>
       <section className="an-pop" style={{ position: "relative", margin: "-56px 16px 0", padding: "18px", borderRadius: "22px", background: "var(--surface)", boxShadow: "0 16px 40px rgba(11,19,43,0.16)" }}>
-        <p style={{ margin: "0", fontSize: "16px", lineHeight: "23px", fontWeight: "700" }}>Renews 2 Jan at €42.50 a month</p>
-        <p style={{ margin: "4px 0 0", fontSize: "14px", lineHeight: "20px", color: "var(--ink-muted)" }}>€54 more a year. Ageas covers the same for €36 a month.</p>
+        <p style={{ margin: "0", fontSize: "16px", lineHeight: "23px", fontWeight: "700" }}>{vals.pol.renewTitle}</p>
+        <p style={{ margin: "4px 0 0", fontSize: "14px", lineHeight: "20px", color: "var(--ink-muted)" }}>{vals.pol.renewText}</p>
         <div aria-hidden="true" style={{ marginTop: "14px", height: "6px", borderRadius: "9999px", background: "var(--surface-cloud)", overflow: "hidden" }}>
-          <div className="an-fill" style={{ width: "92%", height: "100%", borderRadius: "9999px", background: "var(--cobalt)" }} />
+          <div className="an-fill" style={{ width: vals.pol.bar, height: "100%", borderRadius: "9999px", background: "var(--cobalt)" }} />
         </div>
-        <p style={{ margin: "6px 0 0", fontSize: "13px", lineHeight: "18px", color: "var(--ink-muted)" }}>30 days left to decide</p>
+        <p style={{ margin: "6px 0 0", fontSize: "13px", lineHeight: "18px", color: "var(--ink-muted)" }}>{vals.pol.left}</p>
       </section>
       <section style={{ padding: "24px 20px 0" }}>
         <div role="tablist" aria-label="Cover" style={{ display: "grid", gridTemplateColumns: "repeat(2, minmax(0, 1fr))", gap: "4px", padding: "4px", borderRadius: "9999px", background: "var(--surface-cloud)" }}>
@@ -60,7 +69,7 @@ export function PolicyDetail() {
                 <p style={{ margin: "0", fontSize: "15px", lineHeight: "21px", fontWeight: "700" }}>{c.t}</p>
                 <p style={{ margin: "2px 0 0", fontSize: "14px", lineHeight: "20px", color: "var(--ink-body)" }}>{c.plain}</p>
                 {' '}
-                <a href="#" style={{ display: "inline-block", marginTop: "4px", fontSize: "13px", lineHeight: "18px", textDecoration: "none" }}>{c.clause}</a>
+                <span style={{ display: "inline-block", marginTop: "4px", fontSize: "13px", lineHeight: "18px", color: "var(--ink-muted)" }}>{c.clause}</span>
               </div>
             </div>
           ))}
@@ -78,7 +87,7 @@ export function PolicyDetail() {
         </div>
       </details>
       <div style={{ position: "fixed", left: "0", right: "0", bottom: "0", zIndex: "20", display: "flex", gap: "10px", padding: "14px 20px 28px", background: "rgba(255,255,255,0.86)", backdropFilter: "blur(20px) saturate(180%)", WebkitBackdropFilter: "blur(20px) saturate(180%)", borderTop: "1px solid var(--line)" }}>
-        <Link to="/compare" className="sg-btn sg-btn-primary" style={{ flexGrow: "1", height: "52px", justifyContent: "center", fontSize: "16px", textDecoration: "none" }}>Compare 3 offers</Link>
+        <Link to={vals.pol.ctaHref} className="sg-btn sg-btn-primary" style={{ flexGrow: "1", height: "52px", justifyContent: "center", fontSize: "16px", textDecoration: "none" }}>{vals.pol.cta}</Link>
         <Link to="/ask" aria-label="Ask about this policy" className="sg-btn sg-btn-secondary" style={{ width: "52px", height: "52px", padding: "0", justifyContent: "center" }}>
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
             <path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" />

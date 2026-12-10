@@ -82,7 +82,7 @@ export function HomeDesktop() {
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(200px, 100%), 1fr))", gap: "14px", marginTop: "14px" }}>
               {vals.policies.map((p: any, _k: number) => (
-                <Link key={_k} to="/policies" className="lift an-up" style={{ display: "flex", flexDirection: "column", gap: "14px", padding: "20px", borderRadius: "20px", background: "var(--surface)", boxShadow: "inset 0 0 0 1px var(--line)", color: "var(--ink)", textDecoration: "none", animationDelay: p.delay }}>
+                <Link key={_k} to={p.href} className="lift an-up" style={{ display: "flex", flexDirection: "column", gap: "14px", padding: "20px", borderRadius: "20px", background: "var(--surface)", boxShadow: "inset 0 0 0 1px var(--line)", color: "var(--ink)", textDecoration: "none", animationDelay: p.delay }}>
                   <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
                     <span style={{ width: "48px", height: "48px", borderRadius: "16px", background: p.tileBg, color: p.tileInk, display: "grid", placeItems: "center" }}>
                       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
