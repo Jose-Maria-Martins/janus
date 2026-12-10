@@ -1,4 +1,5 @@
 // Ported from design/segurinho-mockups/AskDesktop.dc.html.
+import { Fragment } from 'react';
 import { Link } from 'react-router';
 import { useDC } from '../dc';
 import { Logic } from './AskDesktop.logic';
@@ -31,6 +32,43 @@ export function AskDesktop() {
                   <Logo mark="pill" size={vals.avatarSize} wordmark={vals.no} />
                   <p style={{ margin: "0", maxWidth: "520px", padding: "14px 16px", borderRadius: "22px 22px 22px 6px", background: "var(--surface-cloud)", fontSize: "16px", lineHeight: "24px" }}>Hi Inês. I've read your policies, small print included. Ask me anything.</p>
                 </div>
+                {vals.story ? (
+                  <>
+                    {vals.thread.map((m: any, _k: number) => (
+                      <Fragment key={_k}>
+                        <p className="an-q" style={{ margin: "0", alignSelf: "flex-end", maxWidth: "440px", padding: "14px 16px", borderRadius: "22px 22px 6px 22px", background: "var(--cobalt)", color: "var(--on-cobalt)", fontSize: "16px", lineHeight: "24px" }}>{m.q}</p>
+                        <div className="an-a" style={{ display: "flex", gap: "12px", alignItems: "flex-end" }}>
+                          <Logo mark="pill" size={vals.avatarSize} wordmark={vals.no} />
+                          <div style={{ position: "relative", minWidth: "0", maxWidth: "520px", padding: "14px 16px", borderRadius: "22px 22px 22px 6px", background: "var(--surface)", boxShadow: "inset 0 0 0 1px var(--line), 0 6px 18px rgba(11,19,43,0.06)" }}>
+                            <div className="reveal">
+                              {m.parts.map((p: any, _k2: number) => (
+                                <Fragment key={_k2}>
+                                  <p style={{ margin: `${p.mt} 0 0`, fontSize: "16px", lineHeight: "24px" }}>{p.text}</p>
+                                  {' '}
+                                  <Link to={p.href} className="lift" style={{ display: "flex", alignItems: "center", gap: "10px", marginTop: "8px", padding: "10px 12px", borderRadius: "14px", background: "var(--cobalt-soft)", color: "var(--ink)", textDecoration: "none" }}>
+                                    <span style={{ width: "34px", height: "34px", flex: "none", borderRadius: "10px", background: "var(--cobalt)", color: "var(--on-cobalt)", display: "grid", placeItems: "center" }}>
+                                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                                        <path d={p.d} />
+                                      </svg>
+                                    </span>
+                                    <span style={{ flexGrow: "1", minWidth: "0" }}>
+                                      <span style={{ display: "block", fontSize: "14px", lineHeight: "20px", fontWeight: "700" }}>{p.title}</span>
+                                      {' '}
+                                      <span style={{ display: "block", fontSize: "12px", lineHeight: "17px", color: "var(--ink-muted)" }}>{p.sub}</span>
+                                    </span>
+                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flex: "none", color: "var(--link)" }}>
+                                      <path d="M9 6l6 6-6 6" />
+                                    </svg>
+                                  </Link>
+                                </Fragment>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+                      </Fragment>
+                    ))}
+                  </>
+                ) : null}
                 {vals.even ? (
                   <>
                     <p className="an-q" style={{ margin: "0", alignSelf: "flex-end", maxWidth: "440px", padding: "14px 16px", borderRadius: "22px 22px 6px 22px", background: "var(--cobalt)", color: "var(--on-cobalt)", fontSize: "16px", lineHeight: "24px" }}>{vals.x.q}</p>
