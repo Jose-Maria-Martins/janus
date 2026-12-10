@@ -16,7 +16,7 @@ export function PolicyDetail() {
               <path d="M15 18l-6-6 6-6" />
             </svg>
           </Link>
-          <span style={{ fontSize: "13px", color: "var(--on-cobalt-muted)" }}>{vals.pol.no}</span>
+          <span style={{ fontSize: "13px", color: "var(--on-cobalt-muted)" }}>{vals.pol.num}</span>
         </header>
         <div style={{ position: "relative", display: "flex", alignItems: "center", gap: "14px", marginTop: "20px" }}>
           <span aria-hidden="true" style={{ width: "52px", height: "52px", borderRadius: "16px", background: vals.pol.tileBg, color: "var(--white)", boxShadow: "0 0 0 2px rgba(255,255,255,0.9)", display: "grid", placeItems: "center", overflow: "hidden" }}>

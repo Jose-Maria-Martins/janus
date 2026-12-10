@@ -58,7 +58,7 @@ export default function App() {
         <Route path="check-in" element={<Pick phone={CheckIn} desktop={CheckInDesktop} />} />
         <Route path="buy" element={<Pick phone={Buy} desktop={BuyDesktop} />} />
         <Route path="buy/bike" element={<Pick phone={BuyReview} desktop={BuyReviewDesktop} />} />
-        <Route path="policies" element={<Pick phone={PolicyDetail} desktop={PolicyDesktop} />} />
+        <Route path="policies" element={<Pick phone={PolicyDetail} desktop={PolicyDesktop} byHash />} />
         <Route path="policies/:id" element={<Pick phone={PolicyDetail} desktop={PolicyDesktop} />} />
         <Route path="compare" element={<Pick phone={CompareOffers} desktop={CompareDesktop} />} />
         <Route path="ask" element={<Pick phone={Ask} desktop={AskDesktop} />} />
@@ -73,8 +73,11 @@ export default function App() {
 }
 
 /** The phone mockup below 1024px, the desktop one from there. */
-function Pick({ phone: Phone, desktop: Desktop }: { phone: ComponentType; desktop: ComponentType }) {
-  return useIsDesktop() ? <Desktop /> : <Phone />;
+/** byHash: the hash picks what the screen shows (/policies#travel), so a new hash opens it afresh. */
+function Pick({ phone: Phone, desktop: Desktop, byHash }: { phone: ComponentType; desktop: ComponentType; byHash?: boolean }) {
+  const { hash } = useLocation();
+  const key = byHash ? hash : undefined;
+  return useIsDesktop() ? <Desktop key={key} /> : <Phone key={key} />;
 }
 
 /** New screens open at the top; going back keeps the browser's scroll position. */
