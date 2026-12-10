@@ -38,12 +38,48 @@ export function Consent() {
         <p style={{ margin: "0", font: "700 17px/1.35 var(--font-display)" }}>We never buy, switch or cancel anything without your yes.</p>
         <p style={{ margin: "6px 0 0", fontSize: "14px", lineHeight: "20px", color: "var(--on-cobalt-muted)" }}>Cancel the agreement any time, in the app.</p>
       </div>
-      <a href="#" style={{ marginTop: "16px", fontSize: "14px", fontWeight: "600", textDecoration: "none" }}>Read the full agreement (4 pages)</a>
-      <div style={{ flexGrow: "1" }} />
-      <div style={{ display: "grid", gap: "10px" }}>
-        <Link to="/welcome/arriving" className="sg-btn sg-btn-primary" style={{ height: "52px", justifyContent: "center", fontSize: "16px", textDecoration: "none" }}>Sign with Chave Móvel Digital</Link>
-        <p style={{ margin: "0", textAlign: "center", fontSize: "13px", lineHeight: "18px", color: "var(--ink-muted)" }}>Signing also gives us your NIF.</p>
+      <details style={{ marginTop: "16px", borderRadius: "16px", background: "var(--surface-cloud)" }}>
+        <summary style={{ padding: "14px 16px", fontSize: "15px", fontWeight: "600", cursor: "pointer" }}>Read the full agreement</summary>
+        <div style={{ display: "grid", gap: "12px", padding: "0 16px 16px" }}>
+          {vals.clauses.map((c: any, _k: number) => (
+            <div key={_k}>
+              <p style={{ margin: "0", fontSize: "14px", lineHeight: "20px", fontWeight: "700" }}>{c.n}</p>
+              <p style={{ margin: "2px 0 0", fontSize: "14px", lineHeight: "20px", color: "var(--ink-body)" }}>{c.text}</p>
+            </div>
+          ))}
+        </div>
+      </details>
+      <div style={{ marginTop: "24px" }}>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px" }}>
+          <p id="sign-label" style={{ margin: "0", fontSize: "15px", lineHeight: "22px", fontWeight: "700" }}>Your signature</p>
+          <button type="button" onClick={vals.clearPad} className="sg-btn sg-btn-ghost sg-btn-sm">Clear</button>
+        </div>
+        <canvas id="sign-pad" width="680" height="240" aria-labelledby="sign-label" onPointerDown={vals.padDown} onPointerMove={vals.padMove} onPointerUp={vals.padUp} onPointerLeave={vals.padUp} style={{ display: "block", width: "100%", height: "140px", marginTop: "8px", borderRadius: "16px", background: "var(--surface)", boxShadow: "inset 0 0 0 1.5px var(--line-strong)", color: "var(--ink)", touchAction: "none", cursor: "crosshair" }} />
+        <p style={{ margin: "6px 0 0", fontSize: "13px", lineHeight: "18px", color: vals.padHintInk }}>{vals.padHint}</p>
+        <button type="button" role="checkbox" aria-checked={vals.agreeChecked} onClick={vals.flipAgree} className="tick" style={{ display: "flex", alignItems: "center", gap: "12px", width: "100%", marginTop: "14px", padding: "0", border: "0", background: "transparent", color: "var(--ink)", textAlign: "left", fontSize: "15px", lineHeight: "21px" }}>
+          <span style={{ width: "24px", height: "24px", flex: "none", borderRadius: "8px", background: vals.agreeBg, boxShadow: vals.agreeRing, color: "var(--on-cobalt)", display: "grid", placeItems: "center" }}>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M5 12.5l4.5 4.5L19 7" />
+            </svg>
+          </span>
+          I've read the agreement and I agree to it
+        </button>
       </div>
+      <div style={{ flexGrow: "1" }} />
+      <div style={{ display: "grid", gap: "6px", marginTop: "24px" }}>
+        {vals.canSend ? (
+          <>
+            <Link to="/welcome/arriving" className="sg-btn sg-btn-primary" style={{ height: "52px", justifyContent: "center", fontSize: "16px", textDecoration: "none" }}>Sign and send</Link>
+          </>
+        ) : null}
+        {vals.cantSend ? (
+          <>
+            <button type="button" disabled className="sg-btn sg-btn-primary" style={{ height: "52px", justifyContent: "center", fontSize: "16px" }}>Sign and send</button>
+          </>
+        ) : null}
+        <Link to="/welcome/arriving" className="sg-btn sg-btn-ghost" style={{ justifyContent: "center", textDecoration: "none" }}>Use Chave Móvel Digital instead</Link>
+      </div>
+      <p style={{ margin: "4px 0 0", textAlign: "center", fontSize: "13px", lineHeight: "18px", color: "var(--ink-muted)" }}>{vals.sendNote}</p>
     </div>
   );
 }
