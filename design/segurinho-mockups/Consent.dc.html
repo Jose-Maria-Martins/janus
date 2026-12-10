@@ -128,9 +128,11 @@ class Component extends DCLogic {
         var x = e.currentTarget.getContext('2d'), p = at(e);
         x.lineTo(p[0], p[1]); x.stroke();
         pad.n += 1;
-        if (pad.n > 10 && !self.state.signed) self.setState({ signed: true });
       },
-      padUp: function () { pad.on = false; },
+      padUp: function () {
+        pad.on = false;
+        if (pad.n > 0 && !self.state.signed) self.setState({ signed: true });
+      },
       clearPad: function () {
         var c = document.getElementById('sign-pad');
         if (c) c.getContext('2d').clearRect(0, 0, c.width, c.height);
