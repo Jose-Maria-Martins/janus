@@ -54,7 +54,7 @@ button{font-family:inherit;cursor:pointer}
               <h1 style="margin: 0; font: 700 22px/1.3 var(--font-display);">Ask anything</h1>
               <p style="margin: 0; font-size: 14px; line-height: 20px; color: var(--ink-muted);">Answers from your 4 policies, with the clause</p>
             </div>
-            <a href="AskDesktop.dc.html" class="sg-btn sg-btn-secondary sg-btn-sm" style="position: relative; text-decoration: none;">Talk to a person</a>
+            <button type="button" onclick="{{talk}}" class="sg-btn sg-btn-secondary sg-btn-sm" style="position: relative;">Talk to a person</button>
           </header>
 
           <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 16px; padding: 28px 28px 0;">
@@ -71,10 +71,12 @@ button{font-family:inherit;cursor:pointer}
                 <div class="reveal">
                   <span class="{{x.badgeClass}}">{{x.badge}}</span>
                   <p style="margin: 8px 0 0; font-size: 16px; line-height: 24px;">{{x.a}}</p>
-                  <a href="PolicyDesktop.dc.html" style="display: flex; gap: 6px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 14px; line-height: 20px; text-decoration: none;">
+                  <sc-if value="{{x.hasClause}}" hint-placeholder-val="{{true}}">
+            <a href="{{x.policy}}" style="display: flex; gap: 6px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 14px; line-height: 20px; text-decoration: none;">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-top: 2px;"><path d="M14 3H6v18h12V7zM14 3v4h4M9 13h6M9 17h6"></path></svg>
                     {{x.clause}}
-                  </a>
+            </a>
+            </sc-if>
                   <sc-if value="{{x.hasCta}}" hint-placeholder-val="{{true}}">
                     <a href="{{x.href}}" class="sg-btn sg-btn-primary sg-btn-sm" style="margin-top: 14px; text-decoration: none;">{{x.cta}}</a>
                   </sc-if>
@@ -91,10 +93,12 @@ button{font-family:inherit;cursor:pointer}
                 <div class="reveal">
                   <span class="{{x.badgeClass}}">{{x.badge}}</span>
                   <p style="margin: 8px 0 0; font-size: 16px; line-height: 24px;">{{x.a}}</p>
-                  <a href="PolicyDesktop.dc.html" style="display: flex; gap: 6px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 14px; line-height: 20px; text-decoration: none;">
+                  <sc-if value="{{x.hasClause}}" hint-placeholder-val="{{true}}">
+            <a href="{{x.policy}}" style="display: flex; gap: 6px; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 14px; line-height: 20px; text-decoration: none;">
                     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="margin-top: 2px;"><path d="M14 3H6v18h12V7zM14 3v4h4M9 13h6M9 17h6"></path></svg>
                     {{x.clause}}
-                  </a>
+            </a>
+            </sc-if>
                   <sc-if value="{{x.hasCta}}" hint-placeholder-val="{{true}}">
                     <a href="{{x.href}}" class="sg-btn sg-btn-primary sg-btn-sm" style="margin-top: 14px; text-decoration: none;">{{x.cta}}</a>
                   </sc-if>
@@ -110,10 +114,10 @@ button{font-family:inherit;cursor:pointer}
                 <button type="button" aria-pressed="{{c.pressed}}" onClick="{{c.pick}}" style="height: 40px; padding: 0 16px; border: 0; border-radius: 9999px; background: {{c.bg}}; color: {{c.color}}; font-size: 14px; font-weight: 600; white-space: nowrap;">{{c.label}}</button>
               </sc-for>
             </div>
-            <form style="display: flex; align-items: center; gap: 8px; margin: 0; padding: 6px 6px 6px 20px; border-radius: 9999px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-strong), 0 6px 18px rgba(11,19,43,0.06);">
+            <form onsubmit="{{send}}" style="display: flex; align-items: center; gap: 8px; margin: 0; padding: 6px 6px 6px 20px; border-radius: 9999px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line-strong), 0 6px 18px rgba(11,19,43,0.06);">
               <label for="ask-q" style="position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0);">Your question</label>
-              <input id="ask-q" placeholder="Am I covered if…" style="flex-grow: 1; min-width: 0; border: 0; background: transparent; font: 400 16px/24px var(--font-text); color: var(--ink); outline: none;">
-              <button type="button" aria-label="Send" style="width: 44px; height: 44px; border-radius: 9999px; border: 0; background: var(--cobalt); color: var(--on-cobalt); display: grid; place-items: center;">
+              <input id="ask-q" autocomplete="off" enterkeyhint="send" placeholder="Am I covered if…" style="flex-grow: 1; min-width: 0; border: 0; background: transparent; font: 400 16px/24px var(--font-text); color: var(--ink); outline: none;">
+              <button type="submit" aria-label="Send" style="width: 44px; height: 44px; border-radius: 9999px; border: 0; background: var(--cobalt); color: var(--on-cobalt); display: grid; place-items: center;">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"></path></svg>
               </button>
             </form>
@@ -142,7 +146,7 @@ button{font-family:inherit;cursor:pointer}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { q: 0, n: 0 }; }
+  constructor(props) { super(props); this.state = { q: 0, n: 0, asked: null }; }
   renderVals() {
     var self = this, st = this.state;
     var LOGOS = { TR: '/_blob/b3be3cb056adec5db6a00406a5e0cb8f', AL: '/_blob/f8d9111ff794da7d20931d810ff83752', AG: '/_blob/fc9c6de911f6f11f1e8ecf5ae06cda27', GE: '/_blob/2c5c740f0f176f5af7c327d175a7a4bd' };
@@ -151,21 +155,49 @@ class Component extends DCLogic {
     var PHX = ['var(--ink-muted)', 'M6 6h12v12H6z'];
     function logo(id) { var p = PH[id] || PHX; return { logo: LOGOS[id] || '', hasLogo: !!LOGOS[id], noLogo: !LOGOS[id], logoW: LOGOW[id] || '100%', phBg: p[0], phD: p[1] }; }
     var qs = [
-      { label: 'Bike stolen outside?', q: 'Is my bike covered if it gets stolen in the street?', badge: 'Not covered', tone: 'danger', a: "Your contents policy only covers your bike at home. Stolen in the street, you'd pay.", clause: 'Tranquilidade contents policy, Art. 3.2: Items away from home', cta: 'Cover your bike from €3 a month', href: 'BuyReviewDesktop.dc.html' },
-      { label: 'Broken car window?', q: 'What if someone breaks my car window?', badge: 'Covered', tone: 'covered', a: "Yes, and you don't pay a deductible.", clause: 'Fidelidade car policy, Art. 9: Broken glass' },
-      { label: 'Dentist?', q: 'Does my health insurance cover the dentist?', badge: 'In part', tone: 'info', a: 'Check-ups only, at 20% off in the Médis network. Treatment is not included.', clause: 'Médis health policy, Art. 5.2: Dental care' },
-      { label: 'What renews next?', q: 'What renews next?', badge: '2 Jan', tone: 'info', a: 'Your car insurance. It goes up €54 a year, but Ageas has the same cover for €78 less.', clause: 'Fidelidade car policy, Particular terms', cta: 'Compare offers', href: 'CompareDesktop.dc.html' },
-      { label: 'Laptop stolen at home?', q: 'If my laptop is stolen at home, who pays?', badge: 'Covered', tone: 'covered', a: 'Your contents policy pays up to €2,500 per item. You pay the first €150.', clause: 'Tranquilidade contents policy, Art. 3.4: Theft' }
+      { label: 'Bike stolen outside?', q: 'Is my bike covered if it gets stolen in the street?', badge: 'Not covered', tone: 'danger', a: "Your contents policy only covers your bike at home. Stolen in the street, you'd pay.", clause: 'Tranquilidade contents policy, Art. 3.2: Items away from home', policy: 'PolicyDesktop.dc.html#home', cta: 'Cover your bike from €3 a month', href: 'BuyReviewDesktop.dc.html', keys: ['bike', 'bicycle'] },
+      { label: 'Broken car window?', q: 'What if someone breaks my car window?', badge: 'Covered', tone: 'covered', a: "Yes, and you don't pay a deductible.", clause: 'Fidelidade car policy, Art. 9: Broken glass', policy: 'PolicyDesktop.dc.html#car', keys: ['window', 'glass', 'windscreen', 'windshield'] },
+      { label: 'Dentist?', q: 'Does my health insurance cover the dentist?', badge: 'In part', tone: 'info', a: 'Check-ups only, at 20% off in the Médis network. Treatment is not included.', clause: 'Médis health policy, Art. 5.2: Dental care', policy: 'PolicyDesktop.dc.html#health', keys: ['dentist', 'dental', 'teeth', 'tooth'] },
+      { label: 'What renews next?', q: 'What renews next?', badge: '2 Jan', tone: 'info', a: 'Your car insurance. It goes up €54 a year, but Ageas has the same cover for €78 less.', clause: 'Fidelidade car policy, Particular terms', policy: 'PolicyDesktop.dc.html#car', cta: 'Compare offers', href: 'CompareDesktop.dc.html', keys: ['renew', 'expire', 'cheaper'] },
+      { label: 'Laptop stolen at home?', q: 'If my laptop is stolen at home, who pays?', badge: 'Covered', tone: 'covered', a: 'Your contents policy pays up to €2,500 per item. You pay the first €150.', clause: 'Tranquilidade contents policy, Art. 3.4: Theft', policy: 'PolicyDesktop.dc.html#home', keys: ['laptop', 'computer', 'burglar', 'break-in', 'broke in', 'robbed', 'stolen', 'theft', 'steal', 'stole'] },
+      { badge: 'Not covered', tone: 'danger', a: "Your car policy doesn't cover theft. That needs an extra cover.", clause: 'Fidelidade car policy, Art. 6: Optional cover', policy: 'PolicyDesktop.dc.html#car', keys: ['car+stol', 'car+theft', 'car+steal'] },
+      { badge: 'In part', tone: 'info', a: "If it's stolen at home, your contents policy pays. If it breaks, or it's stolen outside, none of your policies pays.", clause: 'Tranquilidade contents policy, Art. 3.4: Theft', policy: 'PolicyDesktop.dc.html#home', keys: ['phone', 'mobile'] },
+      { badge: 'In part', tone: 'info', a: 'Damage to the other car and to people is covered, up to €6,450,000. Repairs to your own car are not.', clause: 'Fidelidade car policy, Art. 4: Third-party liability', policy: 'PolicyDesktop.dc.html#car', keys: ['accident', 'crash', 'collision', 'bumped'] },
+      { badge: 'Covered', tone: 'covered', a: 'Your contents policy pays for your things damaged by water. You pay the first €150.', clause: 'Tranquilidade contents policy, Art. 3.1: Water damage', policy: 'PolicyDesktop.dc.html#home', keys: ['water', 'leak', 'flood', 'pipe'] },
+      { badge: 'Paying twice', tone: 'danger', a: 'Your Allianz travel policy and your Visa card cover the same trips, so you pay twice.', clause: 'Allianz travel policy, Art. 2: What is covered', policy: 'PolicyDesktop.dc.html#travel', cta: 'See why', href: 'BuyDesktop.dc.html', keys: ['travel', 'trip', 'abroad', 'holiday', 'vacation', 'flight', 'luggage', 'visa'] },
+      { badge: 'Covered', tone: 'covered', a: 'Yes. Doctors and hospital stays in the Médis network are covered. You pay €15 a visit.', clause: 'Médis health policy, Art. 3: Doctors and hospitals', policy: 'PolicyDesktop.dc.html#health', keys: ['doctor', 'hospital', 'sick', 'surgery', 'emergency', 'medical', 'physio'] },
+      { q: "I'd like to talk to a person", badge: 'A person', tone: 'neutral', a: 'Sure. Rita, from our team, will reply here within the hour on working days.' },
+      { badge: 'Not in your policies', tone: 'neutral', a: "I couldn't find this in your 4 policies, and I won't guess. Someone from our team will check and reply here within a day." }
     ];
+    var HUMAN = 11, NONE = 12, ORDER = [0, 5, 1, 2, 3, 6, 7, 8, 9, 10, 4];
+    function match(t) {
+      t = t.toLowerCase();
+      for (var i = 0; i < ORDER.length; i++) {
+        var keys = qs[ORDER[i]].keys;
+        for (var j = 0; j < keys.length; j++) {
+          if (keys[j].split('+').every(function (w) { return t.indexOf(w) >= 0; })) return ORDER[i];
+        }
+      }
+      return NONE;
+    }
+    function send(e) {
+      e.preventDefault();
+      var input = e.currentTarget.querySelector('input'), t = input.value.trim();
+      if (!t) return;
+      input.value = '';
+      self.setState({ q: match(t), asked: t, n: st.n + 1 });
+    }
     var x = qs[st.q];
     return {
       markSize: 44, avatarSize: 32, no: false,
       even: st.n % 2 === 0, odd: st.n % 2 === 1,
-      x: { q: x.q, a: x.a, badge: x.badge, badgeClass: 'sg-badge sg-badge-' + x.tone, clause: x.clause, hasCta: !!x.cta, cta: x.cta || '', href: x.href || '#' },
-      chips: qs.map(function (c, k) {
-        var on = k === st.q;
+      x: { q: st.asked || x.q, a: x.a, badge: x.badge, badgeClass: 'sg-badge sg-badge-' + x.tone, clause: x.clause || '', hasClause: !!x.clause, policy: x.policy || '#', hasCta: !!x.cta, cta: x.cta || '', href: x.href || '#' },
+      send: send,
+      talk: function () { self.setState({ q: HUMAN, asked: null, n: st.n + 1 }); },
+      chips: qs.slice(0, 5).map(function (c, k) {
+        var on = k === st.q && !st.asked;
         return { label: c.label, pressed: on ? 'true' : 'false', bg: on ? 'var(--cobalt)' : 'var(--cobalt-soft)', color: on ? 'var(--on-cobalt)' : 'var(--link)',
-          pick: function () { if (k !== st.q) self.setState({ q: k, n: st.n + 1 }); } };
+          pick: function () { if (!on) self.setState({ q: k, asked: null, n: st.n + 1 }); } };
       }),
       sources: [
         ['FI', 'Car', 'Fidelidade'], ['AL', 'Travel', 'Allianz'], ['TR', 'Home contents', 'Tranquilidade'], ['MD', 'Health', 'Médis']

@@ -35,31 +35,33 @@ button{font-family:inherit;cursor:pointer}
 
   <div style="flex: 999 1 560px; min-width: 0; display: flex; flex-wrap: wrap;">
     <main style="flex: 999 1 520px; min-width: 0; padding: 32px 40px 48px; box-sizing: border-box;">
-      <nav aria-label="Breadcrumb" style="font-size: 14px; color: var(--ink-muted);"><a href="HomeDesktop.dc.html" style="text-decoration: none;">Home</a> / Car insurance</nav>
+      <nav aria-label="Breadcrumb" style="font-size: 14px; color: var(--ink-muted);"><a href="HomeDesktop.dc.html" style="text-decoration: none;">Home</a> / {{pol.title}}</nav>
 
       <section style="position: relative; overflow: hidden; margin-top: 16px; padding: 28px; border-radius: 28px; background: var(--cobalt); color: var(--on-cobalt);">
         <div aria-hidden="true" class="an-glow" style="position: absolute; top: -180px; right: -80px; width: 420px; height: 420px; border-radius: 9999px; background: var(--sky); opacity: 0.45; filter: blur(80px);"></div>
         <div style="position: relative; display: flex; flex-wrap: wrap; align-items: center; gap: 20px;">
-          <span aria-hidden="true" style="width: 60px; height: 60px; border-radius: 20px; background: var(--success-ink); color: var(--white); box-shadow: 0 0 0 2px rgba(255,255,255,0.9); display: grid; place-items: center;" title="Fidelidade (placeholder logo)"><svg width="45%" height="45%" viewBox="0 0 24 24"><path d="M12 3l9 9-9 9-9-9z" fill="currentColor"></path></svg></span>
+          <span aria-hidden="true" style="width: 60px; height: 60px; border-radius: 20px; background: {{pol.tileBg}}; color: var(--white); box-shadow: 0 0 0 2px rgba(255,255,255,0.9); display: grid; place-items: center; overflow: hidden;"><sc-if value="{{pol.hasLogo}}" hint-placeholder-val="{{false}}"><img src="{{pol.logo}}" alt="" style="width: 80%; height: 80%; object-fit: contain;"></sc-if><sc-if value="{{pol.noLogo}}" hint-placeholder-val="{{true}}"><svg width="45%" height="45%" viewBox="0 0 24 24"><path d="{{pol.phD}}" fill="currentColor"></path></svg></sc-if></span>
           <div style="flex: 1 1 240px; min-width: 0;">
-            <h1 style="margin: 0; font: 700 30px/1.2 var(--font-display); letter-spacing: -0.01em;">Car insurance</h1>
-            <p style="margin: 4px 0 0; font-size: 15px; line-height: 22px; color: var(--on-cobalt-muted);">Fidelidade, Renault Clio 2019, AA-12-BC</p>
+            <h1 style="margin: 0; font: 700 30px/1.2 var(--font-display); letter-spacing: -0.01em;">{{pol.title}}</h1>
+            <p style="margin: 4px 0 0; font-size: 15px; line-height: 22px; color: var(--on-cobalt-muted);">{{pol.subLong}}</p>
           </div>
           <div>
-            <p style="margin: 0; font: 800 40px/1 var(--font-display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums;">€38<span style="font: 500 16px/1 var(--font-text); letter-spacing: 0; color: var(--on-cobalt-muted);"> a month</span></p>
+            <p style="margin: 0; font: 800 40px/1 var(--font-display); letter-spacing: -0.02em; font-variant-numeric: tabular-nums;">{{pol.price}}<span style="font: 500 16px/1 var(--font-text); letter-spacing: 0; color: var(--on-cobalt-muted);"> a month</span></p>
           </div>
         </div>
 
         <div style="position: relative; margin-top: 24px; padding: 18px 20px; border-radius: 20px; background: var(--surface); color: var(--ink); display: flex; flex-wrap: wrap; align-items: center; gap: 16px;">
           <div style="flex: 1 1 280px; min-width: 0;">
-            <p style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 700;">Renews 2 Jan at €42.50 a month</p>
-            <p style="margin: 2px 0 0; font-size: 14px; line-height: 20px; color: var(--ink-muted);">That's €54 more a year. Nothing changes without your yes.</p>
+            <p style="margin: 0; font-size: 16px; line-height: 24px; font-weight: 700;">{{pol.renewTitle}}</p>
+            <p style="margin: 2px 0 0; font-size: 14px; line-height: 20px; color: var(--ink-muted);">{{pol.renewTextLong}}</p>
             <div aria-hidden="true" style="margin-top: 12px; height: 6px; border-radius: 9999px; background: var(--surface-cloud); overflow: hidden;">
-              <div class="an-fill" style="width: 92%; height: 100%; border-radius: 9999px; background: var(--cobalt);"></div>
+              <div class="an-fill" style="width: {{pol.bar}}; height: 100%; border-radius: 9999px; background: var(--cobalt);"></div>
             </div>
-            <p style="margin: 6px 0 0; font-size: 13px; line-height: 18px; color: var(--ink-muted);">30 days left to decide</p>
+            <p style="margin: 6px 0 0; font-size: 13px; line-height: 18px; color: var(--ink-muted);">{{pol.left}}</p>
           </div>
-          <a href="CompareDesktop.dc.html" class="sg-btn sg-btn-primary" style="text-decoration: none;">Compare 3 offers</a>
+          <sc-if value="{{pol.hasCompare}}" hint-placeholder-val="{{true}}">
+          <a href="{{pol.ctaHref}}" class="sg-btn sg-btn-primary" style="text-decoration: none;">{{pol.cta}}</a>
+          </sc-if>
         </div>
       </section>
 
@@ -79,7 +81,7 @@ button{font-family:inherit;cursor:pointer}
               <div style="min-width: 0;">
                 <p style="margin: 0; font-size: 16px; line-height: 22px; font-weight: 700;">{{c.t}}</p>
                 <p style="margin: 4px 0 0; font-size: 14px; line-height: 20px; color: var(--ink-body);">{{c.plain}}</p>
-                <a href="#" style="display: inline-block; margin-top: 6px; font-size: 13px; line-height: 18px; text-decoration: none;">{{c.clause}}</a>
+                <span style="display: inline-block; margin-top: 6px; font-size: 13px; line-height: 18px; color: var(--ink-muted);">{{c.clause}}</span>
               </div>
             </div>
           </sc-for>
@@ -103,7 +105,7 @@ button{font-family:inherit;cursor:pointer}
       <div style="display: flex; align-items: center; gap: 12px;">
         <x-import component-from-global-scope="Segurinho.Logo" mark="pill" size="{{pillSize}}" wordmark="{{no}}"></x-import>
         <div>
-          <p style="margin: 0; font: 700 17px/1.3 var(--font-display);">Ask about your car</p>
+          <p style="margin: 0; font: 700 17px/1.3 var(--font-display);">{{pol.askTitle}}</p>
           <p style="margin: 0; font-size: 13px; line-height: 18px; color: var(--ink-muted);">Answers come with the clause</p>
         </div>
       </div>
@@ -137,27 +139,108 @@ class Component extends DCLogic {
   renderVals() {
     var self = this, st = this.state;
     var tick = 'M5 12.5l4.5 4.5L19 7', cross = 'M7 7l10 10M17 7 7 17';
-    var covered = [
-      { t: 'Damage to other people', plain: 'If you cause an accident, we pay for the other side, up to €6,450,000.', clause: 'Art. 4: Third-party liability' },
-      { t: 'Broken glass', plain: 'Windscreen, windows and rear window. No deductible.', clause: 'Art. 9: Broken glass' },
-      { t: 'Towing and roadside help', plain: '24 hours a day, up to 150 km, in Portugal and Spain.', clause: 'Art. 12: Roadside assistance' },
-      { t: 'Legal help', plain: 'A lawyer if there is a dispute after an accident, up to €5,000.', clause: 'Art. 14: Legal protection' }
-    ];
-    var notCovered = [
-      { t: 'Damage to your own car', plain: 'After an accident, you pay to repair your car.', clause: 'Art. 4.3: Exclusions' },
-      { t: 'Car theft', plain: 'This needs an extra cover.', clause: 'Art. 6: Optional cover' },
-      { t: 'New drivers', plain: "Anyone who's had a licence for under 2 years can't drive it.", clause: 'Art. 2.5: Drivers' }
-    ];
+    var LOGOS = { TR: 'data:image/png;base64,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', AL: 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAHgAAAB4CAIAAAC2BqGFAAAABGdBTUEAALGPC/xhBQAAACBjSFJNAAB6JgAAgIQAAPoAAACA6AAAdTAAAOpgAAA6mAAAF3CculE8AAAARGVYSWZNTQAqAAAACAABh2kABAAAAAEAAAAaAAAAAAADoAEAAwAAAAEAAQAAoAIABAAAAAEAAAB4oAMABAAAAAEAAAB4AAAAAAjiVe4AAAHLaVRYdFhNTDpjb20uYWRvYmUueG1wAAAAAAA8eDp4bXBtZXRhIHhtbG5zOng9ImFkb2JlOm5zOm1ldGEvIiB4OnhtcHRrPSJYTVAgQ29yZSA2LjAuMCI+CiAgIDxyZGY6UkRGIHhtbG5zOnJkZj0iaHR0cDovL3d3dy53My5vcmcvMTk5OS8wMi8yMi1yZGYtc3ludGF4LW5zIyI+CiAgICAgIDxyZGY6RGVzY3JpcHRpb24gcmRmOmFib3V0PSIiCiAgICAgICAgICAgIHhtbG5zOmV4aWY9Imh0dHA6Ly9ucy5hZG9iZS5jb20vZXhpZi8xLjAvIj4KICAgICAgICAgPGV4aWY6Q29sb3JTcGFjZT4xPC9leGlmOkNvbG9yU3BhY2U+CiAgICAgICAgIDxleGlmOlBpeGVsWERpbWVuc2lvbj4yNTY8L2V4aWY6UGl4ZWxYRGltZW5zaW9uPgogICAgICAgICA8ZXhpZjpQaXhlbFlEaW1lbnNpb24+MjU2PC9leGlmOlBpeGVsWURpbWVuc2lvbj4KICAgICAgPC9yZGY6RGVzY3JpcHRpb24+CiAgIDwvcmRmOlJERj4KPC94OnhtcG1ldGE+CuYattQAAB8qSURBVHgB5V0HYFRV1p73pqZnElJIIAUSiBI6KFVEkCIKLi7q2kVFV+XHurgr7qKr4qKIFXVt6CquDVQQ6Qgm9E6AkF5IJZNkMmlT3//dmWRIJve+mUneMPj/jzDz5pZzz/3eeeeee27jBEGQXXqXxWarb2iubWjRNTRX6JrKdYYKnaGqHj85vcEqE2xhocqIYFmMVhPXK7R3r9A4bWBkaKA2LEAbqlHw8i4VQiU5rkvoxQxQXMzCRMpqMZoLympzSmqy8ivPFtbkV9RX1TTqG1objSaTWZDZkLVdIHggJpBf5I+TcYJMzqsUXLBGFRqijokM7h+nTUuKSk+JHpDQKzk+IlCtlPkbZXDP+VGiLVbr2eLzB7LKMo4UHcypKCmv0zeaZRYrgUXOk09gahdEcWkkTwAiS3DHIxFkVhu5UfChweqE3uGjBvaeOCLxykF9BiZFKeRdhV3k6UsZ5QegzVbbseyyzfvyNu3JPZFfbdC3EoyUcgIr4MU/KS6CPkC32WQW8joEh6qHpsRMGztgxtj+w9PilBcd8YsKdEGZbu2OU2u3nzmcU2lqNslQWwXPEVXg80sA6EDcalMFqUamxvzhmrS516T37xPp84LbC7gYQNtstozjxZ/+eGhjRl51TTORXBXPiauDdv4k/4ZSkZktkPSoyOCZ41PumzNywrAknuclL8iFoG+Bttpsm/acXfXNgW0HC03NVpma58g7S15rv19Exk0WlUY+ZXS/h+ddMWP8QIUv4fYh0NsP5q34T8bmvfk2iyBTK+0ifElA3PEZEwE3WXgFN21MvyfvGD/1itSOsRLe+wTo0wVVyz7Z9c32UyajVaYCxD1iuO3hkC+7aeEkRsi2tZ09K4EYKTKTWaWWz5ty+V/nXz2oX4yzEKluJAba0Gxc9fWe177YW1PbJFOrOJD30oYleDpMNHwKxGCAqcfBUlbyMM7kch7aHUapzSZYrYLFajOZrQLsOWLSAXae2IVyYhd2A3oCt9EcGRH4xO1jFt46PiRQLRXKoCMl0Puyip9a+Uvm4XMypZLzpidEakisAtLl45Ty8LCAhF5hyfGhSfHahNhw9P0iwzQRoYEajVKtJGiTJ2CHuKXVVNfQrKtvKdc1FlfWF5bVFZXpS2r09foWwWQjra5CDty9Al2wQnebx49IePXxGWMHJ0qFtTRAm63WFZ/vevmTDEOzWYZemmfcEXwhicBXwcVFhYxOixs7LGH4gNiBSdExEejoefOs2ks0miyVtYazReeP5lTuOVp88GxFRXUjKQWIw5RsT+b2WzBaQgKVz9w38em7rpLE6JYA6JLKukWvbfhh21nS4nlmJjlafMhaSt+IqWP6XTduwOjL42MjQ93W39sEFTUNB0+Xb8zI3nqwoKC0TgZphRx4BjjUE9rJOdcMfPPpGxJjtd4W7ZK+p0BnHCtc8OKPZ/LOcxo1cTu4uxwvplYbOG1M8s3Th04anhwZFugukwTxNfqmXYeK/rv52NYDhXr0RZVy6H1P6Aotpsv6R32wZPbE4f08Sc9K0yOg12w+vvBfG2rrTZzaPdOkyTJZ+8SF3T5z8N3XD78sWfqWnVXJjuFZ+RWrNxz/atPx8ooGIt0ewC2YLNow9VuLZ90xfXhHUl7ddx/oN9ZkLH5zK5ocDupPtA9iVxTmuNiQBXNH3TdnVJ/ocK9YlDQx3jmiqEsq6z9cd/CjH49WVjXI1Aq33VRIiYqXLVt47RO3T+geP90EeukHW1/496+CAkpZrIEhqsRoCQ5UzZ899LE7JyT3jkBAW127x6+kufLLdCs+273655MtLWZO7abttXtLrM8tuOr5B6d2w/PVDaCF5z/YvvSDXTIV7CZRlGGxmS1Xj05+8c9Txg9LkhQiKYntOlLw7LvbMo+UuG0niUvZZMf6Ia+x9hropR9uff49oOymvwe9Fh6ieva+SQtvGatWwfV+SV/NraaVazL/9elvME85UbOSmKRm83MLJr3w4LVeVck7oFd+lfHUis02uVxEYxB10WoeNaj3O4tvuHJwglfc+DdxxtHCR5f/dDy7WqZRibyq0CGcxfraE9O90tdeAA0b495/rDUJnBjKdnVx5/VDVjx+XZQ22CvgDp0pqaprQhfbw1xyXh4WHBDfK6RPdJiHWdwmq6o1LHp1w9ebs+yvLJMTYK3ihI+Xzr1jxlC3NB0JPAU680TR7EVf1jaaOXa/DzayQiY8e//EJfdNdgwaedXuzVj4yeZdOej1eMg6zAeFQhEdqh6T3uexO8ZPHJbsaUbRdCaz5R//3rZ8daaNF31xrTZtoGr9G7d72Py4t3/BFYyh+1/4sbbBCHcii0kYQIEK7p1nZi1dMNU5NMdMTaPCY/RaofDiT67AmEl5bcvabWdnLfxi096zNKpeh6mUimWPzHjjqZkaXiC2P+OCAV5nMN734g/oGDOSdAp2D7TRbFn46vrs/GpOBW8O/QJDQUruo6U3Pjj3Crv9xkpIz+4IdTwVfHrxBzsLvr0AhaHZ9PRbW/RNrWIFeBO38JZx7y25AaIjhrVKfja/5tHl6wGRW9rugV65JuOnHWfRPrBoQWMEKfj3l8z50zQoLIe28EqUOxLubkaV4lRe9f6s0o60enh/z6xRbz9zvUYOVyFbbjTK9TtzV3yZ4bYsN0DD8/nSR7uIZ4BBCUwoOeGtv866Y+Zwu1uelZCR3zWY+aq6Juz8G6UKZtvxvKrOwT39NX/2qJVPzZSjkgyoSW2V8mUf7d53sli8MDGgG1uMT6z8pbHJIuYQMFuef2jy/BtGoZhu9Jc6MkdqQ2ZkMOrUMSn9niuv0tNjuh8qPHTTmCUPXIUBARYNTs41Npsff/0XDHqw0iBcDOi3v96791CpSN9UaDU9cNOIv9x9lUgBnkcFqeWhQcogpUIwWQWz1fOMbSk5mdHoXld6TVYmWzJ/8t2zhwotbKzVin1HS9/5OlOEOLODf6awasUXmSLGFlzjGIZYvmgmRpdECvA4Snj9qevRMbNYrGcKq5d/nnk0uxKjLR5ndySUhJOOZRLdACNqxZOzzhTWHMgqZ4qdWrnii71zJqVf3i+6Y37nPZ0zvMUvf7JbV9NKxt9oF9ri6MigVc/MDg8OoMV3I4xLiNEOSo4emtr71mlDP1s6VxuiFmuF6CV0W+3QyTlDMYNy1d9mR4YFsIwQdOJ0utYXP/qVpc7pQO88XPDt1lPEf+gsqvMN+qD/fPiaIam97WZG5zgpfg1OiR0yINoxm8sber4CGjyMTIt//s+TxVjSyL/fcQrQURmmAG22WF/97DcjZgowXlyh1XzjlDS0yFSKUgWSjjUGky6la8HcK2ZdlSq00lsC+DJNJuvyz3YDwK5cU4Detj9v+94CTi2njkzBao6ICHz50emKtrEJltB3Lcu7kAA14zl7R0bK1BiCf+V/poWHa1g6jVMrt+8v3Lwvt2uprkBjpgSMDQsGMVm+ZrN50Z/GpCVGdaUlcYivnmCP2EzvF7vwltEi1p7VIrzz9T7A6FKMK9AwvLcfLIR2dknn+IlOQVpK9CM3j6HGXqqBEivuhX8al9q/Fybv0OurUuw8WJh5otgl1hXQj384bGqxcgGuD6Atm832+O1j0QS7UOn6s1Jn2LI/91BWeWl1Qyvm7NvFEx/OSjvurVZbanz4609er6EMDnBkQn+PL0xlevKNjdnFOnjRWcQCVKq+USEjB8VPG5PS292sh6iw4MduG/vIS+vJXJEuFxSBqdX68Q+HMMDfMbIT0IXluvUZuWxxtg5Ni7l12pCO+an363ZmPf3GpvySeoKrw79M9D2Aw4cdaoKg/cZsq7gs2kJzJtgTMqGhlksNBO2MoyXHTpaTue4iF9JxQr++EcsXTbtpymCRhIi6Y8aw977dn5Wno1v6KsXPGXn5ZTX943s56XSS3O+2n9LpmjhWB8RmWzB3JGZmOTNTb/Zlldzzj3X5pQYyThGghIVP/jD0hbH9thtHID6VeKhwS1LhFIA056rpqCW6DVQBYgcbIp9gVaMqKNPfu3Rd5vFicZqhQRrip+yiiB25YFPX1jZ9ty2rI5ELQJss1u+3n5YRlO2y1jEVgqy25L7aeVPdiDM8FW+syWxoMHJqvEMUOp2piv+SRnWIl+ESC1ewwWBa+eUeqzuXy7xrByf2DWf1XwDj9zuzjR0cCReAPpFTcSynivl+may3Tk+PCg+iPgYnu5gQtOdEGQbInSE9u6HKes9Ius2tUuw9WVpd2yieMEYbfOu1gzFnjJ5MKT+eU308p8IZewHoTXvzjM0mqlEHszEoVDVvaro9m1jly88bqvVNdleVWDJn8Y4balLyQkikOlyKc/OT56r1raXnG9wkk8lunp4eBD8BTfZJk9hi3LQ3x0mkDWhMB/0lM5es3qFeZuvYwX2GpLjvcGOMw2jG5KULz49KzyWQrmLQYEphdbiU5fYnMMK6PEOj+8GaIf17Xzm4D2Z60GnKeUDq7CW2IZJbfP5EfiUmttLzCMKNky+Dlw4yRk/QHspyqbTHe/FtB9lNcV6Q8yop1iqiy+buQt/4D5PTyMxu6qWQY3EfFlI6ItuQ3Z91rhEtGG2oH3ojLDxwyuhUKjVJAhlw+kl12KvkVqQcFQcsoYweOVwfzYbW/SdLHSnbgP7tSDHzPbVYhw2ITu1Lps0xEHGQ6v4nQyT8ozrs1YDiZTDVuZYDEiKHDYxlu/S43UeLHDkI0M1GE2bGU/s5JJHVdvWoJIm8+45CO32yKiRVh6VTYZ7+wLvtkVABlsmjkqFo6IQV/OGzVU2tZGiGAF1UVltSrqf6+PFg5Sr5hKGJdEJShKJC1DpJ2GHxnk3oS5YAuBKbMDQBENGTy/niirrCMh3yEKCzS2rQyNItBZusV0TQ5T5YDtaRX0ad/Kg6OnLn5n5Q/9ioyCBqkwg13dhkOlvSDnRWXpXAsLvxUqQl9oqNCHFTmq+iqbLuq8I60AVEnhaNdU2AiKk9LLas3EpQJhJ9trDW/t2hIOetVRicGuv5xENnPq9uqHWCPPunw2Jn3eH78qQW0OZDUmLIMiTqxfHZRTWI4dFVyS8D0NTKEvWZ3t/nPn46j37qsNjhwkpSOlNUMAcBaAZ+aPmwyQvG9vl6Q0uVzkAFGkVxSt6xHoJagE8D/dlhwfCSx6oDICTHaQEU/cmgQ69rrDO08LX6Fn1jCxVozBrSBKjiY6Rf/ufyhBjS4E/V4cKh+M8+0SEBASr7ivIuCTlsAtWKzaH42obmplb77jpd0qAlDQtSRmndj6d0zep5CASBKgscUR2kCfHHhWmEVKbovGDKfXiImmp44N1oNFpq6lv48tpGE7Z5oAqVTYgICQjGs/LlRS0ZBdrDvaitpDxiGiGLL0o5QQGqSEwkoo1SgIzFbCurNfBl1QYZBJqSHZImhAdiSXan4S5qwh4GUku3kREWfwHtaRfcUXFMQwgLUrftxdAVC8FWWa3nK3QNdphplRVkYaHq9vkbXQlIFsKA8/fRYQEK2LomPERD14CIFmTndI18eb3JDhitsoIQgBXe/x8v76wOIKQJUDLVOicrq7fwOr0DYhrQMixxvBjNEe1twmvmR9XhtXCR8V/WxXHnz5v4+noY0UCZWlmZnDZ1gUWw2+H0h0ygpnPV7YI8zuidjgZZstKJdXEyQ4sRK48Qz6gpK+dFCfcrT16rDjFI7BDz2rAQEXPVyvK0ihH2Oo4ht35UHV5LtM3GcEkDDJsQGKDiI8N4pl1Clj3TjEOvkRTLAMmlCi9ZEeM31cHQpOx6YOIZO5KLjVDz8Vr0R6g1hd7mWlpgkzBi2YS9imGIs/9saMK9dx0WZDBiGIVVE5ksNkLOx/aCr5lhWnAyvaGl6wxUr3D0JDGVQ792WDzh+kIabFhZb2gW6Uz26RXKx0aFsnBGzvpms3NmwgXCUt8xXhk/qg7vdDQg0jdi6IQhrzzXJyqMj4vEgjPG0ntM1mtsMRDt4a+LKusXgRnvrA5Yb7rGZsagq0ypICDzUaEBwRpsSkDjnuf0ja01dU20OCnDqHDaOyw+b4oZ1fDOe6erb64nrmYaMUEI0ih7hQfx2tDA0JAAeveRNIYW4nXy5YVHTH3KxKPoNzcpnSUWDOXVDQCKrqNtsrBgDZygvDYkICYyhOpLhaBhBWtRhUfbJLCYcBtOFef2XNRH0B7pw2/vVEdhud5mttIrImCj6iAc8cDDxdevdzhrTjUMnZP5Eq9k74oPnUVI1e/ETXqqsIr5ClgFwKtU2H1GA5Mi6aoDkPCyk7mVns8m6QqiJyFUuf29dFhgoJzAvHKWr0OwpSWRBRZEgaenxGIbVjoicj67pJaM3l78iwr/RWLDiw5LdV3TmSId2U6Zesn5dIyRO4DG/I+QIA2eDCUlz5+vacIqeEqUdEHUh2yfEkZjSbpyJaGE3Qkwzk0d3QakwUEqMr3GAXRyXATOK6GqaQx5WU0WHIUgCU8sIgw4/Wh1eNFhyTxRYjGasSU5pXZWW9/e4UnxZCIuEXiMLY4YyF7hLud/PVRoZU23ppCXMIjGvYTkmaQ8tTrQemH5pl1v0F5Li21EamxIABmlatMsV2H1IfWZIIlCfiSnOu8cmanno4vGI7GimSz5iI8LZD3tsGB308PZWCnB8PpzwsSRiQ6qbUCPGdw3MISupjFVWF/XtPNg3gU2JL2D0DLk1o+qg8WSa813Hiyor2umr5QQhMBg9djBfTsBPSAxajC2TmGtb+b4db+egY/KtRwpflPFGYTt6DMegRTlitLwSHXgIJ8fdp7GhnB0UhZbenK0c3eCNolWKeQzxqUylwio5HtOlOJcNjrFHocysPan6qDbYJ1rerqwOvMETo5ow7BzJFZKWKePT8W6YEf4hUQzxqYqA1RUGw/PF0uJvsGeNL65qHJ76XdYvt12qqG+hTqBHzAqNcqZYy+ssLoA9PCBvYemRstYQzIKxX+3nqrRN/sGahpV6jOnJfRBmPsOC+YsfrX5JHyg9NItVkyaxjFzztgLQOOIk7nXDJQxBhk5BV9QXLN2R6eF5E4qPbyhqg4yXsgyhHpYnvvs7u3o73eeyi2qASx0YlYbDpjTdHgMndLNmzJYGxHE2scGcxfe/+6Qodn9klJ62YxQ6A2q6iADd/5zkzKYbQtuajF98P0BNIN0EbEJ4dqAeVMHdyTSCeiUvlEz0SQyFpJjb4qj2RXfbJVYqKm8trPIeATt0T77dmN1fLf95JGsChwWSOfPZJk5LmVAX9Lzdl6dgEboAzeOUKoZi7kQzXGvf5lZh4FISS8q1pdsh6W+sRVbLwrYXZoKAg5hVcvvu3GUS6Qr0Nh2etKoJHK0Iu2CUJ/OrV717X5aZDfDfneq4/3v9p08Wy1j7E4vmC2TRiZe1eXwCFegcS7UozdfyfL5ESyVijfW7MspbVtL3k10O2Sjy4W/Oyz0cSmZLO9cDbZNIdsPMyb3ALqF867EcEqHKpJbV6ARNHPsAJzpga1HXZI6fmLn3Rpd09/e2SJhR5GBNVvWqZxJGUi3OuBCenbVVpzmytp+GKBNGp00c/zArrxQgEZn5um7Jyih6RkeO06jXLste/WGI13JdS+E2qTYRYbCXveK8DYX9dl/9vOR7zZno/pUarD7cQDQU3dOcPYGOyaj12Tq6NQbr05jmR/IL8j5Je9sP1Xgq055O4vUR9Ae6cNvSoflTFHVs29vsVE7gg5OjOY5V18+7cpUKtN0oLFv/nP3T9IydqIAWbw7lTWGh5etb5DCrKaKj19HWFxVB6bIPPzK+orqFpmSyizZnl4bpnnu/quw3wE1BR1oQDk4JQ7b6InsDYnN1HYfLF781iY4sZyyRe5bTcglePYnM5pMJjNVRWExk6zF4iEdJEO5Fgu9XTGjZ9Bq8oaUpVOlBOGvb2/+dX8Rp4FJR5VXcobq/9w2dmjqhT63ExPHDaOrbo987LbxP2XkHMbu1IxTjaCt3v/2cL+4yKfvmuggl5YQ9d5zs4k/yG424IvBlyM5EYSo8AA1bV3CPdcPG31ZPE/p49Kp2uCWTKFsko0ZWc/ePwm7folNym9jp/1LsHVcmI3jJN79+iDZpY9x4byqkUPiH79tPCOeBDNm3bXn+O1Y4YxHPm+2CFTfNlIBKZyx8+Hf59x13Yj2TP+nvr/YfOz+peuMNuZ5SkAAp4hsfOfOSaInSzJVhwMtHNez+J6JRBUw0MMDwJGGj7y84b9bjrcnYaVtj//9fH+z/fjDL/6EnbRZckaqYjLDSAPKFxQorYJugIbI/uXuiTMnDcA5Y7TsJAwNY6PRuuCFH7/dftKehtoYsHJfuuFrd5y8f+mPhlYry2oG69i0e8bE1MX24yTEoRSPBSls2Kl8d/ENKYkRIidJwFtoMFlxZNknPx28dJHzhrPPNhy65+9rCcqURqKNEADpn6AFOGhk3NJ2CzShgIkf//77HCzAx3boLIp47E0m4aGXNrz4yQ4JO42s4nwXDuaXrd6x4J8bDDjoTgRlqy0kSPnBc7P7xUd6wox86dKlnqTDrh2xvYI37s4mGyEwFqRDkeFB7NxXUFpdN2F4YqDat6v1PWHb2zQYN3nstQ2vfrbHCnOY4Z4DTTSAWCj7zjM33DTZsY2o+3I8BRqUhg2MU6rk2/fmYgSAiTWegZzHZs27jhQNS4uNw7qN3891OPvcnUu++WlnjviZqGTc1mJ56dEpOLjM88p5ATSIThiWaDIbMw4WYxdThlgTtxe8qefK9d/vyNIo+RGXxftuzzzP6ymeEvsdvfvNngdeWJdTXI/OAUuMQIQMZBrNi+8dv5QchYofnrb8buzorvzZBNuz72555eMMsvU1C2x7NrK3ssU2dUzyiw9PvTI9oSupSyTkwOni51bt2LKnALsUiBgY4JbIstH8l/kTXn5kurfS4zXQKA9YL3l367JPfoNvWszAtD9xHFcdFqK6f86IRbeP7xvjxxPBKY/1XHX9m2v2fPjDYX2DiagLUemEXobGWHzPuJcenYGjOynkRIO6AzQIYm7av1bvem7VTrJyg91oOIomLBrNfePDHvzj6PmzR7o9rUCUYWkiK3UNq9cfee/7AyWlenKmAcMT5CwMbycWVP3zz9csvneS3cHghdJwEOkm0I7Mn64//NhrGxuazPQzBZxs2m+IJjFZE/uE3jFr6F2zRgxI8Pkub53Lb/uVW1rzn5+Pfr7xWHGJnhxtLjaY1JYF9jKOpcPBho7TBKlk3Qb2CGhQ334o76GXfsorqmW5w104EHBMrNkcGRE8Y1z/W2YMnTgsUbpjzVyK6vRT39SScaz4603Hf9mTX1PbRJSeBxCDBE7X658U8cGS2VNGpXSi6OWPngKN4jB1ddHyDT/vIueKiKtsJ29EmcB1qeDTkrRTx/SfNS5tZFqct8dbO6mJ3Jyvbzx8tvyXjJwt+/Kyi2pl8Nmo3LR4Tmp2Js3XTUx5a/Hs/vGRdmWBD1yiutyZv/ONBECDIE63feXTXa+uzmgyWlg+1c7lkl/EVII+wcIxJd8nJuTKQXHjhiUNS41NTYyMDg+mDgh1JeISAp/0+fqm3OKaY7mVmUeLD5yuKK00YGSaHBKB4QyPIYLnM1Ajh7fomXsmOQ7j8Vord+ZMGqAdNHcfLcA5NweOl3su2o6MBHGMGGDSsCCTq/jw8MDk6NCk+PCkPtrkGG1MREgvbQAWnmrUSrWq7XwgdEFNJkuL0VLX0Kyrx2aUDUXV+sLS2qKy+sJqQ119M1aEkKFnTPUk3avOlRb95Wi6rxgSv/yxGZNG9BNN60WklECjWCxpfvOrzJVr9tfXN+N0T69q6OCagI7/kHT84QZ2FA+XPafCtnAKXknMV6QgC1BxcprZAsmzweXflhiAIh4OClj4beB6IYikaKMZh7vh1DUMetgbDy+yi6MuMdCOwo7nViz7+Ne1v54xmwQi3eIsuIsluOIiMOCTfLRdDrp2RCUowmjBwP8fJqX97b5JQwc4RqQkQxkM+wRoBxCb95zF1KltBwsFbM7irjvQDt7F/iaPz2ThFNyUkUlP3DluxriBHcfhJOTGh0CDSxwLtTHjzKpvD+w8XGQxosVHl6qHwidZ3R2WD+bJXT0y8eE/XjFrYppzz0opJbmdX98C7SgFe9jsOlLwyY9HNu/J08GGxbE6mFLlJ8CJCKPVtVhxzuj0sSnz54y4emQ/nJPcDoivvi8G0E7ec0rOr92etW5n9tG8anOziawagx/nokBu920SJ5ciQDk8JRoH1cydkj7wIpwz2l75iwq0o1CYuofPlG/Zk7tpX+7J/PNNBsxs5wjo0CreWWLtlaB9Q3CJaWK3TnCLQ63S+/WaNnYAluqMvCwOyxtomXwY5gegnbXBVkRniqpx9g6O2zmcU1VaWWtoNBNDDTKO/jFwxw00jAcyTxQC/uMPyMLGxtbxci4kWN0nNnzkgNgJIxLGpicMTI5S+37nYGftXG78CXRHVppaTQXndDnFuhP5VTlF57EvfnVNo77J2NRiIbtnERDtXV+HnnFg6ugKkyeBXUc47KiDvV6wC0n/3lpsjJGeGjMwoVe/PpHBmktiRO1SAboj6LjHkEedvrnW0IJeX4WusaxGf+68oaLOWllnNrS0cjYhOFDdW6uKiZDHR4XGRYX3jQiKCAvUhgZEhGKFzsVWCy7MU3/+L7KX3t9q1aIKAAAAAElFTkSuQmCC' };
+    var PH = { FI: ['var(--success-ink)', 'M12 3l9 9-9 9-9-9z'], MD: ['var(--sky-deep)', 'M9.5 4h5v5.5H20v5h-5.5V20h-5v-5.5H4v-5h5.5z'] };
+    var POLICIES = {
+      car: { ini: 'FI', insurer: 'Fidelidade', title: 'Car insurance', sub: 'Fidelidade, Clio, AA-12-BC', subLong: 'Fidelidade, Renault Clio 2019, AA-12-BC', num: 'AU-2023-448120', m: 38, renews: [0, 2],
+        renewTitle: 'Renews 2 Jan at €42.50 a month', renewText: '€54 more a year. Ageas covers the same for €36 a month.', renewTextLong: "That's €54 more a year. Nothing changes without your yes.",
+        cta: 'Compare 3 offers', ctaHref: 'CompareDesktop.dc.html', compare: true, askTitle: 'Ask about your car',
+        yes: [
+          { t: 'Damage to other people', plain: 'If you cause an accident, we pay for the other side, up to €6,450,000.', clause: 'Art. 4: Third-party liability' },
+          { t: 'Broken glass', plain: 'Windscreen, windows and rear window. No deductible.', clause: 'Art. 9: Broken glass' },
+          { t: 'Towing and roadside help', plain: '24 hours a day, up to 150 km, in Portugal and Spain.', clause: 'Art. 12: Roadside assistance' },
+          { t: 'Legal help', plain: 'A lawyer if there is a dispute after an accident, up to €5,000.', clause: 'Art. 14: Legal protection' }
+        ],
+        no: [
+          { t: 'Damage to your own car', plain: 'After an accident, you pay to repair your car.', clause: 'Art. 4.3: Exclusions' },
+          { t: 'Car theft', plain: 'This needs an extra cover.', clause: 'Art. 6: Optional cover' },
+          { t: 'New drivers', plain: "Anyone who's had a licence for under 2 years can't drive it.", clause: 'Art. 2.5: Drivers' }
+        ],
+        details: [['Policy number', 'AU-2023-448120'], ['Since', '2 Jan 2023'], ['Payment', 'Monthly by direct debit'], ['Main driver', 'Inês Rocha']],
+        qs: [
+          { short: 'Lend it to a friend?', q: 'Can I lend my car to a friend?', badge: 'Covered', tone: 'covered', answer: "Yes, if they've had a licence for over 2 years. Otherwise they're not covered.", clause: 'General terms, Art. 2.5: Drivers' },
+          { short: 'Hit a post on my own?', q: 'What if I hit a post on my own?', badge: 'Not covered', tone: 'danger', answer: "Damage to your car isn't covered, as you only have third-party cover. Damage to the post is.", clause: 'General terms, Art. 4.3: Exclusions' },
+          { short: 'Towing if it breaks down?', q: 'Is towing paid if the car breaks down?', badge: 'Covered', tone: 'covered', answer: 'Yes, 24 hours a day, up to 150 km. Call the number on your Fidelidade card.', clause: 'Special terms, Art. 12: Roadside assistance' }
+        ] },
+      travel: { ini: 'AL', insurer: 'Allianz', title: 'Travel insurance', sub: 'Allianz, trips up to 90 days', subLong: 'Allianz, worldwide, trips up to 90 days', num: 'VG-2025-117304', m: 4, renews: [1, 15],
+        renewTitle: 'Renews 15 Feb at €4 a month', renewText: 'Your Visa card already covers your trips, so you pay twice.', renewTextLong: 'Your Visa card already covers your trips, so you pay €48 a year twice.',
+        cta: 'See why you pay twice', ctaHref: 'BuyDesktop.dc.html', compare: true, askTitle: 'Ask about your trips',
+        yes: [
+          { t: 'Doctors abroad', plain: 'Doctors and hospitals outside Portugal, up to €30,000.', clause: 'Art. 2.1: Medical costs' },
+          { t: 'Lost or late luggage', plain: 'Up to €1,000 if your bag is lost, €150 if it comes over 12 hours late.', clause: 'Art. 2.3: Luggage' },
+          { t: 'Cancelled trip', plain: 'Your tickets back if you cancel because you are ill, up to €2,000.', clause: 'Art. 2.4: Cancellation' }
+        ],
+        no: [
+          { t: 'Trips over 90 days', plain: 'Longer stays need a different policy.', clause: 'Art. 1.4: Length of trip' },
+          { t: 'Risky sports', plain: 'Off-piste skiing, diving below 20 m and the like.', clause: 'Art. 5.2: Exclusions' }
+        ],
+        details: [['Policy number', 'VG-2025-117304'], ['Since', '15 Feb 2025'], ['Payment', 'Monthly by card'], ['Who is covered', 'Inês Rocha']],
+        qs: [
+          { short: 'Lost luggage?', q: 'What if the airline loses my bag?', badge: 'Covered', tone: 'covered', answer: 'Yes, up to €1,000. Keep the report the airline gives you.', clause: 'Allianz travel policy, Art. 2.3: Luggage' },
+          { short: 'Skiing accident?', q: 'Am I covered if I get hurt skiing?', badge: 'In part', tone: 'info', answer: "On the slopes, yes. Off-piste, no.", clause: 'Allianz travel policy, Art. 5.2: Exclusions' },
+          { short: 'Does my Visa cover this?', q: 'Does my Visa card cover the same?', badge: 'Paying twice', tone: 'danger', answer: 'Yes. Doctors abroad, luggage and cancelled trips are all on your Visa card too.', clause: 'Allianz travel policy, Art. 2: What is covered' }
+        ] },
+      home: { ini: 'TR', insurer: 'Tranquilidade', title: 'Home contents', sub: 'Tranquilidade, flat in Arroios', subLong: 'Tranquilidade, your things in your flat in Arroios, Lisbon', num: 'MR-2022-903551', m: 9, renews: [2, 1],
+        renewTitle: 'Renews 1 Mar at €9 a month', renewText: 'Same price as this year. Nothing to do.', renewTextLong: 'Same price as this year. Nothing to do.',
+        cta: 'Report a claim', ctaHref: 'ReportCoveredDesktop.dc.html', compare: false, askTitle: 'Ask about your home',
+        yes: [
+          { t: 'Water damage', plain: 'Leaks and burst pipes that damage your things. You pay the first €150.', clause: 'Art. 3.1: Water damage' },
+          { t: 'Theft at home', plain: 'Up to €2,500 per item. You pay the first €150.', clause: 'Art. 3.4: Theft' },
+          { t: 'Fire and smoke', plain: 'Your things, if there is a fire or smoke damage.', clause: 'Art. 3.3: Fire' },
+          { t: 'Damage to neighbours', plain: "If something in your flat damages a neighbour's, up to €50,000.", clause: 'Art. 7: Liability' }
+        ],
+        no: [
+          { t: 'Things away from home', plain: 'Your bike or laptop outside the flat.', clause: 'Art. 3.2: Items away from home' },
+          { t: 'The building', plain: "Walls and pipes are on your landlord's insurance.", clause: 'Art. 1.2: What we insure' }
+        ],
+        details: [['Policy number', 'MR-2022-903551'], ['Since', '1 Mar 2022'], ['Payment', 'Monthly by direct debit'], ['Address', 'Rua de Arroios, Lisbon']],
+        qs: [
+          { short: 'Leak from upstairs?', q: 'Water came through the ceiling from upstairs. Am I covered?', badge: 'Covered', tone: 'covered', answer: "Yes, for your things. Your neighbour's insurance pays for the building.", clause: 'Tranquilidade contents policy, Art. 3.1: Water damage' },
+          { short: 'Bike stolen outside?', q: 'Is my bike covered if it gets stolen in the street?', badge: 'Not covered', tone: 'danger', answer: 'Only at home. Stolen in the street, you would pay.', clause: 'Tranquilidade contents policy, Art. 3.2: Items away from home' },
+          { short: 'Laptop stolen at home?', q: 'If my laptop is stolen at home, who pays?', badge: 'Covered', tone: 'covered', answer: 'Your contents policy pays up to €2,500 per item. You pay the first €150.', clause: 'Tranquilidade contents policy, Art. 3.4: Theft' }
+        ] },
+      health: { ini: 'MD', insurer: 'Médis', title: 'Health insurance', sub: 'Médis, Option 2', subLong: 'Médis, Option 2, for Inês Rocha', num: 'HS-2024-220871', m: 32, renews: [5, 1],
+        renewTitle: 'Renews 1 Jun at €32 a month', renewText: 'Same price as this year. Nothing to do.', renewTextLong: 'Same price as this year. Nothing to do.',
+        cta: 'Report a claim', ctaHref: 'ReportCoveredDesktop.dc.html', compare: false, askTitle: 'Ask about your health cover',
+        yes: [
+          { t: 'Doctors and hospitals', plain: 'In the Médis network. You pay €15 a visit.', clause: 'Art. 3: Doctors and hospitals' },
+          { t: 'Tests and scans', plain: 'Blood tests, X-rays and scans when a doctor asks for them.', clause: 'Art. 4: Exams' },
+          { t: 'Dentist check-ups', plain: 'Once a year, at 20% off in the Médis network.', clause: 'Art. 5.2: Dental care' }
+        ],
+        no: [
+          { t: 'Dental treatment', plain: 'Fillings, braces and implants.', clause: 'Art. 5.3: Dental exclusions' },
+          { t: 'Glasses and lenses', plain: 'Not part of Option 2.', clause: 'Art. 6: Optional cover' },
+          { t: 'Care outside Portugal', plain: 'Only emergencies, up to €5,000.', clause: 'Art. 8: Abroad' }
+        ],
+        details: [['Policy number', 'HS-2024-220871'], ['Since', '1 Jun 2024'], ['Payment', 'Monthly by direct debit'], ['Who is covered', 'Inês Rocha']],
+        qs: [
+          { short: 'Dentist?', q: 'Does my health insurance cover the dentist?', badge: 'In part', tone: 'info', answer: 'Check-ups only, at 20% off in the Médis network. Treatment is not included.', clause: 'Médis health policy, Art. 5.2: Dental care' },
+          { short: 'Physio?', q: 'Is physio covered?', badge: 'Covered', tone: 'covered', answer: 'Up to 20 sessions a year, when a doctor prescribes it.', clause: 'Médis health policy, Art. 4.2: Physiotherapy' },
+          { short: 'A doctor in Germany?', q: 'Can I see a doctor when I visit Germany?', badge: 'In part', tone: 'info', answer: 'Only in an emergency, up to €5,000. Your travel policy covers the rest.', clause: 'Médis health policy, Art. 8: Abroad' }
+        ] }
+    };
+    var where = typeof location !== 'undefined' ? (location.hash.slice(1) || location.pathname.split('/')[2] || '') : '';
+    var p = POLICIES[where] || POLICIES.car;
+    function daysTo(md) {
+      var now = new Date(), t = new Date(now.getFullYear(), md[0], md[1]);
+      if (t < now) t = new Date(now.getFullYear() + 1, md[0], md[1]);
+      return Math.ceil((t - now) / 864e5);
+    }
+    var left = daysTo(p.renews), ph = PH[p.ini] || PH.FI;
+    var pol = {
+      title: p.title, sub: p.sub, subLong: p.subLong, num: p.num, insurer: p.insurer, price: '€' + p.m,
+      hasLogo: !!LOGOS[p.ini], noLogo: !LOGOS[p.ini], logo: LOGOS[p.ini] || '', tileBg: LOGOS[p.ini] ? 'var(--white)' : ph[0], phD: ph[1],
+      renewTitle: p.renewTitle, renewText: p.renewText, renewTextLong: p.renewTextLong,
+      bar: Math.max(4, Math.round(100 - left / 365 * 100)) + '%', left: left + (left === 1 ? ' day' : ' days') + ' left to decide',
+      cta: p.cta, ctaHref: p.ctaHref, hasCompare: p.compare, askTitle: p.askTitle
+    };
+    var covered = p.yes, notCovered = p.no;
     var isIn = st.tab === 'in';
     var list = isIn ? covered : notCovered;
-    var qs = [
-      { short: 'Lend it to a friend?', q: 'Can I lend my car to a friend?', badge: 'Covered', tone: 'covered', answer: "Yes, if they've had a licence for over 2 years. Otherwise they're not covered.", clause: 'General terms, Art. 2.5: Drivers' },
-      { short: 'Hit a post on my own?', q: 'What if I hit a post on my own?', badge: 'Not covered', tone: 'danger', answer: "Damage to your car isn't covered, as you only have third-party cover. Damage to the post is.", clause: 'General terms, Art. 4.3: Exclusions' },
-      { short: 'Towing if it breaks down?', q: 'Is towing paid if the car breaks down?', badge: 'Covered', tone: 'covered', answer: 'Yes, 24 hours a day, up to 150 km. Call the number on your Fidelidade card.', clause: 'Special terms, Art. 12: Roadside assistance' }
-    ];
+    var qs = p.qs;
     var a = qs[st.q];
     return {
-      pillSize: 40, no: false,
+      pillSize: 40, no: false, pol: pol,
       tabs: [['in', 'Covered (' + covered.length + ')'], ['out', 'Not covered (' + notCovered.length + ')']].map(function (t) {
         var on = st.tab === t[0];
         return { label: t[1], sel: on ? 'true' : 'false', bg: on ? 'var(--surface)' : 'transparent', color: on ? 'var(--ink)' : 'var(--ink-muted)', shadow: on ? '0 2px 8px rgba(11,19,43,0.08)' : 'none', pick: function () { self.setState({ tab: t[0] }); } };
@@ -170,12 +253,7 @@ class Component extends DCLogic {
           delay: (i * 0.05) + 's'
         });
       }),
-      details: [
-        { k: 'Policy number', v: 'AU-2023-448120' },
-        { k: 'Since', v: '2 Jan 2023' },
-        { k: 'Payment', v: 'Monthly by direct debit' },
-        { k: 'Main driver', v: 'Inês Rocha' }
-      ],
+      details: p.details.map(function (d) { return { k: d[0], v: d[1] }; }),
       a: { q: a.q, badge: a.badge, badgeClass: 'sg-badge sg-badge-' + a.tone, answer: a.answer, clause: a.clause },
       questions: qs.map(function (x, k) {
         var on = k === st.q;

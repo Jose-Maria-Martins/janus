@@ -82,7 +82,7 @@ export function HomeDesktop() {
             </div>
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(200px, 100%), 1fr))", gap: "14px", marginTop: "14px" }}>
               {vals.policies.map((p: any, _k: number) => (
-                <Link key={_k} to="/policies" className="lift an-up" style={{ display: "flex", flexDirection: "column", gap: "14px", padding: "20px", borderRadius: "20px", background: "var(--surface)", boxShadow: "inset 0 0 0 1px var(--line)", color: "var(--ink)", textDecoration: "none", animationDelay: p.delay }}>
+                <Link key={_k} to={p.href} className="lift an-up" style={{ display: "flex", flexDirection: "column", gap: "14px", padding: "20px", borderRadius: "20px", background: "var(--surface)", boxShadow: "inset 0 0 0 1px var(--line)", color: "var(--ink)", textDecoration: "none", animationDelay: p.delay }}>
                   <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
                     <span style={{ width: "48px", height: "48px", borderRadius: "16px", background: p.tileBg, color: p.tileInk, display: "grid", placeItems: "center" }}>
                       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -144,13 +144,16 @@ export function HomeDesktop() {
                 <span className={vals.a.badgeClass}>{vals.a.badge}</span>
                 {' '}
                 <p style={{ margin: "8px 0 0", fontSize: "15px", lineHeight: "22px" }}>{vals.a.answer}</p>
-                {' '}
-                <Link to="/policies" style={{ display: "flex", gap: "6px", marginTop: "10px", paddingTop: "10px", borderTop: "1px solid var(--line)", fontSize: "13px", lineHeight: "18px", textDecoration: "none" }}>
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ marginTop: "2px" }}>
-                    <path d="M14 3H6v18h12V7zM14 3v4h4M9 13h6M9 17h6" />
-                  </svg>
-                  {vals.a.clause}
-                </Link>
+                {vals.a.hasClause ? (
+                  <>
+                    <Link to={vals.a.policy} style={{ display: "flex", gap: "6px", marginTop: "10px", paddingTop: "10px", borderTop: "1px solid var(--line)", fontSize: "13px", lineHeight: "18px", textDecoration: "none" }}>
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ marginTop: "2px" }}>
+                        <path d="M14 3H6v18h12V7zM14 3v4h4M9 13h6M9 17h6" />
+                      </svg>
+                      {vals.a.clause}
+                    </Link>
+                  </>
+                ) : null}
               </div>
               <div style={{ flexGrow: "1" }} />
               <p style={{ margin: "0", fontSize: "13px", fontWeight: "600", color: "var(--ink-muted)" }}>Try asking</p>
@@ -159,15 +162,15 @@ export function HomeDesktop() {
                   <button key={_k} type="button" aria-pressed={q.pressed} onClick={q.pick} style={{ padding: "9px 14px", border: "0", borderRadius: "9999px", background: q.bg, boxShadow: q.ring, color: q.color, fontSize: "14px", lineHeight: "20px", fontWeight: "600", textAlign: "left" }}>{q.short}</button>
                 ))}
               </div>
-              <div style={{ display: "flex", alignItems: "center", gap: "8px", padding: "6px 6px 6px 16px", borderRadius: "9999px", background: "var(--surface)", boxShadow: "inset 0 0 0 1px var(--line-strong)" }}>
+              <form onSubmit={vals.send} style={{ display: "flex", alignItems: "center", gap: "8px", margin: "0", padding: "6px 6px 6px 16px", borderRadius: "9999px", background: "var(--surface)", boxShadow: "inset 0 0 0 1px var(--line-strong)" }}>
                 <label htmlFor="ask-d" style={{ position: "absolute", width: "1px", height: "1px", overflow: "hidden", clip: "rect(0 0 0 0)" }}>Your question</label>
-                <input id="ask-d" placeholder="Am I covered if…" style={{ flexGrow: "1", minWidth: "0", border: "0", background: "transparent", font: "400 15px/22px var(--font-text)", color: "var(--ink)", outline: "none" }} />
-                <button type="button" aria-label="Send" style={{ width: "40px", height: "40px", borderRadius: "9999px", border: "0", background: "var(--cobalt)", color: "var(--on-cobalt)", display: "grid", placeItems: "center" }}>
+                <input id="ask-d" autoComplete="off" enterKeyHint="send" placeholder="Am I covered if…" style={{ flexGrow: "1", minWidth: "0", border: "0", background: "transparent", font: "400 15px/22px var(--font-text)", color: "var(--ink)", outline: "none" }} />
+                <button type="submit" aria-label="Send" style={{ width: "40px", height: "40px", borderRadius: "9999px", border: "0", background: "var(--cobalt)", color: "var(--on-cobalt)", display: "grid", placeItems: "center" }}>
                   <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                     <path d="M12 19V5M6 11l6-6 6 6" />
                   </svg>
                 </button>
-              </div>
+              </form>
             </aside>
           </>
         ) : null}

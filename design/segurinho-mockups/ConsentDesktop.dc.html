@@ -75,19 +75,61 @@ button{font-family:inherit;cursor:pointer}
         <p style="margin: 6px 0 0; font-size: 14px; line-height: 20px; color: var(--on-cobalt-muted);">Cancel the agreement any time, in the app.</p>
       </div>
 
-      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px 24px; margin-top: 28px;">
-        <a href="TrackingDesktop.dc.html" class="sg-btn sg-btn-primary" style="height: 52px; padding: 0 28px; justify-content: center; font-size: 16px; text-decoration: none;">Sign with Chave Móvel Digital</a>
-        <a href="#" style="font-size: 15px; font-weight: 600; text-decoration: none;">Read the full agreement (4 pages)</a>
+      <details style="margin-top: 16px; border-radius: 16px; background: var(--surface-cloud);">
+        <summary style="padding: 14px 16px; font-size: 15px; font-weight: 600; cursor: pointer;">Read the full agreement</summary>
+        <div style="display: grid; gap: 12px; padding: 0 16px 16px;">
+          <sc-for list="{{clauses}}" as="c" hint-placeholder-count="4">
+            <div>
+              <p style="margin: 0; font-size: 14px; line-height: 20px; font-weight: 700;">{{c.n}}</p>
+              <p style="margin: 2px 0 0; font-size: 14px; line-height: 20px; color: var(--ink-body);">{{c.text}}</p>
+            </div>
+          </sc-for>
+        </div>
+      </details>
+      <div style="margin-top: 24px;">
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+          <p id="sign-label" style="margin: 0; font-size: 15px; line-height: 22px; font-weight: 700;">Your signature</p>
+          <button type="button" onClick="{{clearPad}}" class="sg-btn sg-btn-ghost sg-btn-sm">Clear</button>
+        </div>
+        <canvas id="sign-pad" width="680" height="240" aria-labelledby="sign-label" onPointerDown="{{padDown}}" onPointerMove="{{padMove}}" onPointerUp="{{padUp}}" onPointerLeave="{{padUp}}" style="display: block; width: 100%; height: 140px; margin-top: 8px; border-radius: 16px; background: var(--surface); box-shadow: inset 0 0 0 1.5px var(--line-strong); color: var(--ink); touch-action: none; cursor: crosshair;"></canvas>
+        <p style="margin: 6px 0 0; font-size: 13px; line-height: 18px; color: {{padHintInk}};">{{padHint}}</p>
+        <button type="button" role="checkbox" aria-checked="{{agreeChecked}}" onClick="{{flipAgree}}" class="tick" style="display: flex; align-items: center; gap: 12px; width: 100%; margin-top: 14px; padding: 0; border: 0; background: transparent; color: var(--ink); text-align: left; font-size: 15px; line-height: 21px;">
+          <span style="width: 24px; height: 24px; flex: none; border-radius: 8px; background: {{agreeBg}}; box-shadow: {{agreeRing}}; color: var(--on-cobalt); display: grid; place-items: center;">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>
+          </span>
+          I've read the agreement and I agree to it
+        </button>
       </div>
-      <p style="margin: 10px 0 0; font-size: 13px; line-height: 18px; color: var(--ink-muted);">Signing also gives us your NIF.</p>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 24px;">
+        <sc-if value="{{canSend}}" hint-placeholder-val="{{false}}">
+          <a href="TrackingDesktop.dc.html" class="sg-btn sg-btn-primary" style="height: 52px; padding: 0 28px; justify-content: center; font-size: 16px; text-decoration: none;">Sign and send</a>
+        </sc-if>
+        <sc-if value="{{cantSend}}" hint-placeholder-val="{{true}}">
+          <button type="button" disabled class="sg-btn sg-btn-primary" style="height: 52px; padding: 0 28px; justify-content: center; font-size: 16px;">Sign and send</button>
+        </sc-if>
+        <a href="TrackingDesktop.dc.html" class="sg-btn sg-btn-ghost" style="height: 52px; text-decoration: none;">Use Chave Móvel Digital instead</a>
+      </div>
+      <p style="margin: 10px 0 0; font-size: 13px; line-height: 18px; color: var(--ink-muted);">{{sendNote}}</p>
     </div>
   </main>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
 class Component extends DCLogic {
+  constructor(props) { super(props); this.state = { signed: false, agree: false }; }
   renderVals() {
     var self = this, st = this.state;
+    var pad = self.pad || (self.pad = { on: false, n: 0 });
+    function at(e) {
+      var c = e.currentTarget, r = c.getBoundingClientRect();
+      return [(e.clientX - r.left) * c.width / r.width, (e.clientY - r.top) * c.height / r.height];
+    }
+    var clauses = [
+      ['What we do', 'You choose segurinho as your insurance broker. We can ask your insurers for copies of your policies, payment receipts and past claims.'],
+      ["What we don't do", 'We never buy, switch or cancel a policy without your yes in the app.'],
+      ['Your data', "We only use your data to look after your insurance. We don't sell it, and you can ask us to delete it at any time."],
+      ['Ending it', 'Cancel the agreement any time in the app. We stop contacting your insurers within 2 working days.']
+    ];
     var STEPS = [
       ['Your account', 'Apple, Google or email'],
       ['How we get your policies', 'NIF, files or a list'],
@@ -118,6 +160,39 @@ class Component extends DCLogic {
     return {
       logoSize: 30,
       steps: steps(4),
+      clauses: clauses.map(function (c, i) { return { n: (i + 1) + '. ' + c[0], text: c[1] }; }),
+      padDown: function (e) {
+        var c = e.currentTarget, x = c.getContext('2d'), p = at(e);
+        e.preventDefault();
+        x.lineWidth = 4; x.lineCap = 'round'; x.lineJoin = 'round'; x.strokeStyle = getComputedStyle(c).color;
+        x.beginPath(); x.moveTo(p[0], p[1]);
+        pad.on = true;
+        if (c.setPointerCapture) c.setPointerCapture(e.pointerId);
+      },
+      padMove: function (e) {
+        if (!pad.on) return;
+        var x = e.currentTarget.getContext('2d'), p = at(e);
+        x.lineTo(p[0], p[1]); x.stroke();
+        pad.n += 1;
+      },
+      padUp: function () {
+        pad.on = false;
+        if (pad.n > 0 && !self.state.signed) self.setState({ signed: true });
+      },
+      clearPad: function () {
+        var c = document.getElementById('sign-pad');
+        if (c) c.getContext('2d').clearRect(0, 0, c.width, c.height);
+        pad.n = 0;
+        self.setState({ signed: false });
+      },
+      padHint: st.signed ? 'Signed' : 'Sign here with your finger or mouse',
+      padHintInk: st.signed ? 'var(--success-ink)' : 'var(--ink-muted)',
+      agreeChecked: st.agree ? 'true' : 'false',
+      agreeBg: st.agree ? 'var(--cobalt)' : 'var(--surface)',
+      agreeRing: st.agree ? 'none' : 'inset 0 0 0 1.5px var(--line-strong)',
+      flipAgree: function () { self.setState({ agree: !self.state.agree }); },
+      canSend: st.signed && st.agree, cantSend: !(st.signed && st.agree),
+      sendNote: st.signed && st.agree ? "We'll send it to your insurers and ask for your documents." : 'Sign and tick the box to send it.',
       can: rows.map(function (r, i) { return { d: r[0], title: r[1], text: r[2], delay: (0.05 + i * 0.08) + 's' }; })
     };
   }

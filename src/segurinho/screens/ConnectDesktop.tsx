@@ -68,7 +68,70 @@ export function ConnectDesktop() {
               </button>
             ))}
           </div>
-          <Link to="/welcome/insurers" className="sg-btn sg-btn-primary" style={{ alignSelf: "flex-start", minWidth: "220px", height: "52px", marginTop: "32px", justifyContent: "center", fontSize: "16px", textDecoration: "none" }}>{vals.cta}</Link>
+          {vals.isUpload ? (
+            <>
+              <div className="an-up" style={{ marginTop: "16px", padding: "16px", borderRadius: "20px", background: "var(--surface-cloud)" }}>
+                {vals.noFiles ? (
+                  <>
+                    <p style={{ margin: "0", fontSize: "14px", lineHeight: "20px", color: "var(--ink-muted)" }}>
+                      PDFs or photos of your policies or the letters your insurers send. We read them to find your policies and what they cover.
+                    </p>
+                    <button type="button" onClick={vals.useSamples} className="sg-btn sg-btn-ghost sg-btn-sm" style={{ marginTop: "8px", paddingLeft: "0" }}>No files at hand? Use sample files</button>
+                  </>
+                ) : null}
+                {vals.hasFiles ? (
+                  <>
+                    <ul aria-live="polite" style={{ listStyle: "none", margin: "0", padding: "0", display: "grid", gap: "12px" }}>
+                      {vals.files.map((f: any, _k: number) => (
+                        <li key={_k} className="an-up" style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+                          <span style={{ width: "36px", height: "36px", flex: "none", borderRadius: "12px", background: f.tileBg, color: f.tileInk, display: "grid", placeItems: "center" }}>
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                              <path d={f.d} />
+                            </svg>
+                          </span>
+                          <span style={{ flexGrow: "1", minWidth: "0" }}>
+                            <span style={{ display: "block", fontSize: "15px", lineHeight: "21px", fontWeight: "600", overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{f.name}</span>
+                            {' '}
+                            <span style={{ display: "block", fontSize: "13px", lineHeight: "18px", color: f.statusInk }}>{f.status}</span>
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                ) : null}
+              </div>
+            </>
+          ) : null}
+          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "8px", marginTop: "32px" }}>
+            {vals.showPick ? (
+              <>
+                <label className="sg-btn sg-btn-primary" style={{ position: "relative", minWidth: "220px", height: "52px", justifyContent: "center", fontSize: "16px", cursor: "pointer" }}>
+                  Choose files
+                  <input type="file" multiple accept="application/pdf,image/*" onChange={vals.pickFiles} style={{ position: "absolute", width: "1px", height: "1px", opacity: "0", overflow: "hidden" }} />
+                </label>
+              </>
+            ) : null}
+            {vals.reading ? (
+              <>
+                <button type="button" disabled className="sg-btn sg-btn-primary" style={{ minWidth: "220px", height: "52px", justifyContent: "center", fontSize: "16px" }}>Reading your files…</button>
+              </>
+            ) : null}
+            {vals.allRead ? (
+              <>
+                <Link to="/welcome/consent" className="sg-btn sg-btn-primary" style={{ minWidth: "220px", height: "52px", justifyContent: "center", fontSize: "16px", textDecoration: "none" }}>{vals.doneLabel}</Link>
+                {' '}
+                <label className="sg-btn sg-btn-ghost" style={{ position: "relative", justifyContent: "center", cursor: "pointer" }}>
+                  Add more files
+                  <input type="file" multiple accept="application/pdf,image/*" onChange={vals.pickFiles} style={{ position: "absolute", width: "1px", height: "1px", opacity: "0", overflow: "hidden" }} />
+                </label>
+              </>
+            ) : null}
+            {vals.notUpload ? (
+              <>
+                <Link to="/welcome/insurers" className="sg-btn sg-btn-primary" style={{ minWidth: "220px", height: "52px", justifyContent: "center", fontSize: "16px", textDecoration: "none" }}>{vals.cta}</Link>
+              </>
+            ) : null}
+          </div>
         </div>
       </main>
     </div>

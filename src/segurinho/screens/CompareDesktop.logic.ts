@@ -5,7 +5,7 @@
 import { DCLogic } from '../dc';
 
 export class Logic extends DCLogic {
-  constructor(props) { super(props); this.state = { pick: 1, switched: false }; }
+  constructor(props) { super(props); this.state = { pick: 1, switched: false, signed: false }; }
   renderVals() {
     var self = this, st = this.state;
     function eur(n) { return '€' + n.toLocaleString('en-GB', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }); }
@@ -55,7 +55,7 @@ export class Logic extends DCLogic {
           dotBg: on ? 'var(--cobalt)' : 'var(--surface)',
           dotRing: on ? 'none' : 'inset 0 0 0 1.5px var(--line-strong)',
           delay: (j * 0.06) + 's',
-          pick: function () { self.setState({ pick: j, switched: false }); }
+          pick: function () { self.setState({ pick: j, switched: false, signed: false }); }
         };
       }),
       diffTitle: sel.current ? 'Keeping Fidelidade' : 'What changes with ' + sel.name,
@@ -67,15 +67,19 @@ export class Logic extends DCLogic {
       summary: sel.current ? 'Stay with Fidelidade for €510 a year' : 'Switch to ' + sel.name + ' and save ' + eur(save) + ' a year',
       summarySub: sel.current ? 'Your policy renews on 2 Jan at the new price.' : 'We handle the switch and tell Fidelidade not to renew. Nothing changes until you say yes.',
       cta: sel.current ? 'Keep Fidelidade' : 'Switch to ' + sel.name,
-      confirm: function () { self.setState({ switched: true }); },
-      undo: function () { self.setState({ switched: false }); },
-      switchTitle: sel.current ? 'Done. Your policy renews on 2 Jan.' : 'Switching to ' + sel.name + '. New policy starts 2 Jan.',
+      confirm: function () { self.setState({ switched: true, signed: false }); },
+      undo: function () { self.setState({ switched: false, signed: false }); },
+      switchTitle: sel.current ? 'Done. Your policy renews on 2 Jan.' : st.signed ? "Done. You're moving to " + sel.name + '. New policy starts 2 Jan.' : 'Switching to ' + sel.name + '. One step left.',
       steps: (sel.current
-        ? [['Renewal confirmed', 'Today'], ['New price: €42.50 a month', 'From 2 Jan'], ['Receipt in your documents', '2 Jan'], ['Reminder before next renewal', 'Dec 2027']]
-        : [['Request sent to ' + sel.name, 'Today'], ['You sign the proposal', 'By 6 Dec'], ['We tell Fidelidade not to renew', 'By 10 Dec'], ['New policy starts', '2 Jan']]
+        ? [['Renewal confirmed', 'Today'], ['New price: €42.50 a month', 'From 2 Jan'], ['Reminder before next renewal', 'Dec 2027']]
+        : [[st.signed ? 'You signed the proposal' : 'You sign the proposal', st.signed ? 'Today' : 'Now'], ['We send it to ' + sel.name, 'Today'], ['We tell Fidelidade not to renew', 'This week'], ['New policy starts', '2 Jan']]
       ).map(function (s, i) {
-        return { n: i + 1, t: s[0], when: s[1], dot: i === 0 ? 'var(--cobalt)' : 'var(--sky-deep)', weight: i === 0 ? 700 : 500 };
-      })
+        var done = sel.current ? 1 : (st.signed ? 2 : 0), on = i < done || i === done;
+        return { n: i + 1, t: s[0], when: s[1], dot: on ? 'var(--cobalt)' : 'var(--sky-deep)', dotInk: on ? 'var(--on-cobalt)' : 'var(--ink)', weight: i === done || (i === 0 && done) ? 700 : 500 };
+      }),
+      signed: st.signed, canUndo: !st.signed, needSign: !sel.current && !st.signed, isDone: !!sel.current || st.signed,
+      signText: 'By signing, you ask ' + sel.name + ' for car insurance at ' + eur(sel.year) + ' a year from 2 Jan. Your car stays covered the whole time.',
+      sign: function () { self.setState({ signed: true }); }
     };
   }
 }

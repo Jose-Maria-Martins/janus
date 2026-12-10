@@ -89,7 +89,7 @@ export function Main() {
         </div>
         <div style={{ margin: "8px -8px 0", display: "grid", gap: "2px" }}>
           {vals.policies.map((p: any, _k: number) => (
-            <Link key={_k} to="/policies" className="row an-up" style={{ display: "flex", alignItems: "center", gap: "14px", padding: "10px 8px", borderRadius: "16px", color: "var(--ink)", textDecoration: "none", animationDelay: p.delay }}>
+            <Link key={_k} to={p.href} className="row an-up" style={{ display: "flex", alignItems: "center", gap: "14px", padding: "10px 8px", borderRadius: "16px", color: "var(--ink)", textDecoration: "none", animationDelay: p.delay }}>
               <span style={{ width: "48px", height: "48px", borderRadius: "16px", background: p.tileBg, color: p.tileInk, display: "grid", placeItems: "center" }}>
                 <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <path d={p.d} />

@@ -8,7 +8,7 @@ export class Logic extends DCLogic {
   constructor(props) {
     super(props);
     var self = this, hash = function () { return typeof location !== 'undefined' && location.hash === '#chat'; };
-    this.state = { period: 'm', done: [], q: 0, chat: hash() };
+    this.state = { period: 'm', done: [], q: 1, n: 0, asked: null, chat: hash() };
     if (typeof window !== 'undefined') window.addEventListener('hashchange', function () { if (hash()) self.setState({ chat: true }); });
   }
   renderVals() {
@@ -27,17 +27,45 @@ export class Logic extends DCLogic {
     var left = all.filter(function (f) { return st.done.indexOf(f.id) < 0; });
     var n = left.length;
     var policies = [
-      { m: 38, name: 'Car', sub: 'Fidelidade, renews 2 Jan', flag: 'Up €54', tileBg: 'var(--cobalt-soft)', tileInk: 'var(--link)', d: 'M3 13l2-6h14l2 6v5H3zM3 13h18M7 18v2M17 18v2' },
-      { m: 4, name: 'Travel', sub: 'Allianz, renews 15 Feb', flag: 'Paying twice', tileBg: 'var(--sky-soft)', tileInk: 'var(--sky-deep)', d: 'M2 16l20-8-6 13-4-6zM12 15l-2 5' },
-      { m: 9, name: 'Home contents', sub: 'Tranquilidade, renews 1 Mar', flag: '', tileBg: 'var(--success-soft)', tileInk: 'var(--success-ink)', d: 'M3 10.5 12 3l9 7.5V20H3zM9 20v-6h6v6' },
-      { m: 32, name: 'Health', sub: 'Médis, renews 1 Jun', flag: '', tileBg: 'var(--cobalt-tint)', tileInk: 'var(--ink)', d: 'M12 20s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z' }
+      { m: 38, name: 'Car', href: '/policies#car', sub: 'Fidelidade, renews 2 Jan', flag: 'Up €54', tileBg: 'var(--cobalt-soft)', tileInk: 'var(--link)', d: 'M3 13l2-6h14l2 6v5H3zM3 13h18M7 18v2M17 18v2' },
+      { m: 4, name: 'Travel', href: '/policies#travel', sub: 'Allianz, renews 15 Feb', flag: 'Paying twice', tileBg: 'var(--sky-soft)', tileInk: 'var(--sky-deep)', d: 'M2 16l20-8-6 13-4-6zM12 15l-2 5' },
+      { m: 9, name: 'Home contents', href: '/policies#home', sub: 'Tranquilidade, renews 1 Mar', flag: '', tileBg: 'var(--success-soft)', tileInk: 'var(--success-ink)', d: 'M3 10.5 12 3l9 7.5V20H3zM9 20v-6h6v6' },
+      { m: 32, name: 'Health', href: '/policies#health', sub: 'Médis, renews 1 Jun', flag: '', tileBg: 'var(--cobalt-tint)', tileInk: 'var(--ink)', d: 'M12 20s-7-4.5-9-9a5 5 0 0 1 9-3 5 5 0 0 1 9 3c-2 4.5-9 9-9 9z' }
     ];
     var qs = [
-      { short: 'Broken car window?', q: 'Am I covered if someone breaks my car window?', badge: 'Covered', tone: 'covered', answer: "Yes. Broken glass is covered and you don't pay a deductible.", clause: 'Fidelidade car policy, Art. 9: Broken glass' },
-      { short: 'Dentist?', q: 'Does my health insurance cover the dentist?', badge: 'In part', tone: 'info', answer: 'Check-ups only, at 20% off in the Médis network. Treatment is not included.', clause: 'Médis health policy, Art. 5.2: Dental care' },
-      { short: 'Laptop stolen at home?', q: 'If my laptop is stolen at home, who pays?', badge: 'Covered', tone: 'covered', answer: 'Your contents policy pays up to €2,500 per item. You pay the first €150.', clause: 'Tranquilidade contents policy, Art. 3.4: Theft' }
+      { label: 'Bike stolen outside?', q: 'Is my bike covered if it gets stolen in the street?', badge: 'Not covered', tone: 'danger', a: "Your contents policy only covers your bike at home. Stolen in the street, you'd pay.", clause: 'Tranquilidade contents policy, Art. 3.2: Items away from home', policy: '/policies#home', cta: 'Cover your bike from €3 a month', href: '/buy/bike', keys: ['bike', 'bicycle'] },
+      { label: 'Broken car window?', q: 'What if someone breaks my car window?', badge: 'Covered', tone: 'covered', a: "Yes, and you don't pay a deductible.", clause: 'Fidelidade car policy, Art. 9: Broken glass', policy: '/policies#car', keys: ['window', 'glass', 'windscreen', 'windshield'] },
+      { label: 'Dentist?', q: 'Does my health insurance cover the dentist?', badge: 'In part', tone: 'info', a: 'Check-ups only, at 20% off in the Médis network. Treatment is not included.', clause: 'Médis health policy, Art. 5.2: Dental care', policy: '/policies#health', keys: ['dentist', 'dental', 'teeth', 'tooth'] },
+      { label: 'What renews next?', q: 'What renews next?', badge: '2 Jan', tone: 'info', a: 'Your car insurance. It goes up €54 a year, but Ageas has the same cover for €78 less.', clause: 'Fidelidade car policy, Particular terms', policy: '/policies#car', cta: 'Compare offers', href: '/compare', keys: ['renew', 'expire', 'cheaper'] },
+      { label: 'Laptop stolen at home?', q: 'If my laptop is stolen at home, who pays?', badge: 'Covered', tone: 'covered', a: 'Your contents policy pays up to €2,500 per item. You pay the first €150.', clause: 'Tranquilidade contents policy, Art. 3.4: Theft', policy: '/policies#home', keys: ['laptop', 'computer', 'burglar', 'break-in', 'broke in', 'robbed', 'stolen', 'theft', 'steal', 'stole'] },
+      { badge: 'Not covered', tone: 'danger', a: "Your car policy doesn't cover theft. That needs an extra cover.", clause: 'Fidelidade car policy, Art. 6: Optional cover', policy: '/policies#car', keys: ['car+stol', 'car+theft', 'car+steal'] },
+      { badge: 'In part', tone: 'info', a: "If it's stolen at home, your contents policy pays. If it breaks, or it's stolen outside, none of your policies pays.", clause: 'Tranquilidade contents policy, Art. 3.4: Theft', policy: '/policies#home', keys: ['phone', 'mobile'] },
+      { badge: 'In part', tone: 'info', a: 'Damage to the other car and to people is covered, up to €6,450,000. Repairs to your own car are not.', clause: 'Fidelidade car policy, Art. 4: Third-party liability', policy: '/policies#car', keys: ['accident', 'crash', 'collision', 'bumped'] },
+      { badge: 'Covered', tone: 'covered', a: 'Your contents policy pays for your things damaged by water. You pay the first €150.', clause: 'Tranquilidade contents policy, Art. 3.1: Water damage', policy: '/policies#home', keys: ['water', 'leak', 'flood', 'pipe'] },
+      { badge: 'Paying twice', tone: 'danger', a: 'Your Allianz travel policy and your Visa card cover the same trips, so you pay twice.', clause: 'Allianz travel policy, Art. 2: What is covered', policy: '/policies#travel', cta: 'See why', href: '/buy', keys: ['travel', 'trip', 'abroad', 'holiday', 'vacation', 'flight', 'luggage', 'visa'] },
+      { badge: 'Covered', tone: 'covered', a: 'Yes. Doctors and hospital stays in the Médis network are covered. You pay €15 a visit.', clause: 'Médis health policy, Art. 3: Doctors and hospitals', policy: '/policies#health', keys: ['doctor', 'hospital', 'sick', 'surgery', 'emergency', 'medical', 'physio'] },
+      { q: "I'd like to talk to a person", badge: 'A person', tone: 'neutral', a: 'Sure. Rita, from our team, will reply here within the hour on working days.' },
+      { badge: 'Not in your policies', tone: 'neutral', a: "I couldn't find this in your 4 policies, and I won't guess. Someone from our team will check and reply here within a day." }
     ];
-    var a = qs[st.q];
+    var HUMAN = 11, NONE = 12, ORDER = [0, 5, 1, 2, 3, 6, 7, 8, 9, 10, 4];
+    function match(t) {
+      t = t.toLowerCase();
+      for (var i = 0; i < ORDER.length; i++) {
+        var keys = qs[ORDER[i]].keys;
+        for (var j = 0; j < keys.length; j++) {
+          if (keys[j].split('+').every(function (w) { return t.indexOf(w) >= 0; })) return ORDER[i];
+        }
+      }
+      return NONE;
+    }
+    function send(e) {
+      e.preventDefault();
+      var input = e.currentTarget.querySelector('input'), t = input.value.trim();
+      if (!t) return;
+      input.value = '';
+      self.setState({ q: match(t), asked: t, n: st.n + 1 });
+    }
+    var x = qs[st.q];
     return {
       pillSize: 40, fabSize: 44, no: false,
       chatOpen: !!st.chat, chatClosed: !st.chat,
@@ -61,10 +89,11 @@ export class Logic extends DCLogic {
       payments: [['1', 'Jan', 'Médis health', 32], ['2', 'Jan', 'Car, new price', 42.5], ['8', 'Jan', 'Home contents', 9]].map(function (p) {
         return { day: p[0], month: p[1], name: p[2], amount: eur(p[3]) };
       }),
-      a: { q: a.q, badge: a.badge, badgeClass: 'sg-badge sg-badge-' + a.tone, answer: a.answer, clause: a.clause },
-      questions: qs.map(function (x, k) {
-        var on = k === st.q;
-        return { short: x.short, pressed: on ? 'true' : 'false', bg: on ? 'var(--cobalt)' : 'var(--surface)', color: on ? 'var(--on-cobalt)' : 'var(--ink)', ring: on ? 'none' : 'inset 0 0 0 1px var(--line)', pick: function () { self.setState({ q: k }); } };
+      a: { q: st.asked || x.q, answer: x.a, badge: x.badge, badgeClass: 'sg-badge sg-badge-' + x.tone, clause: x.clause || '', hasClause: !!x.clause, policy: x.policy || '#', hasCta: !!x.cta, cta: x.cta || '', href: x.href || '#' },
+      send: send,
+      questions: [1, 2, 4].map(function (k) {
+        var on = k === st.q && !st.asked;
+        return { short: qs[k].label, pressed: on ? 'true' : 'false', bg: on ? 'var(--cobalt)' : 'var(--surface)', color: on ? 'var(--on-cobalt)' : 'var(--ink)', ring: on ? 'none' : 'inset 0 0 0 1px var(--line)', pick: function () { self.setState({ q: k, asked: null }); } };
       })
     };
   }

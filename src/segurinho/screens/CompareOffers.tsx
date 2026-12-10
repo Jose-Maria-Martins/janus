@@ -102,9 +102,27 @@ export function CompareOffers() {
                 </li>
               ))}
             </ol>
+            {vals.needSign ? (
+              <>
+                <p style={{ margin: "18px 0 0", padding: "14px", borderRadius: "16px", background: "var(--surface-cloud)", fontSize: "14px", lineHeight: "20px", color: "var(--ink-body)" }}>{vals.signText}</p>
+              </>
+            ) : null}
             <div style={{ display: "flex", gap: "10px", marginTop: "22px" }}>
-              <button type="button" onClick={vals.undo} className="sg-btn sg-btn-secondary" style={{ height: "52px", justifyContent: "center" }}>Undo</button>
-              <Link to="/" className="sg-btn sg-btn-primary" style={{ flexGrow: "1", height: "52px", justifyContent: "center", fontSize: "16px", textDecoration: "none" }}>Back to home</Link>
+              {vals.canUndo ? (
+                <>
+                  <button type="button" onClick={vals.undo} className="sg-btn sg-btn-secondary" style={{ height: "52px", justifyContent: "center" }}>Undo</button>
+                </>
+              ) : null}
+              {vals.needSign ? (
+                <>
+                  <button type="button" onClick={vals.sign} className="sg-btn sg-btn-primary" style={{ flexGrow: "1", height: "52px", justifyContent: "center", fontSize: "16px" }}>Sign and switch</button>
+                </>
+              ) : null}
+              {vals.isDone ? (
+                <>
+                  <Link to="/" className="sg-btn sg-btn-primary" style={{ flexGrow: "1", height: "52px", justifyContent: "center", fontSize: "16px", textDecoration: "none" }}>Back to home</Link>
+                </>
+              ) : null}
             </div>
           </div>
         </>

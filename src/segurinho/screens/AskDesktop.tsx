@@ -24,7 +24,7 @@ export function AskDesktop() {
                   <h1 style={{ margin: "0", font: "700 22px/1.3 var(--font-display)" }}>Ask anything</h1>
                   <p style={{ margin: "0", fontSize: "14px", lineHeight: "20px", color: "var(--ink-muted)" }}>Answers from your 4 policies, with the clause</p>
                 </div>
-                <Link to="/ask" className="sg-btn sg-btn-secondary sg-btn-sm" style={{ position: "relative", textDecoration: "none" }}>Talk to a person</Link>
+                <button type="button" onClick={vals.talk} className="sg-btn sg-btn-secondary sg-btn-sm" style={{ position: "relative" }}>Talk to a person</button>
               </header>
               <div style={{ flexGrow: "1", display: "flex", flexDirection: "column", gap: "16px", padding: "28px 28px 0" }}>
                 <div className="an-up" style={{ display: "flex", gap: "12px", alignItems: "flex-end" }}>
@@ -41,14 +41,16 @@ export function AskDesktop() {
                           <span className={vals.x.badgeClass}>{vals.x.badge}</span>
                           {' '}
                           <p style={{ margin: "8px 0 0", fontSize: "16px", lineHeight: "24px" }}>{vals.x.a}</p>
-                          {' '}
-                          <Link to="/policies" style={{ display: "flex", gap: "6px", marginTop: "12px", paddingTop: "12px", borderTop: "1px solid var(--line)", fontSize: "14px", lineHeight: "20px", textDecoration: "none" }}>
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ marginTop: "2px" }}>
-                              <path d="M14 3H6v18h12V7zM14 3v4h4M9 13h6M9 17h6" />
-                            </svg>
-                            {vals.x.clause}
-                          </Link>
-                          {' '}
+                          {vals.x.hasClause ? (
+                            <>
+                              <Link to={vals.x.policy} style={{ display: "flex", gap: "6px", marginTop: "12px", paddingTop: "12px", borderTop: "1px solid var(--line)", fontSize: "14px", lineHeight: "20px", textDecoration: "none" }}>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ marginTop: "2px" }}>
+                                  <path d="M14 3H6v18h12V7zM14 3v4h4M9 13h6M9 17h6" />
+                                </svg>
+                                {vals.x.clause}
+                              </Link>
+                            </>
+                          ) : null}
                           {vals.x.hasCta ? (
                             <>
                               <Link to={vals.x.href} className="sg-btn sg-btn-primary sg-btn-sm" style={{ marginTop: "14px", textDecoration: "none" }}>{vals.x.cta}</Link>
@@ -75,14 +77,16 @@ export function AskDesktop() {
                           <span className={vals.x.badgeClass}>{vals.x.badge}</span>
                           {' '}
                           <p style={{ margin: "8px 0 0", fontSize: "16px", lineHeight: "24px" }}>{vals.x.a}</p>
-                          {' '}
-                          <Link to="/policies" style={{ display: "flex", gap: "6px", marginTop: "12px", paddingTop: "12px", borderTop: "1px solid var(--line)", fontSize: "14px", lineHeight: "20px", textDecoration: "none" }}>
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ marginTop: "2px" }}>
-                              <path d="M14 3H6v18h12V7zM14 3v4h4M9 13h6M9 17h6" />
-                            </svg>
-                            {vals.x.clause}
-                          </Link>
-                          {' '}
+                          {vals.x.hasClause ? (
+                            <>
+                              <Link to={vals.x.policy} style={{ display: "flex", gap: "6px", marginTop: "12px", paddingTop: "12px", borderTop: "1px solid var(--line)", fontSize: "14px", lineHeight: "20px", textDecoration: "none" }}>
+                                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ marginTop: "2px" }}>
+                                  <path d="M14 3H6v18h12V7zM14 3v4h4M9 13h6M9 17h6" />
+                                </svg>
+                                {vals.x.clause}
+                              </Link>
+                            </>
+                          ) : null}
                           {vals.x.hasCta ? (
                             <>
                               <Link to={vals.x.href} className="sg-btn sg-btn-primary sg-btn-sm" style={{ marginTop: "14px", textDecoration: "none" }}>{vals.x.cta}</Link>
@@ -100,10 +104,10 @@ export function AskDesktop() {
                     <button key={_k} type="button" aria-pressed={c.pressed} onClick={c.pick} style={{ height: "40px", padding: "0 16px", border: "0", borderRadius: "9999px", background: c.bg, color: c.color, fontSize: "14px", fontWeight: "600", whiteSpace: "nowrap" }}>{c.label}</button>
                   ))}
                 </div>
-                <form style={{ display: "flex", alignItems: "center", gap: "8px", margin: "0", padding: "6px 6px 6px 20px", borderRadius: "9999px", background: "var(--surface)", boxShadow: "inset 0 0 0 1px var(--line-strong), 0 6px 18px rgba(11,19,43,0.06)" }}>
+                <form onSubmit={vals.send} style={{ display: "flex", alignItems: "center", gap: "8px", margin: "0", padding: "6px 6px 6px 20px", borderRadius: "9999px", background: "var(--surface)", boxShadow: "inset 0 0 0 1px var(--line-strong), 0 6px 18px rgba(11,19,43,0.06)" }}>
                   <label htmlFor="ask-q" style={{ position: "absolute", width: "1px", height: "1px", overflow: "hidden", clip: "rect(0 0 0 0)" }}>Your question</label>
-                  <input id="ask-q" placeholder="Am I covered if…" style={{ flexGrow: "1", minWidth: "0", border: "0", background: "transparent", font: "400 16px/24px var(--font-text)", color: "var(--ink)", outline: "none" }} />
-                  <button type="button" aria-label="Send" style={{ width: "44px", height: "44px", borderRadius: "9999px", border: "0", background: "var(--cobalt)", color: "var(--on-cobalt)", display: "grid", placeItems: "center" }}>
+                  <input id="ask-q" autoComplete="off" enterKeyHint="send" placeholder="Am I covered if…" style={{ flexGrow: "1", minWidth: "0", border: "0", background: "transparent", font: "400 16px/24px var(--font-text)", color: "var(--ink)", outline: "none" }} />
+                  <button type="submit" aria-label="Send" style={{ width: "44px", height: "44px", borderRadius: "9999px", border: "0", background: "var(--cobalt)", color: "var(--on-cobalt)", display: "grid", placeItems: "center" }}>
                     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                       <path d="M12 19V5M6 11l6-6 6 6" />
                     </svg>
