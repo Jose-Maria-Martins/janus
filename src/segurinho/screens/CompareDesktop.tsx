@@ -106,7 +106,11 @@ export function CompareDesktop() {
                 <div className="an-pop" style={{ padding: "24px", borderRadius: "24px", background: "var(--sky-soft)" }}>
                   <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "12px" }}>
                     <p style={{ margin: "0", font: "700 18px/1.3 var(--font-display)" }}>{vals.switchTitle}</p>
-                    <button type="button" onClick={vals.undo} className="sg-btn sg-btn-ghost sg-btn-sm">Undo</button>
+                    {vals.canUndo ? (
+                      <>
+                        <button type="button" onClick={vals.undo} className="sg-btn sg-btn-ghost sg-btn-sm">Undo</button>
+                      </>
+                    ) : null}
                   </div>
                   <ol style={{ listStyle: "none", margin: "18px 0 0", padding: "0", display: "grid", gap: "14px" }}>
                     {vals.steps.map((s: any, _k: number) => (
@@ -120,6 +124,17 @@ export function CompareDesktop() {
                       </li>
                     ))}
                   </ol>
+                  {vals.needSign ? (
+                    <>
+                      <p style={{ margin: "18px 0 0", padding: "14px", borderRadius: "16px", background: "var(--surface)", fontSize: "14px", lineHeight: "20px", color: "var(--ink-body)" }}>{vals.signText}</p>
+                      <button type="button" onClick={vals.sign} className="sg-btn sg-btn-primary" style={{ marginTop: "14px", width: "100%", height: "48px", justifyContent: "center" }}>Sign and switch</button>
+                    </>
+                  ) : null}
+                  {vals.isDone ? (
+                    <>
+                      <Link to="/" className="sg-btn sg-btn-secondary" style={{ marginTop: "18px", width: "100%", height: "48px", justifyContent: "center", textDecoration: "none" }}>Back to home</Link>
+                    </>
+                  ) : null}
                 </div>
               </>
             ) : null}
