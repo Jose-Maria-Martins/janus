@@ -18,6 +18,11 @@ export function PolicyDetail() {
           </Link>
           <span style={{ fontSize: "13px", color: "var(--on-cobalt-muted)" }}>{vals.pol.num}</span>
         </header>
+        <nav aria-label="Your policies" style={{ position: "relative", display: "flex", gap: "8px", marginTop: "16px" }}>
+          {vals.others.map((o: any, _k: number) => (
+            <Link key={_k} to={o.href} aria-current={o.current} style={{ height: "32px", padding: "0 14px", borderRadius: "9999px", display: "inline-flex", alignItems: "center", fontSize: "14px", fontWeight: "600", textDecoration: "none", background: o.bg, color: o.color }}>{o.label}</Link>
+          ))}
+        </nav>
         <div style={{ position: "relative", display: "flex", alignItems: "center", gap: "14px", marginTop: "20px" }}>
           <span aria-hidden="true" style={{ width: "52px", height: "52px", borderRadius: "16px", background: vals.pol.tileBg, color: "var(--white)", boxShadow: "0 0 0 2px rgba(255,255,255,0.9)", display: "grid", placeItems: "center", overflow: "hidden" }}>
             {vals.pol.hasLogo ? (
