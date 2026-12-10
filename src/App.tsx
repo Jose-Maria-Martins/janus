@@ -64,7 +64,7 @@ export default function App() {
         <Route path="ask" element={<Pick phone={Ask} desktop={AskDesktop} />} />
         <Route path="claims" element={<Pick phone={Claims} desktop={ClaimsDesktop} />} />
         <Route path="claims/new" element={<Pick phone={ReportCovered} desktop={ReportCoveredDesktop} />} />
-        <Route path="claims/:id" element={<Pick phone={ClaimDetail} desktop={ClaimDetailDesktop} />} />
+        <Route path="claims/:id" element={<Pick phone={ClaimDetail} desktop={ClaimDetailDesktop} byHash />} />
         <Route path="profile" element={<Pick phone={Profile} desktop={ProfileDesktop} />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>

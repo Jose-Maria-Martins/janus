@@ -33,7 +33,7 @@ details[open] .chev{transform:rotate(180deg)}
 @media (prefers-reduced-motion: reduce){.an-up,.an-grow,.an-pulse,.an-glow,.an-fill{animation:none}.chev{transition:none}}
 </style>
 </helmet>
-<div style="width: 390px; height: 960px; overflow: hidden; background: var(--surface); color: var(--ink); font-family: var(--font-text);">
+<div style="width: 390px; height: 1200px; overflow: hidden; background: var(--surface); color: var(--ink); font-family: var(--font-text);">
 
   <section style="position: relative; overflow: hidden; padding: 16px 20px 24px; border-radius: 0 0 32px 32px; background: var(--cobalt); color: var(--on-cobalt);">
     <div aria-hidden="true" class="an-glow" style="position: absolute; top: -120px; right: -100px; width: 300px; height: 300px; border-radius: 9999px; background: var(--sky); opacity: 0.5; filter: blur(70px);"></div>
@@ -41,33 +41,75 @@ details[open] .chev{transform:rotate(180deg)}
       <a href="Claims.dc.html" aria-label="Back" style="width: 44px; height: 44px; border-radius: 9999px; background: rgba(255,255,255,0.16); color: var(--on-cobalt); display: grid; place-items: center;">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>
       </a>
-      <span style="font-size: 13px; color: var(--on-cobalt-muted);">SIN-2026-08841</span>
+      <span style="font-size: 13px; color: var(--on-cobalt-muted);">{{cl.num}}</span>
     </header>
-    <p style="position: relative; margin: 18px 0 0; font-size: 14px; line-height: 20px; color: var(--on-cobalt-muted);">Tranquilidade home contents</p>
-    <h1 style="position: relative; margin: 4px 0 0; font: 700 26px/1.2 var(--font-display); letter-spacing: -0.01em;">Water leak from upstairs</h1>
+    <p style="position: relative; margin: 18px 0 0; font-size: 14px; line-height: 20px; color: var(--on-cobalt-muted);">{{cl.policy}}</p>
+    <h1 style="position: relative; margin: 4px 0 0; font: 700 26px/1.2 var(--font-display); letter-spacing: -0.01em;">{{cl.title}}</h1>
 
     <div class="an-up" style="position: relative; margin-top: 18px; padding: 14px; border-radius: 18px; background: var(--surface); color: var(--ink); display: flex; align-items: center; gap: 14px; animation-delay: .1s;">
-      <span style="text-align: center; width: 48px; padding: 6px 0; border-radius: 12px; background: var(--cobalt-soft); color: var(--link);">
-        <span style="display: block; font: 800 22px/1 var(--font-display);">5</span>
-        <span style="display: block; margin-top: 2px; font-size: 11px; font-weight: 700;">DEC</span>
+      <span style="text-align: center; width: 48px; padding: 6px 0; border-radius: 12px; background: {{boxBg}}; color: {{boxInk}};">
+        <span style="display: block; font: 800 22px/1 var(--font-display);">{{cl.day}}</span>
+        <span style="display: block; margin-top: 2px; font-size: 11px; font-weight: 700;">{{cl.mon}}</span>
       </span>
-      <span style="flex-grow: 1; min-width: 0;"><span style="display: block; font-size: 13px; line-height: 18px; color: var(--ink-muted)">Next</span>
-        <span style="display: block; font-size: 15px; line-height: 21px; font-weight: 700">Assessor visit, 9:00 -13:00</span>
+      <span style="flex-grow: 1; min-width: 0;"><span style="display: block; font-size: 13px; line-height: 18px; color: var(--ink-muted)">{{cl.nextLabel}}</span>
+        <span style="display: block; font-size: 15px; line-height: 21px; font-weight: 700">{{cl.next}}</span>
       </span>
-      <button type="button" aria-label="Add to calendar" aria-pressed="{{calPressed}}" onClick="{{toggleCal}}" class="{{calClass}}">{{calLabel}}</button>
+      <sc-if value="{{hasCal}}" hint-placeholder-val="{{true}}">
+        <button type="button" aria-label="Add to calendar" aria-pressed="{{calPressed}}" onClick="{{toggleCal}}" class="{{calClass}}">{{calLabel}}</button>
+      </sc-if>
     </div>
   </section>
+  <sc-if value="{{showScan}}" hint-placeholder-val="{{false}}">
+    <section aria-labelledby="scan" class="an-up" style="margin: 20px 16px 0; padding: 18px; border-radius: 22px; background: var(--cobalt-soft);">
+      <h2 id="scan" style="margin: 0; font: 700 18px/1.3 var(--font-display);">Scan your documents</h2>
+      <p style="margin: 4px 0 0; font-size: 14px; line-height: 20px; color: var(--ink-muted);">The police report and your photos. We read them, fill in the claim and send it to Fidelidade for you.</p>
+      <sc-if value="{{hasFiles}}" hint-placeholder-val="{{false}}">
+        <ul aria-live="polite" style="list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 12px;">
+          <sc-for list="{{files}}" as="f" hint-placeholder-count="3">
+            <li class="an-up" style="display: flex; align-items: center; gap: 12px;">
+              <span style="width: 36px; height: 36px; flex: none; border-radius: 12px; background: {{f.tileBg}}; color: {{f.tileInk}}; display: grid; place-items: center;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{f.d}}"></path></svg>
+              </span>
+              <span style="flex-grow: 1; min-width: 0;">
+                <span style="display: block; font-size: 15px; line-height: 21px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;">{{f.name}}</span>
+                <span style="display: block; font-size: 13px; line-height: 18px; color: {{f.statusInk}};">{{f.status}}</span>
+              </span>
+            </li>
+          </sc-for>
+        </ul>
+      </sc-if>
+      <div style="display: grid; gap: 6px; margin-top: 14px;">
+        <sc-if value="{{showPick}}" hint-placeholder-val="{{true}}">
+          <label class="sg-btn sg-btn-primary" style="position: relative; height: 52px; justify-content: center; font-size: 16px; cursor: pointer;">Scan or choose files<input type="file" multiple accept="application/pdf,image/*" onChange="{{pickFiles}}" style="position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden;"></label>
+          <button type="button" onClick="{{useSamples}}" class="sg-btn sg-btn-ghost sg-btn-sm" style="justify-content: center;">No files at hand? Use sample files</button>
+        </sc-if>
+        <sc-if value="{{reading}}" hint-placeholder-val="{{false}}">
+          <button type="button" disabled class="sg-btn sg-btn-primary" style="height: 52px; justify-content: center; font-size: 16px;">Reading your files…</button>
+        </sc-if>
+        <sc-if value="{{allRead}}" hint-placeholder-val="{{false}}">
+          <button type="button" onClick="{{send}}" class="sg-btn sg-btn-primary" style="height: 52px; justify-content: center; font-size: 16px;">{{sendLabel}}</button>
+          <label class="sg-btn sg-btn-ghost" style="position: relative; justify-content: center; cursor: pointer;">Add more files<input type="file" multiple accept="application/pdf,image/*" onChange="{{pickFiles}}" style="position: absolute; width: 1px; height: 1px; opacity: 0; overflow: hidden;"></label>
+        </sc-if>
+      </div>
+    </section>
+  </sc-if>
+  <sc-if value="{{sent}}" hint-placeholder-val="{{false}}">
+    <div role="status" class="an-up" style="margin: 20px 16px 0; padding: 14px 16px; border-radius: 18px; background: var(--success-soft); color: var(--success-ink); display: flex; gap: 12px; align-items: flex-start;">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex: none;"><path d="M5 12.5l4.5 4.5L19 7"></path></svg>
+      <span style="font-size: 14px; line-height: 20px;"><strong style="display: block; font-size: 15px;">Sent to Fidelidade</strong>{{sentText}}</span>
+    </div>
+  </sc-if>
 
   <section aria-label="Money" style="padding: 22px 20px 0;">
     <div style="display: flex; justify-content: space-between; align-items: baseline;">
-      <span style="font-size: 15px; font-weight: 700;">Tranquilidade pays €1,050</span>
-      <span style="font-size: 14px; color: var(--ink-muted);">of €1,200</span>
+      <span style="font-size: 15px; font-weight: 700;">{{cl.pays}}</span>
+      <span style="font-size: 14px; color: var(--ink-muted);">{{cl.of}}</span>
     </div>
     <div aria-hidden="true" style="display: flex; gap: 3px; height: 10px; margin-top: 10px; border-radius: 9999px; overflow: hidden; background: var(--surface-cloud);">
-      <span class="an-fill" style="width: 87.5%; background: var(--cobalt); border-radius: 9999px 0 0 9999px;"></span>
+      <span class="an-fill" style="width: {{cl.pct}}; background: var(--cobalt); border-radius: 9999px 0 0 9999px;"></span>
       <span style="flex-grow: 1; background: var(--line-strong);"></span>
     </div>
-    <p style="margin: 8px 0 0; font-size: 13px; line-height: 18px; color: var(--ink-muted);">You pay the first €150. Estimate, until the assessor confirms.</p>
+    <p style="margin: 8px 0 0; font-size: 13px; line-height: 18px; color: var(--ink-muted);">{{cl.note}}</p>
   </section>
 
   <section style="padding: 24px 20px 0;">
@@ -97,7 +139,7 @@ details[open] .chev{transform:rotate(180deg)}
       What happened
       <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg>
     </summary>
-    <p style="margin: 0; padding: 0 16px 14px; font-size: 14px; line-height: 21px; color: var(--ink-body);">A pipe burst in the flat upstairs on 17 Nov. Water stained the living-room ceiling and damaged the sofa and a rug. Home in Arroios, Lisbon.</p>
+    <p style="margin: 0; padding: 0 16px 14px; font-size: 14px; line-height: 21px; color: var(--ink-body);">{{cl.what}}</p>
   </details>
 
   <a href="Ask.dc.html" style="display: flex; align-items: center; gap: 12px; margin: 14px 20px 0; padding: 12px 14px; border-radius: 16px; box-shadow: inset 0 0 0 1px var(--line); color: var(--ink); text-decoration: none;">
@@ -112,16 +154,102 @@ details[open] .chev{transform:rotate(180deg)}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":960}}'>
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { cal: false }; }
+  constructor(props) { super(props); this.state = { cal: false, files: [], sent: false }; }
   renderVals() {
     var self = this, st = this.state;
-    var steps = [
-      { label: 'Reported', date: '18 Nov 2026', state: 'done' },
-      { label: 'Tranquilidade confirmed cover', date: '20 Nov 2026', state: 'done' },
-      { label: 'Assessor visit', date: '5 Dec, 9:00–13:00', state: 'now' },
-      { label: 'Payment', date: 'Usually 10 days later', state: 'next' }
-    ];
+    var MON = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+    var now = new Date(), soon = new Date(now.getTime() + 2 * 864e5);
+    var CLAIMS = {
+      window: {
+        policy: 'Fidelidade car', num: 'FID-2026-31207', title: 'Smashed car window',
+        day: now.getDate(), mon: MON[now.getMonth()], nextLabel: 'Your turn', next: 'Scan the police report and photos',
+        pays: 'Fidelidade pays the glass', of: 'about €380', pct: '100%', note: 'Glass is covered with no deductible, so you pay nothing.',
+        steps: [['Reported', 'Today', 'done'], ['Scan the police report and photos', 'You, here in the app', 'now'], ['We send it to Fidelidade', 'Straight after', 'next'], ['Glass fixed and paid', 'Usually within a week', 'next']],
+        what: 'Your car window was smashed while the car was parked on the street in Arroios, Lisbon.'
+      },
+      leak: {
+        policy: 'Tranquilidade home contents', num: 'SIN-2026-08841', title: 'Water leak from upstairs', cal: true,
+        day: 15, mon: 'DEC', nextLabel: 'Next', next: 'Assessor visit, 9:00–13:00',
+        pays: 'Tranquilidade pays €1,050', of: 'of €1,200', pct: '87.5%', note: 'You pay the first €150. Estimate, until the assessor confirms.',
+        steps: [['Reported', '18 Nov 2026', 'done'], ['Tranquilidade confirmed cover', '20 Nov 2026', 'done'], ['Assessor visit', '15 Dec, 9:00–13:00', 'now'], ['Payment', 'Usually 10 days later', 'next']],
+        what: 'A pipe burst in the flat upstairs on 17 Nov. Water stained the living-room ceiling and damaged the sofa and a rug. Home in Arroios, Lisbon.'
+      },
+      physio: {
+        policy: 'Médis health', num: 'MED-2026-55102', title: 'Physiotherapy, 8 sessions',
+        day: 14, mon: 'DEC', nextLabel: 'Next', next: 'Médis decides on your refund',
+        pays: 'Médis pays back €256', of: 'of €320', pct: '80%', note: 'Your plan pays back 80% of each session. Estimate, until Médis confirms.',
+        steps: [['Receipts and prescription sent', '2 Dec 2026', 'done'], ['Médis checks', 'Usually 10 days', 'now'], ['Refund to your bank', 'Usually 3 days later', 'next']],
+        what: 'Eight sessions for lower back pain at a clinic in Alvalade, prescribed by your doctor in November.'
+      },
+      windscreen: {
+        closed: true, policy: 'Fidelidade car', num: 'FID-2026-18433', title: 'Broken windscreen',
+        day: 14, mon: 'OCT', nextLabel: 'Closed', next: 'Paid in 6 days, €0 for you',
+        pays: 'Fidelidade paid €540', of: 'of €540', pct: '100%', note: 'Glass has no deductible on your policy, so you paid nothing.',
+        steps: [['Reported', '8 Oct 2026'], ['Fidelidade confirmed cover', '9 Oct 2026'], ['Windscreen replaced', '12 Oct 2026'], ['Paid to the garage', '14 Oct 2026']],
+        what: 'A stone thrown up by a lorry cracked the windscreen on the A1 near Santarém.'
+      },
+      dentist: {
+        closed: true, policy: 'Médis health', num: 'MED-2026-41877', title: 'Dentist, filling',
+        day: 6, mon: 'NOV', nextLabel: 'Closed', next: 'Paid back in 3 days',
+        pays: 'Médis paid back €68', of: 'of €85', pct: '80%', note: 'You paid €17, the part your plan does not cover.',
+        steps: [['Receipt sent', '3 Nov 2026'], ['Médis approved', '5 Nov 2026'], ['Paid to your bank', '6 Nov 2026']],
+        what: 'A filling at your dentist in Saldanha. You sent the receipt as a photo.'
+      },
+      glasses: {
+        closed: true, policy: 'Médis health', num: 'MED-2026-29310', title: 'New glasses',
+        day: 23, mon: 'SEP', nextLabel: 'Closed', next: 'Paid back in 5 days',
+        pays: 'Médis paid back €120', of: 'of €210', pct: '57%', note: 'Your plan pays up to €120 a year for glasses.',
+        steps: [['Receipt and prescription sent', '18 Sep 2026'], ['Médis approved', '22 Sep 2026'], ['Paid to your bank', '23 Sep 2026']],
+        what: 'New glasses after your eye test in September.'
+      },
+      bag: {
+        closed: true, policy: 'Allianz travel', num: 'ALZ-2026-07764', title: 'Delayed bag in Rome',
+        day: 31, mon: 'JUL', nextLabel: 'Closed', next: 'Paid in 9 days',
+        pays: 'Allianz paid €150', of: 'of €150', pct: '100%', note: 'For clothes and toiletries while your bag was missing.',
+        steps: [['Reported', '22 Jul 2026'], ['Receipts sent', '24 Jul 2026'], ['Allianz approved', '29 Jul 2026'], ['Paid to your bank', '31 Jul 2026']],
+        what: 'Your bag reached Rome two days after you did. You bought clothes and toiletries in the meantime.'
+      }
+    };
+    var where = typeof location !== 'undefined' ? location.hash.slice(1) : '';
+    var c = CLAIMS[where] || CLAIMS.leak;
+    var scan = c === CLAIMS.window;
+    if (scan && st.sent) {
+      c = Object.assign({}, c, {
+        day: soon.getDate(), mon: MON[soon.getMonth()], nextLabel: 'Next', next: 'Fidelidade replies',
+        steps: [['Reported', 'Today', 'done'], ['Police report and photos scanned', 'Today', 'done'], ['Sent to Fidelidade', 'Today', 'done'], ['Fidelidade checks and pays the glass', 'Within 2 working days', 'now']]
+      });
+    }
+    var DOC = 'M14 3H6v18h12V7zM14 3v4h4M9 13h6M9 17h6', TICK = 'M5 12.5l4.5 4.5L19 7';
+    function addFiles(names) {
+      var start = self.state.files.length;
+      self.setState({ files: self.state.files.concat(names.map(function (n) { return { name: n, read: false }; })) });
+      names.forEach(function (n, k) {
+        setTimeout(function () {
+          self.setState({ files: self.state.files.map(function (f, i) { return i === start + k ? { name: f.name, read: true } : f; }) });
+        }, 900 + k * 600);
+      });
+    }
+    var files = st.files, reading = files.some(function (f) { return !f.read; });
+    var steps = c.steps.map(function (s) { return { label: s[0], date: s[1], state: s[2] || 'done' }; });
     return {
+      cl: { policy: c.policy, num: c.num, title: c.title, day: String(c.day), mon: c.mon, nextLabel: c.nextLabel, next: c.next, pays: c.pays, of: c.of, pct: c.pct, note: c.note, what: c.what },
+      hasCal: !!c.cal,
+      boxBg: c.closed ? 'var(--success-soft)' : 'var(--cobalt-soft)', boxInk: c.closed ? 'var(--success-ink)' : 'var(--link)',
+      showScan: scan && !st.sent, sent: scan && st.sent,
+      hasFiles: files.length > 0, showPick: !files.length, reading: reading, allRead: files.length > 0 && !reading,
+      sendLabel: 'Send ' + files.length + (files.length === 1 ? ' file' : ' files') + ' to Fidelidade',
+      sentText: 'Claim ' + c.num + ', with ' + files.length + (files.length === 1 ? ' document' : ' documents') + '. Fidelidade replies within 2 working days.',
+      files: files.map(function (f, i) {
+        return { name: f.name, d: f.read ? TICK : DOC, status: f.read ? (i === 0 ? 'Read: police report, PSP Lisboa' : 'Read: photo of the damage') : 'Reading…',
+          tileBg: f.read ? 'var(--success-soft)' : 'var(--surface)', tileInk: f.read ? 'var(--success-ink)' : 'var(--ink-muted)', statusInk: f.read ? 'var(--success-ink)' : 'var(--ink-muted)' };
+      }),
+      pickFiles: function (e) {
+        var list = Array.prototype.slice.call(e.target.files || []);
+        e.target.value = '';
+        if (list.length) addFiles(list.map(function (f) { return f.name; }));
+      },
+      useSamples: function () { addFiles(['police-report-psp.pdf', 'window-close-up.jpg', 'glass-on-seat.jpg']); },
+      send: function () { self.setState({ sent: true }); },
       calPressed: st.cal ? 'true' : 'false',
       calLabel: st.cal ? 'Added' : 'Add',
       calClass: st.cal ? 'sg-btn sg-btn-sm sg-btn-secondary' : 'sg-btn sg-btn-sm sg-btn-primary',
