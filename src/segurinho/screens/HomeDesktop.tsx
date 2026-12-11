@@ -20,7 +20,7 @@ export function HomeDesktop() {
             <div aria-hidden="true" className="an-glow" style={{ position: "absolute", bottom: "-200px", left: "-140px", width: "420px", height: "420px", borderRadius: "9999px", background: "var(--ink)", opacity: "0.35", filter: "blur(80px)", animationDelay: "-6s" }} />
             <div style={{ position: "relative", display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(300px, 100%), 1fr))", gap: "28px", alignItems: "center" }}>
               <div className="an-up">
-                <h1 style={{ margin: "0", font: "700 28px/1.2 var(--font-display)" }}>Hi, Inês</h1>
+                <h1 style={{ margin: "0", font: "700 28px/1.2 var(--font-display)" }}>Hi, Aurelian</h1>
                 <div style={{ display: "flex", alignItems: "center", gap: "12px", marginTop: "28px" }}>
                   <p style={{ margin: "0", fontSize: "15px", lineHeight: "22px", color: "var(--on-cobalt-muted)" }}>{vals.totalLabel}</p>
                   <div role="group" aria-label="Show per" style={{ display: "flex", padding: "3px", borderRadius: "9999px", background: "rgba(255,255,255,0.16)" }}>

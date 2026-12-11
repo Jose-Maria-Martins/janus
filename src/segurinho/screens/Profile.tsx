@@ -15,7 +15,7 @@ export function Profile() {
         <div style={{ position: "relative", display: "flex", alignItems: "center", gap: "14px" }}>
           <img src="/segurinho/me.png" alt="" aria-hidden="true" style={{ width: "60px", height: "60px", flex: "none", borderRadius: "20px", objectFit: "cover", boxShadow: "0 0 0 3px rgba(255,255,255,0.9)" }} />
           <div style={{ minWidth: "0" }}>
-            <p style={{ margin: "0", font: "700 22px/1.25 var(--font-display)" }}>Inês Rocha</p>
+            <p style={{ margin: "0", font: "700 22px/1.25 var(--font-display)" }}>Aurelian Brovot</p>
             <p style={{ margin: "2px 0 0", fontSize: "14px", lineHeight: "20px", color: "var(--on-cobalt-muted)" }}>Lisbon, with us since Nov 2026</p>
           </div>
         </div>
