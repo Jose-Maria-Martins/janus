@@ -25,6 +25,7 @@ os.makedirs(IMG_OUT, exist_ok=True)
 
 ROUTES = {
     'Welcome': '/welcome', 'WelcomeDesktop': '/welcome',
+    'Login': '/welcome/login', 'LoginDesktop': '/welcome/login',
     'SignUp': '/welcome/account', 'SignUpDesktop': '/welcome/account',
     'Connect': '/welcome/connect', 'ConnectDesktop': '/welcome/connect',
     'Insurers': '/welcome/insurers', 'InsurersDesktop': '/welcome/insurers',
@@ -34,7 +35,8 @@ ROUTES = {
     'CheckIn': '/check-in', 'CheckInDesktop': '/check-in',
     'Buy': '/buy', 'BuyDesktop': '/buy',
     'BuyReview': '/buy/bike', 'BuyReviewDesktop': '/buy/bike',
-    'PolicyDetail': '/policies', 'PolicyDesktop': '/policies',
+    'Policies': '/policies', 'PoliciesDesktop': '/policies',
+    'PolicyDetail': '/policies/open', 'PolicyDesktop': '/policies/open',
     'CompareOffers': '/compare', 'CompareDesktop': '/compare',
     'Ask': '/ask', 'AskDesktop': '/ask',
     'Claims': '/claims', 'ClaimsDesktop': '/claims',

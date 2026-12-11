@@ -11,7 +11,7 @@ export function PolicyDetail() {
       <section style={{ position: "relative", overflow: "hidden", padding: "16px 20px 80px", borderRadius: "0 0 32px 32px", background: "var(--cobalt)", color: "var(--on-cobalt)" }}>
         <div aria-hidden="true" className="an-glow" style={{ position: "absolute", top: "-120px", right: "-100px", width: "300px", height: "300px", borderRadius: "9999px", background: "var(--sky)", opacity: "0.5", filter: "blur(70px)" }} />
         <header style={{ position: "relative", display: "flex", alignItems: "center", justifyContent: "space-between" }}>
-          <Link to="/" aria-label="Back" style={{ width: "44px", height: "44px", borderRadius: "9999px", background: "rgba(255,255,255,0.16)", color: "var(--on-cobalt)", display: "grid", placeItems: "center" }}>
+          <Link to="/policies" aria-label="Back" style={{ width: "44px", height: "44px", borderRadius: "9999px", background: "rgba(255,255,255,0.16)", color: "var(--on-cobalt)", display: "grid", placeItems: "center" }}>
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M15 18l-6-6 6-6" />
             </svg>

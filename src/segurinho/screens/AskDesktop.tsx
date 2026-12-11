@@ -30,7 +30,7 @@ export function AskDesktop() {
               <div style={{ flexGrow: "1", display: "flex", flexDirection: "column", gap: "16px", padding: "28px 28px 0" }}>
                 <div className="an-up" style={{ display: "flex", gap: "12px", alignItems: "flex-end" }}>
                   <Logo mark="pill" size={vals.avatarSize} wordmark={vals.no} />
-                  <p style={{ margin: "0", maxWidth: "520px", padding: "14px 16px", borderRadius: "22px 22px 22px 6px", background: "var(--surface-cloud)", fontSize: "16px", lineHeight: "24px" }}>Hi Inês. I've read your policies, small print included. Ask me anything.</p>
+                  <p style={{ margin: "0", maxWidth: "520px", padding: "14px 16px", borderRadius: "22px 22px 22px 6px", background: "var(--surface-cloud)", fontSize: "16px", lineHeight: "24px" }}>Hi Aurelian. I've read your policies, small print included. Ask me anything.</p>
                 </div>
                 {vals.story ? (
                   <>
@@ -158,7 +158,7 @@ export function AskDesktop() {
               <p style={{ margin: "4px 0 0", fontSize: "14px", lineHeight: "20px", color: "var(--ink-muted)" }}>Every answer cites the clause it comes from.</p>
               <div style={{ display: "grid", gap: "4px", margin: "16px -8px 0" }}>
                 {vals.sources.map((s: any, _k: number) => (
-                  <Link key={_k} to="/policies" className="row" style={{ display: "flex", alignItems: "center", gap: "12px", padding: "10px 8px", borderRadius: "14px", color: "var(--ink)", textDecoration: "none" }}>
+                  <Link key={_k} to="/policies/open" className="row" style={{ display: "flex", alignItems: "center", gap: "12px", padding: "10px 8px", borderRadius: "14px", color: "var(--ink)", textDecoration: "none" }}>
                     <span aria-hidden="true" style={{ width: "38px", height: "38px", flex: "none", borderRadius: "9999px", background: "var(--surface-raised)", boxShadow: "inset 0 0 0 1px var(--line)", display: "grid", placeItems: "center", overflow: "hidden" }}>
                       {s.hasLogo ? (
                         <>

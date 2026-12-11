@@ -20,7 +20,7 @@ export function ProfileDesktop() {
               <div style={{ display: "flex", alignItems: "center", gap: "18px", minWidth: "0" }}>
                 <img src="/segurinho/me.png" alt="" aria-hidden="true" style={{ width: "76px", height: "76px", flex: "none", borderRadius: "24px", objectFit: "cover", boxShadow: "0 0 0 3px rgba(255,255,255,0.9)" }} />
                 <div style={{ minWidth: "0" }}>
-                  <h1 style={{ margin: "0", font: "700 30px/1.2 var(--font-display)", letterSpacing: "-0.01em" }}>Inês Rocha</h1>
+                  <h1 style={{ margin: "0", font: "700 30px/1.2 var(--font-display)", letterSpacing: "-0.01em" }}>Aurelian Brovot</h1>
                   <p style={{ margin: "4px 0 0", fontSize: "15px", lineHeight: "22px", color: "var(--on-cobalt-muted)" }}>Lisbon, with us since Nov 2026</p>
                 </div>
               </div>

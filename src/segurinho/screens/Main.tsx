@@ -15,7 +15,7 @@ export function Main() {
         <div aria-hidden="true" className="an-glow" style={{ position: "absolute", bottom: "-140px", left: "-120px", width: "320px", height: "320px", borderRadius: "9999px", background: "var(--ink)", opacity: "0.35", filter: "blur(70px)", animationDelay: "-5s" }} />
         <header style={{ position: "relative", display: "flex", alignItems: "center", gap: "10px" }}>
           <AppIcon mark="wrap" size={vals.iconSize} />
-          <p style={{ margin: "0", flexGrow: "1", font: "700 18px/1.2 var(--font-display)" }}>Hi, Inês</p>
+          <p style={{ margin: "0", flexGrow: "1", font: "700 18px/1.2 var(--font-display)" }}>Hi, Aurelian</p>
           <button type="button" aria-label="Notifications, 1 new" style={{ position: "relative", width: "40px", height: "40px", borderRadius: "9999px", border: "0", background: "rgba(255,255,255,0.16)", color: "var(--on-cobalt)", display: "grid", placeItems: "center" }}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M6 9a6 6 0 1 1 12 0c0 6 2.5 8 2.5 8h-17S6 15 6 9zM10 20a2 2 0 0 0 4 0" />

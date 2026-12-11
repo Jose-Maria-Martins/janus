@@ -49,7 +49,7 @@ button{font-family:inherit;cursor:pointer}
   <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 14px; padding: 20px 16px 0; min-height: 0;">
     <div class="an-up" style="display: flex; gap: 10px; align-items: flex-end;">
       <x-import component-from-global-scope="Segurinho.Logo" mark="pill" size="{{avatarSize}}" wordmark="{{no}}"></x-import>
-      <p style="margin: 0; max-width: 280px; padding: 12px 14px; border-radius: 20px 20px 20px 6px; background: var(--surface-cloud); font-size: 15px; line-height: 22px;">Hi Inês. I've read your policies, small print included. Ask me if you're covered for something.</p>
+      <p style="margin: 0; max-width: 280px; padding: 12px 14px; border-radius: 20px 20px 20px 6px; background: var(--surface-cloud); font-size: 15px; line-height: 22px;">Hi Aurelian. I've read your policies, small print included. Ask me if you're covered for something.</p>
     </div>
 
     <sc-if value="{{story}}" hint-placeholder-val="{{false}}">
@@ -199,7 +199,8 @@ class Component extends DCLogic {
       input.value = '';
       var low = t.toLowerCase();
       if (st.story === 1) return tell(t, 1);
-      if (/smash|broke into|broken into/.test(low) && /window|glass/.test(low)) return tell(t, 0);
+      if (/window|glass|windscreen|windshield/.test(low) && /smash|brok|break|crack|shatter|what (do|should) i do|help/.test(low)) return tell(t, 0);
+      if (/filed|reported|report|police/.test(low) && /now|next|what/.test(low)) return tell(t, 1);
       self.setState({ q: match(t), asked: t, n: st.n + 1, story: 0, thread: [] });
     }
     var x = qs[st.q];

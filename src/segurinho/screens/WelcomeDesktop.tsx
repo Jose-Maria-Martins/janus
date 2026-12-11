@@ -15,7 +15,7 @@ export function WelcomeDesktop() {
       <header style={{ position: "relative", maxWidth: "1200px", margin: "0 auto", boxSizing: "border-box", padding: "24px 32px", display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "16px" }}>
         <Logo mark="wrap" size={vals.logoSize} />
         <nav aria-label="Account" style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-          <Link to="/" className="sg-btn sg-btn-ghost" style={{ textDecoration: "none" }}>Log in</Link>
+          <Link to="/welcome/login" className="sg-btn sg-btn-ghost" style={{ textDecoration: "none" }}>Log in</Link>
           <Link to="/welcome/account" className="sg-btn sg-btn-secondary" style={{ textDecoration: "none" }}>Get started</Link>
         </nav>
       </header>

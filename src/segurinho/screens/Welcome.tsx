@@ -14,7 +14,7 @@ export function Welcome() {
       <div aria-hidden="true" className="an-glow" style={{ position: "absolute", top: "448px", left: "-80px", width: "256px", height: "256px", borderRadius: "9999px", background: "var(--cobalt-tint)", opacity: "0.9", filter: "blur(64px)", animationDelay: "-6s" }} />
       <header style={{ position: "relative", display: "flex", alignItems: "center", justifyContent: "space-between", padding: "20px 20px 0" }}>
         <Logo mark="wrap" size={vals.logoSize} />
-        <Link to="/" style={{ fontSize: "15px", fontWeight: "600", textDecoration: "none" }}>Log in</Link>
+        <Link to="/welcome/login" style={{ fontSize: "15px", fontWeight: "600", textDecoration: "none" }}>Log in</Link>
       </header>
       <section style={{ position: "relative", padding: "0 20px 28px" }}>
         <h1 style={{ position: "relative", height: "88px", margin: "40px 0 0", font: "700 36px/1.2 var(--font-display)", letterSpacing: "-0.02em" }}>
