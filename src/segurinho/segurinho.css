@@ -143,3 +143,10 @@ body { margin: 0; overflow-x: hidden; font-family: var(--font-text); background:
 .sg-tagline-sky { background: var(--sky-soft); color: var(--ink); }
 .sg-tagline-sky .sg-tagline-eyebrow { color: var(--sky-deep); }
 .sg-tagline-sky .sg-tagline-note { color: var(--ink-body); }
+
+/* The phone chat fills the screen exactly, so only the messages scroll, not the page. */
+.sg-Ask {
+  height: 100dvh;
+  min-height: 0 !important;
+  overflow: hidden;
+}
