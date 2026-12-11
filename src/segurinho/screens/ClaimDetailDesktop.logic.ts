@@ -64,10 +64,12 @@ export class Logic extends DCLogic {
     var where = typeof location !== 'undefined' ? location.hash.slice(1) : '';
     var c = CLAIMS[where] || CLAIMS.leak;
     var scan = c === CLAIMS.window;
-    if (scan && st.sent) {
+    var chat = scan && typeof sessionStorage !== 'undefined' ? sessionStorage.getItem('sg-window-report') : null;
+    var sent = scan && (st.sent || !!chat);
+    if (sent) {
       c = Object.assign({}, c, {
         day: soon.getDate(), mon: MON[soon.getMonth()], nextLabel: 'Next', next: 'Fidelidade replies',
-        steps: [['Reported', 'Today', 'done'], ['Police report and photos scanned', 'Today', 'done'], ['Sent to Fidelidade', 'Today', 'done'], ['Fidelidade checks and pays the glass', 'Within 2 working days', 'now']]
+        steps: [['Reported', 'Today', 'done'], chat ? ['Police report sent in chat', 'Today, no. ' + chat, 'done'] : ['Police report and photos scanned', 'Today', 'done'], ['Sent to Fidelidade', 'Today', 'done'], ['Fidelidade checks and pays the glass', 'Within 2 working days', 'now']]
       });
     }
     var DOC = 'M14 3H6v18h12V7zM14 3v4h4M9 13h6M9 17h6', TICK = 'M5 12.5l4.5 4.5L19 7';
@@ -86,10 +88,10 @@ export class Logic extends DCLogic {
       cl: { policy: c.policy, num: c.num, title: c.title, day: String(c.day), mon: c.mon, nextLabel: c.nextLabel, next: c.next, pays: c.pays, of: c.of, pct: c.pct, note: c.note, what: c.what },
       hasCal: !!c.cal,
       boxBg: c.closed ? 'var(--success-soft)' : 'var(--cobalt-soft)', boxInk: c.closed ? 'var(--success-ink)' : 'var(--link)',
-      showScan: scan && !st.sent, sent: scan && st.sent,
+      showScan: scan && !sent, sent: sent,
       hasFiles: files.length > 0, showPick: !files.length, reading: reading, allRead: files.length > 0 && !reading,
       sendLabel: 'Send ' + files.length + (files.length === 1 ? ' file' : ' files') + ' to Fidelidade',
-      sentText: 'Claim ' + c.num + ', with ' + files.length + (files.length === 1 ? ' document' : ' documents') + '. Fidelidade replies within 2 working days.',
+      sentText: chat && !st.sent ? 'Claim ' + c.num + ', with police report no. ' + chat + '. Fidelidade replies within 2 working days.' : 'Claim ' + c.num + ', with ' + files.length + (files.length === 1 ? ' document' : ' documents') + '. Fidelidade replies within 2 working days.',
       files: files.map(function (f, i) {
         return { name: f.name, d: f.read ? TICK : DOC, status: f.read ? (i === 0 ? 'Read: police report, PSP Lisboa' : 'Read: photo of the damage') : 'Reading…',
           tileBg: f.read ? 'var(--success-soft)' : 'var(--surface)', tileInk: f.read ? 'var(--success-ink)' : 'var(--ink-muted)', statusInk: f.read ? 'var(--success-ink)' : 'var(--ink-muted)' };
