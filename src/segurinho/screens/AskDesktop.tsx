@@ -36,35 +36,114 @@ export function AskDesktop() {
                   <>
                     {vals.thread.map((m: any, _k: number) => (
                       <Fragment key={_k}>
-                        <p className="an-q" style={{ margin: "0", alignSelf: "flex-end", maxWidth: "440px", padding: "14px 16px", borderRadius: "22px 22px 6px 22px", background: "var(--cobalt)", color: "var(--on-cobalt)", fontSize: "16px", lineHeight: "24px" }}>{m.q}</p>
-                        <div className="an-a" style={{ display: "flex", gap: "12px", alignItems: "flex-end" }}>
-                          <Logo mark="pill" size={vals.avatarSize} wordmark={vals.no} />
-                          <div style={{ position: "relative", minWidth: "0", maxWidth: "520px", padding: "14px 16px", borderRadius: "22px 22px 22px 6px", background: "var(--surface)", boxShadow: "inset 0 0 0 1px var(--line), 0 6px 18px rgba(11,19,43,0.06)" }}>
-                            <div className="reveal">
-                              {m.parts.map((p: any, _k2: number) => (
-                                <Fragment key={_k2}>
-                                  <p style={{ margin: `${p.mt} 0 0`, fontSize: "16px", lineHeight: "24px" }}>{p.text}</p>
-                                  {' '}
-                                  <Link to={p.href} className="lift" style={{ display: "flex", alignItems: "center", gap: "10px", marginTop: "8px", padding: "10px 12px", borderRadius: "14px", background: "var(--cobalt-soft)", color: "var(--ink)", textDecoration: "none" }}>
-                                    <span style={{ width: "34px", height: "34px", flex: "none", borderRadius: "10px", background: "var(--cobalt)", color: "var(--on-cobalt)", display: "grid", placeItems: "center" }}>
-                                      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                                        <path d={p.d} />
+                        {m.hasText ? (
+                          <>
+                            <p className="an-q" style={{ margin: "0", alignSelf: "flex-end", maxWidth: "440px", padding: "14px 16px", borderRadius: "22px 22px 6px 22px", background: "var(--cobalt)", color: "var(--on-cobalt)", fontSize: "16px", lineHeight: "24px" }}>{m.q}</p>
+                          </>
+                        ) : null}
+                        {m.photo ? (
+                          <>
+                            <div className="an-q" style={{ alignSelf: "flex-end", padding: "6px", borderRadius: "22px 22px 6px 22px", background: "var(--cobalt)" }}>
+                              <div role="img" aria-label="Photo of the police report, no. 2026/PSP/18734" style={{ boxSizing: "border-box", width: "200px", padding: "14px", borderRadius: "16px", background: "var(--surface)", color: "var(--ink)" }}>
+                                <div style={{ display: "flex", justifyContent: "space-between", gap: "8px", fontSize: "11px", lineHeight: "14px" }}>
+                                  <strong>PSP Lisboa</strong>
+                                  <span style={{ color: "var(--ink-muted)" }}>Auto de denúncia</span>
+                                </div>
+                                <div style={{ marginTop: "10px", fontSize: "11px", lineHeight: "14px", color: "var(--ink-muted)" }}>Report no.</div>
+                                <div style={{ font: "700 15px/1.3 var(--font-display)" }}>2026/PSP/18734</div>
+                                <div style={{ display: "grid", gap: "5px", marginTop: "10px" }}>
+                                  <span style={{ height: "5px", borderRadius: "9999px", background: "var(--line)" }} />
+                                  <span style={{ width: "88%", height: "5px", borderRadius: "9999px", background: "var(--line)" }} />
+                                  <span style={{ width: "94%", height: "5px", borderRadius: "9999px", background: "var(--line)" }} />
+                                  <span style={{ width: "56%", height: "5px", borderRadius: "9999px", background: "var(--line)" }} />
+                                </div>
+                              </div>
+                            </div>
+                          </>
+                        ) : null}
+                        {m.bubbles.map((b: any, _k2: number) => (
+                          <div key={_k2} className="an-a" style={{ display: "flex", gap: "12px", alignItems: "flex-end", animationDelay: b.d0 }}>
+                            <Logo mark="pill" size={vals.avatarSize} wordmark={vals.no} />
+                            <div style={{ position: "relative", minWidth: "0", maxWidth: "520px", padding: "14px 16px", borderRadius: "22px 22px 22px 6px", background: "var(--surface)", boxShadow: "inset 0 0 0 1px var(--line), 0 6px 18px rgba(11,19,43,0.06)" }}>
+                              <span className="typing" aria-hidden="true" style={{ animationDelay: b.d1 }}>
+                                <i />
+                                <i />
+                                <i />
+                              </span>
+                              {' '}
+                              <div className="reveal" style={{ animationDelay: b.d2 }}>
+                                {b.hasBadge ? (
+                                  <>
+                                    <div style={{ marginBottom: "8px" }}>
+                                      <span className={b.badgeClass}>{b.badge}</span>
+                                    </div>
+                                  </>
+                                ) : null}
+                                {b.paras.map((l: any, _k3: number) => (
+                                  <p key={_k3} style={{ margin: `${l.mt} 0 0`, fontSize: "16px", lineHeight: "24px" }}>
+                                    {l.pre}
+                                    {l.hasLink ? (
+                                      <>
+                                        <Link to={l.href} style={{ fontWeight: "600" }}>{l.link}</Link>
+                                      </>
+                                    ) : null}
+                                    {l.post}
+                                  </p>
+                                ))}
+                                {b.hasItems ? (
+                                  <>
+                                    <ol style={{ listStyle: "none", margin: "10px 0 0", padding: "0", display: "grid", gap: "10px" }}>
+                                      {b.items.map((it: any, _k3: number) => (
+                                        <li key={_k3} style={{ display: "flex", gap: "10px", fontSize: "16px", lineHeight: "24px" }}>
+                                          <span aria-hidden="true" style={{ width: "22px", height: "22px", flex: "none", marginTop: "1px", borderRadius: "9999px", background: "var(--cobalt-soft)", color: "var(--link)", display: "grid", placeItems: "center", fontSize: "12px", lineHeight: "1", fontWeight: "700" }}>{it.mark}</span>
+                                          <span style={{ minWidth: "0" }}>
+                                            {it.hasWhen ? (
+                                              <>
+                                                <strong>{it.when}{": "}</strong>
+                                              </>
+                                            ) : null}
+                                            {it.pre}
+                                            {it.hasLink ? (
+                                              <>
+                                                <Link to={it.href} style={{ fontWeight: "600" }}>{it.link}</Link>
+                                              </>
+                                            ) : null}
+                                            {it.post}
+                                          </span>
+                                        </li>
+                                      ))}
+                                    </ol>
+                                  </>
+                                ) : null}
+                                {b.hasClause ? (
+                                  <>
+                                    <Link to={b.policy} style={{ display: "flex", gap: "6px", marginTop: "12px", paddingTop: "12px", borderTop: "1px solid var(--line)", fontSize: "14px", lineHeight: "20px", textDecoration: "none" }}>
+                                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ marginTop: "2px" }}>
+                                        <path d="M14 3H6v18h12V7zM14 3v4h4M9 13h6M9 17h6" />
                                       </svg>
-                                    </span>
-                                    <span style={{ flexGrow: "1", minWidth: "0" }}>
-                                      <span style={{ display: "block", fontSize: "14px", lineHeight: "20px", fontWeight: "700" }}>{p.title}</span>
-                                      {' '}
-                                      <span style={{ display: "block", fontSize: "12px", lineHeight: "17px", color: "var(--ink-muted)" }}>{p.sub}</span>
-                                    </span>
-                                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flex: "none", color: "var(--link)" }}>
-                                      <path d="M9 6l6 6-6 6" />
-                                    </svg>
-                                  </Link>
-                                </Fragment>
-                              ))}
+                                      {b.clause}
+                                    </Link>
+                                  </>
+                                ) : null}
+                                {b.hasBtn ? (
+                                  <>
+                                    <Link to={b.btnHref} className="sg-btn sg-btn-primary sg-btn-sm" style={{ marginTop: "12px", textDecoration: "none" }}>{b.btn}</Link>
+                                  </>
+                                ) : null}
+                                {b.showPhoto ? (
+                                  <>
+                                    <button type="button" onClick={b.addPhoto} className="sg-btn sg-btn-primary sg-btn-sm" style={{ marginTop: "12px", gap: "8px" }}>
+                                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                                        <path d="M9 4h6l1.5 2.5H20a1 1 0 0 1 1 1V19a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V7.5a1 1 0 0 1 1-1h3.5zM12 16.5a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z" />
+                                      </svg>
+                                      {" Add photo"}
+                                    </button>
+                                  </>
+                                ) : null}
+                              </div>
                             </div>
                           </div>
-                        </div>
+                        ))}
                       </Fragment>
                     ))}
                   </>

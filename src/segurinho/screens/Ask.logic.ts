@@ -23,23 +23,47 @@ export class Logic extends DCLogic {
       { q: "I'd like to talk to a person", badge: 'A person', tone: 'neutral', a: 'Sure. Rita, from our team, will reply here within the hour on working days.' },
       { badge: 'Not in your policies', tone: 'neutral', a: "I couldn't find this in your 4 policies, and I won't guess. Someone from our team will check and reply here within a day." }
     ];
-    var STORY = [
+    var CLAIM = '/claims/open#window', CAR = '/policies/open#car', NUM = 'FID-2026-31207', REPORT = '2026/PSP/18734';
+    function L(pre, link, href, post) { return { pre: pre, link: link || '', href: href || '#', post: post || '' }; }
+    var TURNS = [
       [
-        ["I'm sorry, that's horrible. First, take photos of the window and the car. I've started a claim, so you can add them there.", 'Smashed car window', 'Fidelidade car claim, started today', '/claims/open#window', 'M9 4h6l1 2h3v14H5V6h3zM9 13l2 2 4-4'],
-        ['Then report it to the police (PSP). Have ready where and when it happened, and your car insurance documents.', 'Car insurance', 'Fidelidade, your policy documents', '/policies/open#car', 'M14 3H6v18h12V7zM14 3v4h4M9 13h6M9 17h6']
+        { badge: 'Covered', tone: 'success', paras: [L("Sorry, Aurelian, that's a horrible thing to find. Your car policy covers broken glass, and you pay nothing."), L("I've already opened a claim for you: ", NUM, CLAIM, '.')], clause: 'Fidelidade car policy, Art. 9: Broken glass', policy: CAR, btn: 'Open your claim', btnHref: CLAIM },
+        { paras: [L("Here's what to do now:")], items: [L('Take photos before you touch anything: the window, the glass inside and your number plate. ', 'Add them to your claim', CLAIM, '.'), L('Report it to the police as soon as you can. Have ready where it happened, roughly when, and your ', 'car insurance documents', CAR, '.'), L('Ask the police for the report number. Your claim needs it.')] },
+        { paras: [L('Was anything taken from the car?')] }
       ],
       [
-        ["Well done. Now scan the police report and your photos into the claim. I'll fill it in and send it to Fidelidade for you.", 'Scan your documents', 'Smashed car window claim', '/claims/open#window', 'M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16']
+        { badge: 'Not covered', tone: 'danger', paras: [L("I'm sorry. Your car policy doesn't cover things taken from the car, and your contents policy only covers things at home. Still list them in the police report.")], clause: 'Fidelidade car policy, Art. 6: Optional cover', policy: CAR },
+        { paras: [L('The window is still covered. Tell me when you have the police report.')] }
+      ],
+      [
+        { badge: 'Ready to submit', tone: 'success', paras: [L('Nice work, that was the hard part. Take a photo of the report and send it here. Make sure the report number is readable.')], photo: true }
+      ],
+      [
+        { paras: [L("Good, so it's just the glass. When you have the police report, take a photo and send it here. Make sure the report number is readable.")], photo: true }
+      ],
+      [
+        { paras: [L('Got it. Report no. ' + REPORT + ' is on file.'), L('Your claim is complete and on its way to Fidelidade: ', NUM, CLAIM, '.'), L('What happens next:')], items: [
+          Object.assign({ when: 'Today' }, L('book your glass repair at a glass repair shop Fidelidade works with. It bills Fidelidade directly, so you pay nothing.')),
+          Object.assign({ when: 'Within 2 working days' }, L("you'll get a confirmation here."))
+        ] }
       ]
     ];
-    var NEXT = 'I filed the police report. What now?';
-    function tell(t, i) {
-      self.setState({ story: i + 1, thread: (i ? st.thread : []).concat([{ q: t, i: i }]), n: st.n + 1 });
+    var HAVE = 'I have the police report now';
+    function tell(t, i, photo) {
+      var store = typeof sessionStorage !== 'undefined' ? sessionStorage : null;
+      if (store && i === 0) store.removeItem('sg-window-report');
+      if (store && photo) store.setItem('sg-window-report', REPORT);
+      self.setState({ story: i + 1, thread: (i ? st.thread : []).concat([{ q: t, i: i, photo: !!photo }]), n: st.n + 1 });
       setTimeout(function () {
         var qs = document.querySelectorAll('.an-q');
         if (qs.length) qs[qs.length - 1].scrollIntoView({ behavior: 'smooth', block: 'start' });
       }, 50);
+      setTimeout(function () {
+        var el = document.scrollingElement;
+        if (el) el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' });
+      }, 1300 + (TURNS[i].length - 1) * 1400);
     }
+    function addPhoto() { tell('', 4, true); }
     var HUMAN = 11, NONE = 12, ORDER = [0, 5, 1, 2, 3, 6, 7, 8, 9, 10, 4];
     function match(t) {
       t = t.toLowerCase();
@@ -56,10 +80,14 @@ export class Logic extends DCLogic {
       var input = e.currentTarget.querySelector('input'), t = input.value.trim();
       if (!t) return;
       input.value = '';
-      var low = t.toLowerCase();
-      if (st.story === 1) return tell(t, 1);
+      var low = t.toLowerCase(), s = st.story, report = /report|police|psp/.test(low);
       if (/window|glass|windscreen|windshield/.test(low) && /smash|brok|break|crack|shatter|what (do|should) i do|help/.test(low)) return tell(t, 0);
-      if (/filed|reported|report|police/.test(low) && /now|next|what/.test(low)) return tell(t, 1);
+      if (s === 1 && report) return tell(t, 2);
+      if (s === 1 && /\byes\b|stole|taken|took|missing|gone/.test(low) && !/^no\b|nothing/.test(low)) return tell(t, 1);
+      if (s === 1 && /\bno\b|nothing|just the/.test(low)) return tell(t, 3);
+      if ((s === 2 || s === 4) && report) return tell(t, 2);
+      if (s === 3 && /photo|picture|pic|sent|here|attach/.test(low)) return addPhoto();
+      if (report && /now|next|what|have|got/.test(low)) return tell(t, 2);
       self.setState({ q: match(t), asked: t, n: st.n + 1, story: 0, thread: [] });
     }
     var x = qs[st.q];
@@ -67,14 +95,28 @@ export class Logic extends DCLogic {
       markSize: 36, avatarSize: 28, no: false,
       story: st.story > 0,
       even: !st.story && st.n % 2 === 0, odd: !st.story && st.n % 2 === 1,
-      thread: st.thread.map(function (m) {
-        return { q: m.q, parts: STORY[m.i].map(function (p, k) { return { text: p[0], title: p[1], sub: p[2], href: p[3], d: p[4], mt: k ? '14px' : '0' }; }) };
+      thread: st.thread.map(function (m, mi) {
+        var last = mi === st.thread.length - 1;
+        return { q: m.q, hasText: !!m.q, photo: m.photo, bubbles: TURNS[m.i].map(function (b, k) {
+          return {
+            d0: (35 + 140 * k) / 100 + 's', d1: (110 + 140 * k) / 100 + 's', d2: (120 + 140 * k) / 100 + 's',
+            hasBadge: !!b.badge, badge: b.badge || '', badgeClass: 'sg-badge sg-badge-' + (b.tone || 'neutral'),
+            paras: b.paras.map(function (l, j) { return Object.assign({ mt: j ? '8px' : '0', hasLink: !!l.link }, l); }),
+            hasItems: !!b.items, items: (b.items || []).map(function (l, j) { return Object.assign({ mark: String(j + 1), hasWhen: !!l.when, when: l.when || '', hasLink: !!l.link }, l); }),
+            hasClause: !!b.clause, clause: b.clause || '', policy: b.policy || '#',
+            hasBtn: !!b.btn, btn: b.btn || '', btnHref: b.btnHref || '#',
+            showPhoto: !!b.photo && last && st.story === m.i + 1, addPhoto: addPhoto
+          };
+        }) };
       }),
       x: { q: st.asked || x.q, a: x.a, badge: x.badge, badgeClass: 'sg-badge sg-badge-' + x.tone, clause: x.clause || '', hasClause: !!x.clause, policy: x.policy || '#', hasCta: !!x.cta, cta: x.cta || '', href: x.href || '#' },
       send: send,
       talk: function () { self.setState({ q: HUMAN, asked: null, n: st.n + 1, story: 0, thread: [] }); },
-      chips: st.story === 1 ? [{ label: NEXT, pressed: 'false', bg: 'var(--cobalt-soft)', color: 'var(--link)', ring: 'none', pick: function () { tell(NEXT, 1); } }] : qs.slice(0, 5).map(function (c, k) {
-        var on = k === st.q && !st.asked;
+      chips: st.story === 1 ? [
+        { label: "Yes, something's missing", pressed: 'false', bg: 'var(--cobalt-soft)', color: 'var(--link)', ring: 'none', pick: function () { tell("Yes, something's missing", 1); } },
+        { label: 'No, just the window', pressed: 'false', bg: 'var(--cobalt-soft)', color: 'var(--link)', ring: 'none', pick: function () { tell('No, just the window', 3); } }
+      ] : st.story === 2 || st.story === 4 ? [{ label: HAVE, pressed: 'false', bg: 'var(--cobalt-soft)', color: 'var(--link)', ring: 'none', pick: function () { tell(HAVE, 2); } }] : st.story === 3 ? [] : qs.slice(0, 5).map(function (c, k) {
+        var on = !st.story && k === st.q && !st.asked;
         return { label: c.label, pressed: on ? 'true' : 'false', bg: on ? 'var(--cobalt)' : 'var(--cobalt-soft)', color: on ? 'var(--on-cobalt)' : 'var(--link)', ring: 'none',
           pick: function () { if (!on || st.story) self.setState({ q: k, asked: null, n: st.n + 1, story: 0, thread: [] }); } };
       })
