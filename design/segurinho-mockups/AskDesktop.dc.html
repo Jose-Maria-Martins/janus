@@ -209,7 +209,7 @@ button{font-family:inherit;cursor:pointer}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
 class Component extends DCLogic {
-  constructor(props) { super(props); this.state = { q: 0, n: 0, asked: null, story: 0, thread: [] }; }
+  constructor(props) { super(props); this.state = { q: -1, n: 0, asked: null, story: 0, thread: [] }; }
   renderVals() {
     var self = this, st = this.state;
     var LOGOS = { TR: '/_blob/b3be3cb056adec5db6a00406a5e0cb8f', AL: '/_blob/f8d9111ff794da7d20931d810ff83752', AG: '/_blob/fc9c6de911f6f11f1e8ecf5ae06cda27', GE: '/_blob/2c5c740f0f176f5af7c327d175a7a4bd' };
@@ -299,11 +299,11 @@ class Component extends DCLogic {
       if (report && /now|next|what|have|got/.test(low)) return tell(t, 2);
       self.setState({ q: match(t), asked: t, n: st.n + 1, story: 0, thread: [] });
     }
-    var x = qs[st.q];
+    var x = qs[st.q] || qs[0];
     return {
       markSize: 44, avatarSize: 32, no: false,
       story: st.story > 0,
-      even: !st.story && st.n % 2 === 0, odd: !st.story && st.n % 2 === 1,
+      even: !st.story && st.q >= 0 && st.n % 2 === 0, odd: !st.story && st.q >= 0 && st.n % 2 === 1,
       thread: st.thread.map(function (m, mi) {
         var last = mi === st.thread.length - 1;
         return { q: m.q, hasText: !!m.q, photo: m.photo, bubbles: TURNS[m.i].map(function (b, k) {

@@ -5,7 +5,7 @@
 import { DCLogic } from '../dc';
 
 export class Logic extends DCLogic {
-  constructor(props) { super(props); this.state = { q: 0, n: 0, asked: null, story: 0, thread: [] }; }
+  constructor(props) { super(props); this.state = { q: -1, n: 0, asked: null, story: 0, thread: [] }; }
   renderVals() {
     var self = this, st = this.state;
     var LOGOS = { TR: '/segurinho/tranquilidade.png', AL: '/segurinho/allianz.png', AG: '/segurinho/ageas.png', GE: '/segurinho/generali.png' };
@@ -95,11 +95,11 @@ export class Logic extends DCLogic {
       if (report && /now|next|what|have|got/.test(low)) return tell(t, 2);
       self.setState({ q: match(t), asked: t, n: st.n + 1, story: 0, thread: [] });
     }
-    var x = qs[st.q];
+    var x = qs[st.q] || qs[0];
     return {
       markSize: 44, avatarSize: 32, no: false,
       story: st.story > 0,
-      even: !st.story && st.n % 2 === 0, odd: !st.story && st.n % 2 === 1,
+      even: !st.story && st.q >= 0 && st.n % 2 === 0, odd: !st.story && st.q >= 0 && st.n % 2 === 1,
       thread: st.thread.map(function (m, mi) {
         var last = mi === st.thread.length - 1;
         return { q: m.q, hasText: !!m.q, photo: m.photo, bubbles: TURNS[m.i].map(function (b, k) {
