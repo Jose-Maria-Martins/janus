@@ -20,7 +20,7 @@ export function Ask() {
         </div>
         <button type="button" onClick={vals.talk} className="sg-btn sg-btn-secondary sg-btn-sm" style={{ position: "relative" }}>Talk to us</button>
       </header>
-      <div style={{ flexGrow: "1", display: "flex", flexDirection: "column", gap: "14px", padding: "20px 16px 0", minHeight: "0" }}>
+      <div className="chat-log" style={{ position: "relative", flex: "1 1 0", display: "flex", flexDirection: "column", gap: "14px", padding: "20px 16px 0", minHeight: "0", overflowY: "auto", overscrollBehavior: "contain" }}>
         <div className="an-up" style={{ display: "flex", gap: "10px", alignItems: "flex-end" }}>
           <Logo mark="pill" size={vals.avatarSize} wordmark={vals.no} />
           <p style={{ margin: "0", maxWidth: "280px", padding: "12px 14px", borderRadius: "20px 20px 20px 6px", background: "var(--surface-cloud)", fontSize: "15px", lineHeight: "22px" }}>Hi Aurelian. I've read your policies, small print included. Ask me if you're covered for something.</p>

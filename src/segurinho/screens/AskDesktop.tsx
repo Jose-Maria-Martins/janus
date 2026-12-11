@@ -17,7 +17,7 @@ export function AskDesktop() {
       <main style={{ flex: "999 1 560px", minWidth: "0", boxSizing: "border-box", padding: "32px 40px 56px" }}>
         <div style={{ maxWidth: "1180px", margin: "0 auto" }}>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "24px", alignItems: "flex-start" }}>
-            <section aria-label="Chat" style={{ flex: "999 1 520px", minWidth: "0", minHeight: "760px", display: "flex", flexDirection: "column", borderRadius: "28px", background: "var(--surface)", boxShadow: "inset 0 0 0 1px var(--line)", overflow: "hidden" }}>
+            <section aria-label="Chat" style={{ flex: "999 1 520px", minWidth: "0", height: "calc(100vh - 88px)", minHeight: "560px", display: "flex", flexDirection: "column", borderRadius: "28px", background: "var(--surface)", boxShadow: "inset 0 0 0 1px var(--line)", overflow: "hidden" }}>
               <header style={{ position: "relative", overflow: "hidden", display: "flex", flexWrap: "wrap", alignItems: "center", gap: "14px", padding: "20px 24px", background: "var(--surface-cloud)" }}>
                 <div aria-hidden="true" className="an-glow" style={{ position: "absolute", top: "-110px", right: "-60px", width: "260px", height: "260px", borderRadius: "9999px", background: "var(--sky)", opacity: "0.35", filter: "blur(60px)" }} />
                 <Logo mark="pill" size={vals.markSize} wordmark={vals.no} />
@@ -27,7 +27,7 @@ export function AskDesktop() {
                 </div>
                 <button type="button" onClick={vals.talk} className="sg-btn sg-btn-secondary sg-btn-sm" style={{ position: "relative" }}>Talk to a person</button>
               </header>
-              <div style={{ flexGrow: "1", display: "flex", flexDirection: "column", gap: "16px", padding: "28px 28px 0" }}>
+              <div className="chat-log" style={{ position: "relative", flex: "1 1 0", display: "flex", flexDirection: "column", gap: "16px", padding: "28px 28px 0", minHeight: "0", overflowY: "auto", overscrollBehavior: "contain" }}>
                 <div className="an-up" style={{ display: "flex", gap: "12px", alignItems: "flex-end" }}>
                   <Logo mark="pill" size={vals.avatarSize} wordmark={vals.no} />
                   <p style={{ margin: "0", maxWidth: "520px", padding: "14px 16px", borderRadius: "22px 22px 22px 6px", background: "var(--surface-cloud)", fontSize: "16px", lineHeight: "24px" }}>Hi Aurelian. I've read your policies, small print included. Ask me anything.</p>

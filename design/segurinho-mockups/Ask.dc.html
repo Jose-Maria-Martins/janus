@@ -46,7 +46,7 @@ button{font-family:inherit;cursor:pointer}
     <button type="button" onclick="{{talk}}" class="sg-btn sg-btn-secondary sg-btn-sm" style="position: relative;">Talk to us</button>
   </header>
 
-  <div style="flex-grow: 1; display: flex; flex-direction: column; gap: 14px; padding: 20px 16px 0; min-height: 0;">
+  <div class="chat-log" style="position: relative; flex: 1 1 0; display: flex; flex-direction: column; gap: 14px; padding: 20px 16px 0; min-height: 0; overflow-y: auto; overscroll-behavior: contain;">
     <div class="an-up" style="display: flex; gap: 10px; align-items: flex-end;">
       <x-import component-from-global-scope="Segurinho.Logo" mark="pill" size="{{avatarSize}}" wordmark="{{no}}"></x-import>
       <p style="margin: 0; max-width: 280px; padding: 12px 14px; border-radius: 20px 20px 20px 6px; background: var(--surface-cloud); font-size: 15px; line-height: 22px;">Hi Aurelian. I've read your policies, small print included. Ask me if you're covered for something.</p>
@@ -234,10 +234,11 @@ class Component extends DCLogic {
       self.setState({ story: i + 1, thread: (i ? st.thread : []).concat([{ q: t, i: i, photo: !!photo }]), n: st.n + 1 });
       setTimeout(function () {
         var qs = document.querySelectorAll('.an-q');
-        if (qs.length) qs[qs.length - 1].scrollIntoView({ behavior: 'smooth', block: 'start' });
+        var log = document.querySelector('.chat-log');
+        if (qs.length && log) log.scrollTo({ top: qs[qs.length - 1].offsetTop - 12, behavior: 'smooth' });
       }, 50);
       setTimeout(function () {
-        var el = document.scrollingElement;
+        var el = document.querySelector('.chat-log');
         if (el) el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' });
       }, 1300 + (TURNS[i].length - 1) * 1400);
     }

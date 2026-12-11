@@ -61,10 +61,11 @@ export class Logic extends DCLogic {
       self.setState({ story: i + 1, thread: (i ? st.thread : []).concat([{ q: t, i: i, photo: !!photo }]), n: st.n + 1 });
       setTimeout(function () {
         var qs = document.querySelectorAll('.an-q');
-        if (qs.length) qs[qs.length - 1].scrollIntoView({ behavior: 'smooth', block: 'start' });
+        var log = document.querySelector('.chat-log');
+        if (qs.length && log) log.scrollTo({ top: qs[qs.length - 1].offsetTop - 12, behavior: 'smooth' });
       }, 50);
       setTimeout(function () {
-        var el = document.scrollingElement;
+        var el = document.querySelector('.chat-log');
         if (el) el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' });
       }, 1300 + (TURNS[i].length - 1) * 1400);
     }
