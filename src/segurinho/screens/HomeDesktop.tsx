@@ -177,9 +177,9 @@ export function HomeDesktop() {
       </div>
       {vals.chatClosed ? (
         <>
-          <button type="button" aria-label="Open chat" aria-controls="chat" aria-expanded="false" onClick={vals.openChat} className="lift an-pop" style={{ position: "fixed", right: "32px", bottom: "32px", zIndex: "5", padding: "10px", border: "0", borderRadius: "9999px", background: "var(--surface)", boxShadow: "0 12px 32px rgba(11,19,43,0.18), inset 0 0 0 1px var(--line)" }}>
+          <Link to="/ask" aria-label="Open chat" className="lift an-pop" style={{ position: "fixed", right: "32px", bottom: "32px", zIndex: "5", padding: "10px", border: "0", borderRadius: "9999px", background: "var(--surface)", boxShadow: "0 12px 32px rgba(11,19,43,0.18), inset 0 0 0 1px var(--line)", display: "block", lineHeight: "0" }}>
             <Logo mark="pill" size={vals.fabSize} wordmark={vals.no} />
-          </button>
+          </Link>
         </>
       ) : null}
     </div>
