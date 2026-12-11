@@ -8,8 +8,9 @@ export class Logic extends DCLogic {
   constructor(props) {
     super(props);
     var self = this, hash = function () { return typeof location !== 'undefined' && location.hash === '#chat'; };
-    this.state = { period: 'm', done: [], q: 1, n: 0, asked: null, chat: hash() };
-    if (typeof window !== 'undefined') window.addEventListener('hashchange', function () { if (hash()) self.setState({ chat: true }); });
+    this.state = { period: 'm', done: [], q: 1, n: 0, asked: null, chat: false };
+    if (hash() && typeof location !== 'undefined') location.replace('/ask');
+    if (typeof window !== 'undefined') window.addEventListener('hashchange', function () { if (hash()) location.replace('/ask'); });
   }
   renderVals() {
     var self = this, st = this.state, yr = st.period === 'y';

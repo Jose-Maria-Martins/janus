@@ -174,9 +174,9 @@ button{font-family:inherit;cursor:pointer}
     </sc-if>
   </div>
   <sc-if value="{{chatClosed}}" hint-placeholder-val="{{true}}">
-    <button type="button" aria-label="Open chat" aria-controls="chat" aria-expanded="false" onClick="{{openChat}}" class="lift an-pop" style="position: fixed; right: 32px; bottom: 32px; z-index: 5; padding: 10px; border: 0; border-radius: 9999px; background: var(--surface); box-shadow: 0 12px 32px rgba(11,19,43,0.18), inset 0 0 0 1px var(--line);">
+    <a href="AskDesktop.dc.html" aria-label="Open chat" class="lift an-pop" style="position: fixed; right: 32px; bottom: 32px; z-index: 5; padding: 10px; border: 0; border-radius: 9999px; background: var(--surface); box-shadow: 0 12px 32px rgba(11,19,43,0.18), inset 0 0 0 1px var(--line); display: block; line-height: 0;">
       <x-import component-from-global-scope="Segurinho.Logo" mark="pill" size="{{fabSize}}" wordmark="{{no}}"></x-import>
-    </button>
+    </a>
   </sc-if>
 </div>
 </x-dc>
@@ -185,8 +185,9 @@ class Component extends DCLogic {
   constructor(props) {
     super(props);
     var self = this, hash = function () { return typeof location !== 'undefined' && location.hash === '#chat'; };
-    this.state = { period: 'm', done: [], q: 1, n: 0, asked: null, chat: hash() };
-    if (typeof window !== 'undefined') window.addEventListener('hashchange', function () { if (hash()) self.setState({ chat: true }); });
+    this.state = { period: 'm', done: [], q: 1, n: 0, asked: null, chat: false };
+    if (hash() && typeof location !== 'undefined') location.replace('/ask');
+    if (typeof window !== 'undefined') window.addEventListener('hashchange', function () { if (hash()) location.replace('/ask'); });
   }
   renderVals() {
     var self = this, st = this.state, yr = st.period === 'y';
