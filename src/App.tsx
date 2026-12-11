@@ -2,6 +2,9 @@ import { useEffect, type ComponentType, type ReactNode } from 'react';
 import { BrowserRouter, Navigate, Route, Routes, useLocation, useNavigationType } from 'react-router';
 import { setState, useStore } from './data/store';
 import { useIsDesktop } from './lib/useMediaQuery';
+import { keepState } from './segurinho/dc';
+import { Logic as AskLogic } from './segurinho/screens/Ask.logic';
+import { Logic as AskDesktopLogic } from './segurinho/screens/AskDesktop.logic';
 import './segurinho/segurinho.css';
 import { Ask } from './segurinho/screens/Ask';
 import { AskDesktop } from './segurinho/screens/AskDesktop';
@@ -41,6 +44,10 @@ import { Tracking } from './segurinho/screens/Tracking';
 import { TrackingDesktop } from './segurinho/screens/TrackingDesktop';
 import { Welcome } from './segurinho/screens/Welcome';
 import { WelcomeDesktop } from './segurinho/screens/WelcomeDesktop';
+
+/** The chat keeps its conversation while you move around the app. */
+keepState(AskLogic, 'chat');
+keepState(AskDesktopLogic, 'chat');
 
 /**
  * Every screen is a port of a Segurinho mockup (design/segurinho-mockups),
