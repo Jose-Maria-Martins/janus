@@ -9,24 +9,24 @@ export class Logic extends DCLogic {
   renderVals() {
     var self = this, st = this.state;
     var qs = [
-      { label: 'Bike stolen outside?', q: 'Is my bike covered if it gets stolen in the street?', badge: 'Not covered', tone: 'danger', a: "Your contents policy only covers your bike at home. Stolen in the street, you'd pay.", clause: 'Tranquilidade contents policy, Art. 3.2: Items away from home', policy: '/policies#home', cta: 'Cover your bike from €3 a month', href: '/buy/bike', keys: ['bike', 'bicycle'] },
-      { label: 'Broken car window?', q: 'What if someone breaks my car window?', badge: 'Covered', tone: 'covered', a: "Yes, and you don't pay a deductible.", clause: 'Fidelidade car policy, Art. 9: Broken glass', policy: '/policies#car', keys: ['window', 'glass', 'windscreen', 'windshield'] },
-      { label: 'Dentist?', q: 'Does my health insurance cover the dentist?', badge: 'In part', tone: 'info', a: 'Check-ups only, at 20% off in the Médis network. Treatment is not included.', clause: 'Médis health policy, Art. 5.2: Dental care', policy: '/policies#health', keys: ['dentist', 'dental', 'teeth', 'tooth'] },
-      { label: 'What renews next?', q: 'What renews next?', badge: '2 Jan', tone: 'info', a: 'Your car insurance. It goes up €54 a year, but Ageas has the same cover for €78 less.', clause: 'Fidelidade car policy, Particular terms', policy: '/policies#car', cta: 'Compare offers', href: '/compare', keys: ['renew', 'expire', 'cheaper'] },
-      { label: 'Laptop stolen at home?', q: 'If my laptop is stolen at home, who pays?', badge: 'Covered', tone: 'covered', a: 'Your contents policy pays up to €2,500 per item. You pay the first €150.', clause: 'Tranquilidade contents policy, Art. 3.4: Theft', policy: '/policies#home', keys: ['laptop', 'computer', 'burglar', 'break-in', 'broke in', 'robbed', 'stolen', 'theft', 'steal', 'stole'] },
-      { badge: 'Not covered', tone: 'danger', a: "Your car policy doesn't cover theft. That needs an extra cover.", clause: 'Fidelidade car policy, Art. 6: Optional cover', policy: '/policies#car', keys: ['car+stol', 'car+theft', 'car+steal'] },
-      { badge: 'In part', tone: 'info', a: "If it's stolen at home, your contents policy pays. If it breaks, or it's stolen outside, none of your policies pays.", clause: 'Tranquilidade contents policy, Art. 3.4: Theft', policy: '/policies#home', keys: ['phone', 'mobile'] },
-      { badge: 'In part', tone: 'info', a: 'Damage to the other car and to people is covered, up to €6,450,000. Repairs to your own car are not.', clause: 'Fidelidade car policy, Art. 4: Third-party liability', policy: '/policies#car', keys: ['accident', 'crash', 'collision', 'bumped'] },
-      { badge: 'Covered', tone: 'covered', a: 'Your contents policy pays for your things damaged by water. You pay the first €150.', clause: 'Tranquilidade contents policy, Art. 3.1: Water damage', policy: '/policies#home', keys: ['water', 'leak', 'flood', 'pipe'] },
-      { badge: 'Paying twice', tone: 'danger', a: 'Your Allianz travel policy and your Visa card cover the same trips, so you pay twice.', clause: 'Allianz travel policy, Art. 2: What is covered', policy: '/policies#travel', cta: 'See why', href: '/buy', keys: ['travel', 'trip', 'abroad', 'holiday', 'vacation', 'flight', 'luggage', 'visa'] },
-      { badge: 'Covered', tone: 'covered', a: 'Yes. Doctors and hospital stays in the Médis network are covered. You pay €15 a visit.', clause: 'Médis health policy, Art. 3: Doctors and hospitals', policy: '/policies#health', keys: ['doctor', 'hospital', 'sick', 'surgery', 'emergency', 'medical', 'physio'] },
+      { label: 'Bike stolen outside?', q: 'Is my bike covered if it gets stolen in the street?', badge: 'Not covered', tone: 'danger', a: "Your contents policy only covers your bike at home. Stolen in the street, you'd pay.", clause: 'Tranquilidade contents policy, Art. 3.2: Items away from home', policy: '/policies/open#home', cta: 'Cover your bike from €3 a month', href: '/buy/bike', keys: ['bike', 'bicycle'] },
+      { label: 'Broken car window?', q: 'What if someone breaks my car window?', badge: 'Covered', tone: 'covered', a: "Yes, and you don't pay a deductible.", clause: 'Fidelidade car policy, Art. 9: Broken glass', policy: '/policies/open#car', keys: ['window', 'glass', 'windscreen', 'windshield'] },
+      { label: 'Dentist?', q: 'Does my health insurance cover the dentist?', badge: 'In part', tone: 'info', a: 'Check-ups only, at 20% off in the Médis network. Treatment is not included.', clause: 'Médis health policy, Art. 5.2: Dental care', policy: '/policies/open#health', keys: ['dentist', 'dental', 'teeth', 'tooth'] },
+      { label: 'What renews next?', q: 'What renews next?', badge: '2 Jan', tone: 'info', a: 'Your car insurance. It goes up €54 a year, but Ageas has the same cover for €78 less.', clause: 'Fidelidade car policy, Particular terms', policy: '/policies/open#car', cta: 'Compare offers', href: '/compare', keys: ['renew', 'expire', 'cheaper'] },
+      { label: 'Laptop stolen at home?', q: 'If my laptop is stolen at home, who pays?', badge: 'Covered', tone: 'covered', a: 'Your contents policy pays up to €2,500 per item. You pay the first €150.', clause: 'Tranquilidade contents policy, Art. 3.4: Theft', policy: '/policies/open#home', keys: ['laptop', 'computer', 'burglar', 'break-in', 'broke in', 'robbed', 'stolen', 'theft', 'steal', 'stole'] },
+      { badge: 'Not covered', tone: 'danger', a: "Your car policy doesn't cover theft. That needs an extra cover.", clause: 'Fidelidade car policy, Art. 6: Optional cover', policy: '/policies/open#car', keys: ['car+stol', 'car+theft', 'car+steal'] },
+      { badge: 'In part', tone: 'info', a: "If it's stolen at home, your contents policy pays. If it breaks, or it's stolen outside, none of your policies pays.", clause: 'Tranquilidade contents policy, Art. 3.4: Theft', policy: '/policies/open#home', keys: ['phone', 'mobile'] },
+      { badge: 'In part', tone: 'info', a: 'Damage to the other car and to people is covered, up to €6,450,000. Repairs to your own car are not.', clause: 'Fidelidade car policy, Art. 4: Third-party liability', policy: '/policies/open#car', keys: ['accident', 'crash', 'collision', 'bumped'] },
+      { badge: 'Covered', tone: 'covered', a: 'Your contents policy pays for your things damaged by water. You pay the first €150.', clause: 'Tranquilidade contents policy, Art. 3.1: Water damage', policy: '/policies/open#home', keys: ['water', 'leak', 'flood', 'pipe'] },
+      { badge: 'Paying twice', tone: 'danger', a: 'Your Allianz travel policy and your Visa card cover the same trips, so you pay twice.', clause: 'Allianz travel policy, Art. 2: What is covered', policy: '/policies/open#travel', cta: 'See why', href: '/buy', keys: ['travel', 'trip', 'abroad', 'holiday', 'vacation', 'flight', 'luggage', 'visa'] },
+      { badge: 'Covered', tone: 'covered', a: 'Yes. Doctors and hospital stays in the Médis network are covered. You pay €15 a visit.', clause: 'Médis health policy, Art. 3: Doctors and hospitals', policy: '/policies/open#health', keys: ['doctor', 'hospital', 'sick', 'surgery', 'emergency', 'medical', 'physio'] },
       { q: "I'd like to talk to a person", badge: 'A person', tone: 'neutral', a: 'Sure. Rita, from our team, will reply here within the hour on working days.' },
       { badge: 'Not in your policies', tone: 'neutral', a: "I couldn't find this in your 4 policies, and I won't guess. Someone from our team will check and reply here within a day." }
     ];
     var STORY = [
       [
         ["I'm sorry, that's horrible. First, take photos of the window and the car. I've started a claim, so you can add them there.", 'Smashed car window', 'Fidelidade car claim, started today', '/claims/open#window', 'M9 4h6l1 2h3v14H5V6h3zM9 13l2 2 4-4'],
-        ['Then report it to the police (PSP). Have ready where and when it happened, and your car insurance documents.', 'Car insurance', 'Fidelidade, your policy documents', '/policies#car', 'M14 3H6v18h12V7zM14 3v4h4M9 13h6M9 17h6']
+        ['Then report it to the police (PSP). Have ready where and when it happened, and your car insurance documents.', 'Car insurance', 'Fidelidade, your policy documents', '/policies/open#car', 'M14 3H6v18h12V7zM14 3v4h4M9 13h6M9 17h6']
       ],
       [
         ["Well done. Now scan the police report and your photos into the claim. I'll fill it in and send it to Fidelidade for you.", 'Scan your documents', 'Smashed car window claim', '/claims/open#window', 'M4 8V5a1 1 0 0 1 1-1h3M16 4h3a1 1 0 0 1 1 1v3M20 16v3a1 1 0 0 1-1 1h-3M8 20H5a1 1 0 0 1-1-1v-3M4 12h16']
@@ -58,7 +58,8 @@ export class Logic extends DCLogic {
       input.value = '';
       var low = t.toLowerCase();
       if (st.story === 1) return tell(t, 1);
-      if (/smash|broke into|broken into/.test(low) && /window|glass/.test(low)) return tell(t, 0);
+      if (/window|glass|windscreen|windshield/.test(low) && /smash|brok|break|crack|shatter|what (do|should) i do|help/.test(low)) return tell(t, 0);
+      if (/filed|reported|report|police/.test(low) && /now|next|what/.test(low)) return tell(t, 1);
       self.setState({ q: match(t), asked: t, n: st.n + 1, story: 0, thread: [] });
     }
     var x = qs[st.q];
