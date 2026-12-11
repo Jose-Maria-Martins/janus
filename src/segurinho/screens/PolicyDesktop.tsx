@@ -16,7 +16,7 @@ export function PolicyDesktop() {
       <div style={{ flex: "999 1 560px", minWidth: "0", display: "flex", flexWrap: "wrap" }}>
         <main style={{ flex: "999 1 520px", minWidth: "0", padding: "32px 40px 48px", boxSizing: "border-box" }}>
           <nav aria-label="Breadcrumb" style={{ fontSize: "14px", color: "var(--ink-muted)" }}>
-            <Link to="/" style={{ textDecoration: "none" }}>Home</Link>
+            <Link to="/policies" style={{ textDecoration: "none" }}>Policies</Link>
             {" / "}{vals.pol.title}
           </nav>
           <section style={{ position: "relative", overflow: "hidden", marginTop: "16px", padding: "28px", borderRadius: "28px", background: "var(--cobalt)", color: "var(--on-cobalt)" }}>

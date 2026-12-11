@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Log in (desktop)</title>
+<script src="./support.js"></script>
+<link rel="stylesheet" href="ds/segurinho/tokens.css">
+<link rel="stylesheet" href="ds/segurinho/components/bundle.css">
+<script src="ds/segurinho/components/bundle.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@500;700;800&amp;display=swap">
+<style>
+body{margin:0;background:var(--surface)}
+a{color:var(--link)}a:not(.sg-btn):hover{color:var(--cobalt-hover)}
+svg{display:block;flex:none}
+@keyframes an-up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes an-glow{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-16px,12px) scale(1.08)}}
+.an-up{animation:an-up .45s cubic-bezier(.2,.8,.2,1) both}
+.an-glow{animation:an-glow 12s ease-in-out infinite}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none !important;transition:none !important}}
+</style>
+</helmet>
+<div style="min-height: 100vh; display: flex; flex-wrap: wrap; background: var(--surface); color: var(--ink); font-family: var(--font-text);">
+
+  <aside style="position: relative; overflow: hidden; flex: 1 1 340px; box-sizing: border-box; padding: 32px 32px 28px; background: var(--surface-cloud); display: flex; flex-direction: column; gap: 40px;">
+    <div aria-hidden="true" class="an-glow" style="position: absolute; top: -140px; left: -120px; width: 380px; height: 380px; border-radius: 9999px; background: var(--cobalt); opacity: 0.16; filter: blur(70px);"></div>
+    <div aria-hidden="true" class="an-glow" style="position: absolute; bottom: -120px; right: -120px; width: 340px; height: 340px; border-radius: 9999px; background: var(--sky); opacity: 0.25; filter: blur(70px); animation-delay: -6s;"></div>
+    <a href="WelcomeDesktop.dc.html" aria-label="Segurinho" style="position: relative; align-self: flex-start; text-decoration: none;">
+      <x-import component-from-global-scope="Segurinho.Logo" mark="wrap" size="{{logoSize}}"></x-import>
+    </a>
+    <p style="position: relative; margin: auto 0; font: 700 28px/1.3 var(--font-display); letter-spacing: -0.01em;">All your policies and claims, in one place.</p>
+  </aside>
+
+  <main style="flex: 999 1 560px; min-width: 0; box-sizing: border-box; padding: 32px 48px 48px; display: flex; flex-direction: column;">
+    <div style="flex-grow: 1; width: 100%; max-width: 560px; margin: 0 auto; display: flex; flex-direction: column; justify-content: center; padding: 24px 0;">
+      <a href="WelcomeDesktop.dc.html" class="sg-btn sg-btn-ghost sg-btn-sm" style="align-self: flex-start; gap: 6px; padding-left: 8px; text-decoration: none;"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6"></path></svg>Back</a>
+      <div class="an-up" style="margin-top: 32px;">
+        <x-import component-from-global-scope="Segurinho.AppIcon" mark="wrap" size="{{iconSize}}"></x-import>
+        <h1 style="margin: 24px 0 0; font: 700 40px/1.15 var(--font-display); letter-spacing: -0.02em;">Welcome back</h1>
+        <p style="margin: 12px 0 0; font-size: 18px; line-height: 28px; color: var(--ink-muted);">Log in to see your policies and claims.</p>
+      </div>
+      <div class="an-up" style="display: grid; gap: 18px; max-width: 420px; margin-top: 36px; animation-delay: .1s;">
+        <div class="sg-field" style="max-width: none;">
+          <label for="login-email" class="sg-field-label">Email</label>
+          <input id="login-email" class="sg-input" type="email" autocomplete="username" value="{{email}}">
+        </div>
+        <div class="sg-field" style="max-width: none;">
+          <label for="login-password" class="sg-field-label">Password</label>
+          <input id="login-password" class="sg-input" type="password" autocomplete="current-password" value="{{password}}">
+        </div>
+        <a href="#" style="justify-self: start; font-size: 14px; font-weight: 600; text-decoration: none;">Forgot your password?</a>
+        <a href="HomeDesktop.dc.html" class="sg-btn sg-btn-primary" style="height: 52px; margin-top: 6px; justify-content: center; font-size: 16px; text-decoration: none;">Log in</a>
+        <p style="margin: 0; font-size: 14px; line-height: 20px; color: var(--ink-muted);">New here? <a href="SignUpDesktop.dc.html" style="font-weight: 600; text-decoration: none;">Create an account</a></p>
+      </div>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":960}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { logoSize: 30, iconSize: 64, email: 'aurelian@segurinho.pt', password: 'segurinho-demo' };
+  }
+}
+</script>
+</body>
+</html>

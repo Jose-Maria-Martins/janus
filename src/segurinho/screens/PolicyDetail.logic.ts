@@ -26,7 +26,7 @@ export class Logic extends DCLogic {
           { t: 'Car theft', plain: 'This needs an extra cover.', clause: 'Art. 6: Optional cover' },
           { t: 'New drivers', plain: "Anyone who's had a licence for under 2 years can't drive it.", clause: 'Art. 2.5: Drivers' }
         ],
-        details: [['Policy number', 'AU-2023-448120'], ['Since', '2 Jan 2023'], ['Payment', 'Monthly by direct debit'], ['Main driver', 'Inês Rocha']],
+        details: [['Policy number', 'AU-2023-448120'], ['Since', '2 Jan 2023'], ['Payment', 'Monthly by direct debit'], ['Main driver', 'Aurelian Brovot']],
         qs: [
           { short: 'Lend it to a friend?', q: 'Can I lend my car to a friend?', badge: 'Covered', tone: 'covered', answer: "Yes, if they've had a licence for over 2 years. Otherwise they're not covered.", clause: 'General terms, Art. 2.5: Drivers' },
           { short: 'Hit a post on my own?', q: 'What if I hit a post on my own?', badge: 'Not covered', tone: 'danger', answer: "Damage to your car isn't covered, as you only have third-party cover. Damage to the post is.", clause: 'General terms, Art. 4.3: Exclusions' },
@@ -44,7 +44,7 @@ export class Logic extends DCLogic {
           { t: 'Trips over 90 days', plain: 'Longer stays need a different policy.', clause: 'Art. 1.4: Length of trip' },
           { t: 'Risky sports', plain: 'Off-piste skiing, diving below 20 m and the like.', clause: 'Art. 5.2: Exclusions' }
         ],
-        details: [['Policy number', 'VG-2025-117304'], ['Since', '15 Feb 2025'], ['Payment', 'Monthly by card'], ['Who is covered', 'Inês Rocha']],
+        details: [['Policy number', 'VG-2025-117304'], ['Since', '15 Feb 2025'], ['Payment', 'Monthly by card'], ['Who is covered', 'Aurelian Brovot']],
         qs: [
           { short: 'Lost luggage?', q: 'What if the airline loses my bag?', badge: 'Covered', tone: 'covered', answer: 'Yes, up to €1,000. Keep the report the airline gives you.', clause: 'Allianz travel policy, Art. 2.3: Luggage' },
           { short: 'Skiing accident?', q: 'Am I covered if I get hurt skiing?', badge: 'In part', tone: 'info', answer: "On the slopes, yes. Off-piste, no.", clause: 'Allianz travel policy, Art. 5.2: Exclusions' },
@@ -69,7 +69,7 @@ export class Logic extends DCLogic {
           { short: 'Bike stolen outside?', q: 'Is my bike covered if it gets stolen in the street?', badge: 'Not covered', tone: 'danger', answer: 'Only at home. Stolen in the street, you would pay.', clause: 'Tranquilidade contents policy, Art. 3.2: Items away from home' },
           { short: 'Laptop stolen at home?', q: 'If my laptop is stolen at home, who pays?', badge: 'Covered', tone: 'covered', answer: 'Your contents policy pays up to €2,500 per item. You pay the first €150.', clause: 'Tranquilidade contents policy, Art. 3.4: Theft' }
         ] },
-      health: { ini: 'MD', insurer: 'Médis', title: 'Health insurance', sub: 'Médis, Option 2', subLong: 'Médis, Option 2, for Inês Rocha', num: 'HS-2024-220871', m: 32, renews: [5, 1],
+      health: { ini: 'MD', insurer: 'Médis', title: 'Health insurance', sub: 'Médis, Option 2', subLong: 'Médis, Option 2, for Aurelian Brovot', num: 'HS-2024-220871', m: 32, renews: [5, 1],
         renewTitle: 'Renews 1 Jun at €32 a month', renewText: 'Same price as this year. Nothing to do.', renewTextLong: 'Same price as this year. Nothing to do.',
         cta: 'Report a claim', ctaHref: '/claims/new', compare: false, askTitle: 'Ask about your health cover',
         yes: [
@@ -82,7 +82,7 @@ export class Logic extends DCLogic {
           { t: 'Glasses and lenses', plain: 'Not part of Option 2.', clause: 'Art. 6: Optional cover' },
           { t: 'Care outside Portugal', plain: 'Only emergencies, up to €5,000.', clause: 'Art. 8: Abroad' }
         ],
-        details: [['Policy number', 'HS-2024-220871'], ['Since', '1 Jun 2024'], ['Payment', 'Monthly by direct debit'], ['Who is covered', 'Inês Rocha']],
+        details: [['Policy number', 'HS-2024-220871'], ['Since', '1 Jun 2024'], ['Payment', 'Monthly by direct debit'], ['Who is covered', 'Aurelian Brovot']],
         qs: [
           { short: 'Dentist?', q: 'Does my health insurance cover the dentist?', badge: 'In part', tone: 'info', answer: 'Check-ups only, at 20% off in the Médis network. Treatment is not included.', clause: 'Médis health policy, Art. 5.2: Dental care' },
           { short: 'Physio?', q: 'Is physio covered?', badge: 'Covered', tone: 'covered', answer: 'Up to 20 sessions a year, when a doctor prescribes it.', clause: 'Médis health policy, Art. 4.2: Physiotherapy' },
@@ -108,7 +108,7 @@ export class Logic extends DCLogic {
     var isYes = st.tab === 'yes';
     return {
       pol: pol,
-      others: [['car', 'Car', '/policies#car'], ['travel', 'Travel', '/policies#travel'], ['home', 'Home', '/policies#home'], ['health', 'Health', '/policies#health']].map(function (o) {
+      others: [['car', 'Car', '/policies/open#car'], ['travel', 'Travel', '/policies/open#travel'], ['home', 'Home', '/policies/open#home'], ['health', 'Health', '/policies/open#health']].map(function (o) {
         var on = POLICIES[o[0]] === p;
         return { label: o[1], href: o[2], current: on ? 'page' : 'false', bg: on ? 'var(--white)' : 'rgba(255,255,255,0.16)', color: on ? 'var(--link)' : 'var(--on-cobalt)' };
       }),

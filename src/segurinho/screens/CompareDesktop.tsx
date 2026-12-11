@@ -16,7 +16,7 @@ export function CompareDesktop() {
         <nav aria-label="Breadcrumb" style={{ fontSize: "14px", color: "var(--ink-muted)" }}>
           <Link to="/" style={{ textDecoration: "none" }}>Home</Link>
           {" / "}
-          <Link to="/policies" style={{ textDecoration: "none" }}>Car insurance</Link>
+          <Link to="/policies/open" style={{ textDecoration: "none" }}>Car insurance</Link>
           {" / Compare"}
         </nav>
         <h1 style={{ margin: "16px 0 0", font: "700 34px/1.2 var(--font-display)", letterSpacing: "-0.015em" }}>Same cover, for less</h1>

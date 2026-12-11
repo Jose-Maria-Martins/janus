@@ -24,7 +24,11 @@ import { ConsentDesktop } from './segurinho/screens/ConsentDesktop';
 import { HomeDesktop } from './segurinho/screens/HomeDesktop';
 import { Insurers } from './segurinho/screens/Insurers';
 import { InsurersDesktop } from './segurinho/screens/InsurersDesktop';
+import { Login } from './segurinho/screens/Login';
+import { LoginDesktop } from './segurinho/screens/LoginDesktop';
 import { Main } from './segurinho/screens/Main';
+import { Policies } from './segurinho/screens/Policies';
+import { PoliciesDesktop } from './segurinho/screens/PoliciesDesktop';
 import { PolicyDesktop } from './segurinho/screens/PolicyDesktop';
 import { PolicyDetail } from './segurinho/screens/PolicyDetail';
 import { Profile } from './segurinho/screens/Profile';
@@ -49,6 +53,7 @@ export default function App() {
       <HashEvents />
       <Routes>
         <Route path="welcome" element={<Pick phone={Welcome} desktop={WelcomeDesktop} />} />
+        <Route path="welcome/login" element={<Pick phone={Login} desktop={LoginDesktop} />} />
         <Route path="welcome/account" element={<Pick phone={SignUp} desktop={SignUpDesktop} />} />
         <Route path="welcome/connect" element={<Pick phone={Connect} desktop={ConnectDesktop} />} />
         <Route path="welcome/insurers" element={<Pick phone={Insurers} desktop={InsurersDesktop} />} />
@@ -58,8 +63,8 @@ export default function App() {
         <Route path="check-in" element={<Pick phone={CheckIn} desktop={CheckInDesktop} />} />
         <Route path="buy" element={<Pick phone={Buy} desktop={BuyDesktop} />} />
         <Route path="buy/bike" element={<Pick phone={BuyReview} desktop={BuyReviewDesktop} />} />
-        <Route path="policies" element={<Pick phone={PolicyDetail} desktop={PolicyDesktop} byHash />} />
-        <Route path="policies/:id" element={<Pick phone={PolicyDetail} desktop={PolicyDesktop} />} />
+        <Route path="policies" element={<Pick phone={Policies} desktop={PoliciesDesktop} />} />
+        <Route path="policies/:id" element={<Pick phone={PolicyDetail} desktop={PolicyDesktop} byHash />} />
         <Route path="compare" element={<Pick phone={CompareOffers} desktop={CompareDesktop} />} />
         <Route path="ask" element={<Pick phone={Ask} desktop={AskDesktop} />} />
         <Route path="claims" element={<Pick phone={Claims} desktop={ClaimsDesktop} />} />

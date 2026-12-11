@@ -17,13 +17,13 @@ export class Logic extends DCLogic {
     ];
     var WHENS = [['today', 'Today'], ['yesterday', 'Yesterday'], ['week', 'This week'], ['earlier', 'Earlier']];
     var R = {
-      water: { tone: 'yes', title: "Yes, you're covered.", text: 'Water coming from another flat is covered by your Tranquilidade contents policy.', tiles: [['They pay up to', '€15,000'], ['You pay the first', '€150']], clause: 'Art. 3.1: Water damage', policy: '/policies#home', insurer: 'Tranquilidade', policyName: 'Home contents', cta: 'link',
+      water: { tone: 'yes', title: "Yes, you're covered.", text: 'Water coming from another flat is covered by your Tranquilidade contents policy.', tiles: [['They pay up to', '€15,000'], ['You pay the first', '€150']], clause: 'Art. 3.1: Water damage', policy: '/policies/open#home', insurer: 'Tranquilidade', policyName: 'Home contents', cta: 'link',
         todo: [['photos', 'Take photos of the ceiling and walls'], ['neighbour', "Save your neighbour's contact"]] },
-      theft: { tone: 'yes', title: "Yes, you're covered.", text: 'Things stolen from your flat are covered by your Tranquilidade contents policy, up to €2,500 each.', tiles: [['They pay up to', '€2,500'], ['You pay the first', '€150']], clause: 'Art. 3.4: Theft', policy: '/policies#home', insurer: 'Tranquilidade', policyName: 'Home contents', cta: 'send',
+      theft: { tone: 'yes', title: "Yes, you're covered.", text: 'Things stolen from your flat are covered by your Tranquilidade contents policy, up to €2,500 each.', tiles: [['They pay up to', '€2,500'], ['You pay the first', '€150']], clause: 'Art. 3.4: Theft', policy: '/policies/open#home', insurer: 'Tranquilidade', policyName: 'Home contents', cta: 'send',
         todo: [['police', 'Report it to the police within 24 hours'], ['list', 'Make a list of what was taken']] },
-      crash: { tone: 'part', title: 'Partly covered.', text: 'Damage to the other car and to people is covered by your Fidelidade car policy. Repairs to your own car are not.', tiles: [['Other side, up to', '€6.4m'], ['Your own car', 'Not paid']], clause: 'Art. 4: Third-party liability', policy: '/policies#car', insurer: 'Fidelidade', policyName: 'Car', cta: 'send',
+      crash: { tone: 'part', title: 'Partly covered.', text: 'Damage to the other car and to people is covered by your Fidelidade car policy. Repairs to your own car are not.', tiles: [['Other side, up to', '€6.4m'], ['Your own car', 'Not paid']], clause: 'Art. 4: Third-party liability', policy: '/policies/open#car', insurer: 'Fidelidade', policyName: 'Car', cta: 'send',
         todo: [['form', 'Fill in the accident form with the other driver'], ['photos', 'Take photos of both cars']] },
-      glass: { tone: 'yes', title: "Yes, you're covered.", text: 'Broken glass is covered by your Fidelidade car policy, with nothing for you to pay.', tiles: [['They pay', 'All of it'], ['You pay', '€0']], clause: 'Art. 9: Broken glass', policy: '/policies#car', insurer: 'Fidelidade', policyName: 'Car', cta: 'send',
+      glass: { tone: 'yes', title: "Yes, you're covered.", text: 'Broken glass is covered by your Fidelidade car policy, with nothing for you to pay.', tiles: [['They pay', 'All of it'], ['You pay', '€0']], clause: 'Art. 9: Broken glass', policy: '/policies/open#car', insurer: 'Fidelidade', policyName: 'Car', cta: 'send',
         todo: [['photos', 'Take a photo of the broken glass'], ['safe', "Don't drive if the crack blocks your view"]] },
       other: { tone: 'ask', title: "Let's look at it together.", text: "We can't tell which policy covers this, and we won't guess. Rita, from our team, will check and reply within the hour on working days.", tiles: [], clause: '', policy: '', insurer: '', policyName: '', cta: 'talk', todo: [] }
     };
@@ -51,7 +51,7 @@ export class Logic extends DCLogic {
       iconBg: tone[0], iconInk: tone[1], iconD: tone[2], title: r.title, text: r.text,
       hasTiles: r.tiles.length > 0,
       tiles: r.tiles.map(function (t, i) { return { k: t[0], v: t[1], bg: i ? 'var(--surface-cloud)' : 'var(--sky-soft)', ink: i ? 'var(--ink-muted)' : 'var(--sky-deep)' }; }),
-      hasClause: !!r.clause, clause: r.clause, policy: r.policy || '/policies',
+      hasClause: !!r.clause, clause: r.clause, policy: r.policy || '/policies/open',
       hasTodo: r.todo.length > 0,
       todo: r.todo.map(function (t) {
         var on = st.done.indexOf(t[0]) >= 0;

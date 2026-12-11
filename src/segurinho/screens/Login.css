@@ -1,0 +1,9 @@
+/* Ported from design/segurinho-mockups/Login.dc.html; scoped to this screen. */
+:where(.sg-Login) a { color:var(--link) }
+:where(.sg-Login) a:not(.sg-btn):hover { color:var(--cobalt-hover) }
+:where(.sg-Login) svg { display:block;flex:none }
+@keyframes Login-an-up {from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+:where(.sg-Login) .an-up { animation:Login-an-up .45s ease-out both }
+@media (prefers-reduced-motion: reduce) {
+:where(.sg-Login) .an-up { animation:none }
+}
